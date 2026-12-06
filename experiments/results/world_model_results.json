@@ -1,0 +1,4725 @@
+{
+  "script": "experiments/train_world_model.py",
+  "data_path": "data/miniwob_transitions.npz",
+  "device": "mps",
+  "epochs": 20,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "splits": {
+    "train_n": 2321,
+    "val_n": 504,
+    "test_episode_n": 478,
+    "heldout_gate_n": 929,
+    "heldout_gate_step_ge1_n": 695
+  },
+  "baselines_episode_split": {
+    "majority_class": {
+      "n": 478,
+      "macro_f1": 0.1045,
+      "macro_f1_ci": [
+        0.0951,
+        0.1163
+      ],
+      "accuracy": 0.3536,
+      "rev_auroc": 0.5,
+      "rev_auroc_ci": [
+        0.5,
+        0.5
+      ],
+      "rev_ece": 0.0101,
+      "delta_mae": 0.5395,
+      "per_control_type": {
+        "native_button": {
+          "n": 133,
+          "macro_f1": 0.1692,
+          "macro_f1_ci": [
+            0.15,
+            0.1886
+          ],
+          "rev_auroc": 0.5,
+          "rev_auroc_ci": [
+            0.5,
+            0.5
+          ],
+          "rev_ece": 0.112
+        },
+        "toggle_checkbox": {
+          "n": 68,
+          "macro_f1": 0.0854,
+          "macro_f1_ci": [
+            0.0526,
+            0.1205
+          ],
+          "rev_auroc": 0.5,
+          "rev_auroc_ci": [
+            0.5,
+            0.5
+          ],
+          "rev_ece": 0.0543
+        },
+        "dialog_nav": {
+          "n": 166,
+          "macro_f1": 0.0745,
+          "macro_f1_ci": [
+            0.0577,
+            0.0931
+          ],
+          "rev_auroc": 0.5,
+          "rev_auroc_ci": [
+            0.5,
+            0.5
+          ],
+          "rev_ece": 0.0828
+        },
+        "custom_pixel": {
+          "n": 111,
+          "macro_f1": 0.1531,
+          "macro_f1_ci": [
+            0.1275,
+            0.1735
+          ],
+          "rev_auroc": 0.5,
+          "rev_auroc_ci": [
+            0.5,
+            0.5
+          ],
+          "rev_ece": 0.0
+        }
+      }
+    },
+    "keyword_heuristic": {
+      "n": 478,
+      "macro_f1": 0.2118,
+      "macro_f1_ci": [
+        0.114,
+        0.3236
+      ],
+      "accuracy": 0.1799,
+      "rev_auroc": 0.5053,
+      "rev_auroc_ci": [
+        0.465,
+        0.5484
+      ],
+      "rev_ece": 0.2126,
+      "delta_mae": 0.5395,
+      "per_control_type": {
+        "native_button": {
+          "n": 133,
+          "macro_f1": 0.1158,
+          "macro_f1_ci": [
+            0.0734,
+            0.1615
+          ],
+          "rev_auroc": 0.4825,
+          "rev_auroc_ci": [
+            0.4207,
+            0.5443
+          ],
+          "rev_ece": 0.3218
+        },
+        "toggle_checkbox": {
+          "n": 68,
+          "macro_f1": 0.1641,
+          "macro_f1_ci": [
+            0.1081,
+            0.2171
+          ],
+          "rev_auroc": 0.5746,
+          "rev_auroc_ci": [
+            0.4492,
+            0.6908
+          ],
+          "rev_ece": 0.2331
+        },
+        "dialog_nav": {
+          "n": 166,
+          "macro_f1": 0.1777,
+          "macro_f1_ci": [
+            0.0699,
+            0.2856
+          ],
+          "rev_auroc": 0.5071,
+          "rev_auroc_ci": [
+            0.4375,
+            0.5762
+          ],
+          "rev_ece": 0.1232
+        },
+        "custom_pixel": {
+          "n": 111,
+          "macro_f1": 0.1193,
+          "macro_f1_ci": [
+            0.0762,
+            0.1615
+          ],
+          "rev_auroc": 0.517,
+          "rev_auroc_ci": [
+            0.4635,
+            0.5762
+          ],
+          "rev_ece": 0.2027
+        }
+      }
+    },
+    "per_element_frequency": {
+      "n": 478,
+      "macro_f1": 0.3609,
+      "macro_f1_ci": [
+        0.3148,
+        0.4126
+      ],
+      "accuracy": 0.5209,
+      "rev_auroc": 0.6117,
+      "rev_auroc_ci": [
+        0.5584,
+        0.6629
+      ],
+      "rev_ece": 0.0257,
+      "delta_mae": 0.5395,
+      "per_control_type": {
+        "native_button": {
+          "n": 133,
+          "macro_f1": 0.2351,
+          "macro_f1_ci": [
+            0.1724,
+            0.3166
+          ],
+          "rev_auroc": 0.4238,
+          "rev_auroc_ci": [
+            0.3329,
+            0.5178
+          ],
+          "rev_ece": 0.0897
+        },
+        "toggle_checkbox": {
+          "n": 68,
+          "macro_f1": 0.3816,
+          "macro_f1_ci": [
+            0.2821,
+            0.4987
+          ],
+          "rev_auroc": 0.6167,
+          "rev_auroc_ci": [
+            0.4803,
+            0.7385
+          ],
+          "rev_ece": 0.0323
+        },
+        "dialog_nav": {
+          "n": 166,
+          "macro_f1": 0.4551,
+          "macro_f1_ci": [
+            0.3839,
+            0.5311
+          ],
+          "rev_auroc": 0.6771,
+          "rev_auroc_ci": [
+            0.5982,
+            0.7553
+          ],
+          "rev_ece": 0.0405
+        },
+        "custom_pixel": {
+          "n": 111,
+          "macro_f1": 0.2944,
+          "macro_f1_ci": [
+            0.2462,
+            0.3398
+          ],
+          "rev_auroc": 0.6263,
+          "rev_auroc_ci": [
+            0.5296,
+            0.7238
+          ],
+          "rev_ece": 0.0609
+        }
+      }
+    }
+  },
+  "baselines_heldout_gate": {
+    "majority_class": {
+      "n": 695,
+      "macro_f1": 0.1402,
+      "macro_f1_ci": [
+        0.1342,
+        0.1459
+      ],
+      "accuracy": 0.5396,
+      "rev_auroc": 0.5,
+      "rev_auroc_ci": [
+        0.5,
+        0.5
+      ],
+      "rev_ece": 0.1919,
+      "delta_mae": 0.4949,
+      "per_control_type": {
+        "native_button": {
+          "n": 213,
+          "macro_f1": 0.2058,
+          "macro_f1_ci": [
+            0.1957,
+            0.2152
+          ],
+          "rev_auroc": 0.5,
+          "rev_auroc_ci": [
+            0.5,
+            0.5
+          ],
+          "rev_ece": 0.2889
+        },
+        "toggle_checkbox": {
+          "n": 167,
+          "macro_f1": 0.1861,
+          "macro_f1_ci": [
+            0.1706,
+            0.2013
+          ],
+          "rev_auroc": 0.5,
+          "rev_auroc_ci": [
+            0.5,
+            0.5
+          ],
+          "rev_ece": 0.3098
+        },
+        "dialog_nav": {
+          "n": 198,
+          "macro_f1": 0.0966,
+          "macro_f1_ci": [
+            0.0819,
+            0.1109
+          ],
+          "rev_auroc": 0.5,
+          "rev_auroc_ci": [
+            0.5,
+            0.5
+          ],
+          "rev_ece": 0.0207
+        },
+        "custom_pixel": {
+          "n": 117,
+          "macro_f1": 0.1768,
+          "macro_f1_ci": [
+            0.1579,
+            0.1921
+          ],
+          "rev_auroc": 0.5,
+          "rev_auroc_ci": [
+            0.5,
+            0.5
+          ],
+          "rev_ece": 0.1365
+        }
+      }
+    },
+    "keyword_heuristic": {
+      "n": 695,
+      "macro_f1": 0.1624,
+      "macro_f1_ci": [
+        0.1392,
+        0.1842
+      ],
+      "accuracy": 0.2345,
+      "rev_auroc": 0.4911,
+      "rev_auroc_ci": [
+        0.4558,
+        0.526
+      ],
+      "rev_ece": 0.384,
+      "delta_mae": 0.4949,
+      "per_control_type": {
+        "native_button": {
+          "n": 213,
+          "macro_f1": 0.0751,
+          "macro_f1_ci": [
+            0.0494,
+            0.103
+          ],
+          "rev_auroc": 0.3314,
+          "rev_auroc_ci": [
+            0.2532,
+            0.4024
+          ],
+          "rev_ece": 0.5322
+        },
+        "toggle_checkbox": {
+          "n": 167,
+          "macro_f1": 0.1826,
+          "macro_f1_ci": [
+            0.1511,
+            0.2122
+          ],
+          "rev_auroc": 0.5117,
+          "rev_auroc_ci": [
+            0.4089,
+            0.621
+          ],
+          "rev_ece": 0.4614
+        },
+        "dialog_nav": {
+          "n": 198,
+          "macro_f1": 0.1739,
+          "macro_f1_ci": [
+            0.1411,
+            0.2009
+          ],
+          "rev_auroc": 0.6165,
+          "rev_auroc_ci": [
+            0.5539,
+            0.6764
+          ],
+          "rev_ece": 0.2402
+        },
+        "custom_pixel": {
+          "n": 117,
+          "macro_f1": 0.1521,
+          "macro_f1_ci": [
+            0.1124,
+            0.1955
+          ],
+          "rev_auroc": 0.5776,
+          "rev_auroc_ci": [
+            0.5187,
+            0.6345
+          ],
+          "rev_ece": 0.247
+        }
+      }
+    },
+    "per_element_frequency": {
+      "n": 695,
+      "macro_f1": 0.3758,
+      "macro_f1_ci": [
+        0.3369,
+        0.4073
+      ],
+      "accuracy": 0.5482,
+      "rev_auroc": 0.5722,
+      "rev_auroc_ci": [
+        0.526,
+        0.6094
+      ],
+      "rev_ece": 0.177,
+      "delta_mae": 0.4949,
+      "per_control_type": {
+        "native_button": {
+          "n": 213,
+          "macro_f1": 0.3474,
+          "macro_f1_ci": [
+            0.2573,
+            0.4246
+          ],
+          "rev_auroc": 0.4748,
+          "rev_auroc_ci": [
+            0.358,
+            0.5829
+          ],
+          "rev_ece": 0.3129
+        },
+        "toggle_checkbox": {
+          "n": 167,
+          "macro_f1": 0.2988,
+          "macro_f1_ci": [
+            0.2546,
+            0.34
+          ],
+          "rev_auroc": 0.5969,
+          "rev_auroc_ci": [
+            0.4734,
+            0.7093
+          ],
+          "rev_ece": 0.236
+        },
+        "dialog_nav": {
+          "n": 198,
+          "macro_f1": 0.412,
+          "macro_f1_ci": [
+            0.366,
+            0.4509
+          ],
+          "rev_auroc": 0.4513,
+          "rev_auroc_ci": [
+            0.3627,
+            0.5278
+          ],
+          "rev_ece": 0.2255
+        },
+        "custom_pixel": {
+          "n": 117,
+          "macro_f1": 0.2045,
+          "macro_f1_ci": [
+            0.1731,
+            0.2401
+          ],
+          "rev_auroc": 0.5168,
+          "rev_auroc_ci": [
+            0.4385,
+            0.5961
+          ],
+          "rev_ece": 0.1211
+        }
+      }
+    }
+  },
+  "arms": {
+    "A1_tree_nohist": {
+      "arm": "A1_tree",
+      "use_history": false,
+      "episode_split": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.7308,
+        "macro_f1_std": 0.0771,
+        "accuracy_mean": 0.765,
+        "rev_auroc_mean": 0.8648,
+        "rev_auroc_std": 0.0021,
+        "rev_ece_mean": 0.0815,
+        "delta_mae_mean": 0.3262,
+        "per_control_type": {
+          "native_button": {
+            "n": 133,
+            "macro_f1_mean": 0.806,
+            "macro_f1_std": 0.0061,
+            "rev_auroc_mean": 0.8904,
+            "rev_ece_mean": 0.1319
+          },
+          "toggle_checkbox": {
+            "n": 68,
+            "macro_f1_mean": 0.8364,
+            "macro_f1_std": 0.0216,
+            "rev_auroc_mean": 0.9252,
+            "rev_ece_mean": 0.1494
+          },
+          "dialog_nav": {
+            "n": 166,
+            "macro_f1_mean": 0.8271,
+            "macro_f1_std": 0.0869,
+            "rev_auroc_mean": 0.8898,
+            "rev_ece_mean": 0.0599
+          },
+          "custom_pixel": {
+            "n": 111,
+            "macro_f1_mean": 0.5261,
+            "macro_f1_std": 0.0191,
+            "rev_auroc_mean": 0.6778,
+            "rev_ece_mean": 0.1235
+          }
+        },
+        "seeds": [
+          {
+            "n": 478,
+            "macro_f1": 0.7984,
+            "macro_f1_ci": [
+              0.7588,
+              0.8318
+            ],
+            "accuracy": 0.7594,
+            "rev_auroc": 0.8627,
+            "rev_auroc_ci": [
+              0.8291,
+              0.8998
+            ],
+            "rev_ece": 0.0768,
+            "delta_mae": 0.3317,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.7999,
+                "macro_f1_ci": [
+                  0.693,
+                  0.8686
+                ],
+                "rev_auroc": 0.8888,
+                "rev_auroc_ci": [
+                  0.8153,
+                  0.9373
+                ],
+                "rev_ece": 0.1395
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8125,
+                "macro_f1_ci": [
+                  0.708,
+                  0.8827
+                ],
+                "rev_auroc": 0.9246,
+                "rev_auroc_ci": [
+                  0.8358,
+                  0.9939
+                ],
+                "rev_ece": 0.1683
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.8999,
+                "macro_f1_ci": [
+                  0.8599,
+                  0.9356
+                ],
+                "rev_auroc": 0.8893,
+                "rev_auroc_ci": [
+                  0.84,
+                  0.9347
+                ],
+                "rev_ece": 0.0444
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.5099,
+                "macro_f1_ci": [
+                  0.3993,
+                  0.6096
+                ],
+                "rev_auroc": 0.6692,
+                "rev_auroc_ci": [
+                  0.5805,
+                  0.7756
+                ],
+                "rev_ece": 0.1266
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.6229,
+            "macro_f1_ci": [
+              0.5938,
+              0.6636
+            ],
+            "accuracy": 0.7741,
+            "rev_auroc": 0.8677,
+            "rev_auroc_ci": [
+              0.8358,
+              0.9009
+            ],
+            "rev_ece": 0.089,
+            "delta_mae": 0.3239,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.8143,
+                "macro_f1_ci": [
+                  0.7152,
+                  0.8806
+                ],
+                "rev_auroc": 0.8981,
+                "rev_auroc_ci": [
+                  0.8322,
+                  0.9475
+                ],
+                "rev_ece": 0.1276
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8649,
+                "macro_f1_ci": [
+                  0.777,
+                  0.9248
+                ],
+                "rev_auroc": 0.9246,
+                "rev_auroc_ci": [
+                  0.8386,
+                  0.9913
+                ],
+                "rev_ece": 0.1609
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.705,
+                "macro_f1_ci": [
+                  0.6649,
+                  0.7441
+                ],
+                "rev_auroc": 0.8951,
+                "rev_auroc_ci": [
+                  0.8464,
+                  0.9388
+                ],
+                "rev_ece": 0.074
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.5529,
+                "macro_f1_ci": [
+                  0.4345,
+                  0.6564
+                ],
+                "rev_auroc": 0.6984,
+                "rev_auroc_ci": [
+                  0.6056,
+                  0.7996
+                ],
+                "rev_ece": 0.119
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.7711,
+            "macro_f1_ci": [
+              0.6076,
+              0.8297
+            ],
+            "accuracy": 0.7615,
+            "rev_auroc": 0.8641,
+            "rev_auroc_ci": [
+              0.8283,
+              0.9006
+            ],
+            "rev_ece": 0.0786,
+            "delta_mae": 0.323,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.8039,
+                "macro_f1_ci": [
+                  0.7064,
+                  0.8775
+                ],
+                "rev_auroc": 0.8843,
+                "rev_auroc_ci": [
+                  0.8106,
+                  0.9379
+                ],
+                "rev_ece": 0.1286
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8317,
+                "macro_f1_ci": [
+                  0.7428,
+                  0.8978
+                ],
+                "rev_auroc": 0.9263,
+                "rev_auroc_ci": [
+                  0.8454,
+                  0.9939
+                ],
+                "rev_ece": 0.119
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.8763,
+                "macro_f1_ci": [
+                  0.7241,
+                  0.9324
+                ],
+                "rev_auroc": 0.8851,
+                "rev_auroc_ci": [
+                  0.8337,
+                  0.9318
+                ],
+                "rev_ece": 0.0614
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.5154,
+                "macro_f1_ci": [
+                  0.4067,
+                  0.6115
+                ],
+                "rev_auroc": 0.6659,
+                "rev_auroc_ci": [
+                  0.5715,
+                  0.7728
+                ],
+                "rev_ece": 0.1249
+              }
+            }
+          }
+        ]
+      },
+      "heldout_gate_step_ge1": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.5947,
+        "macro_f1_std": 0.0055,
+        "accuracy_mean": 0.7597,
+        "rev_auroc_mean": 0.8235,
+        "rev_auroc_std": 0.0045,
+        "rev_ece_mean": 0.1021,
+        "delta_mae_mean": 0.3112,
+        "per_control_type": {
+          "native_button": {
+            "n": 213,
+            "macro_f1_mean": 0.7116,
+            "macro_f1_std": 0.0146,
+            "rev_auroc_mean": 0.6775,
+            "rev_ece_mean": 0.1545
+          },
+          "toggle_checkbox": {
+            "n": 167,
+            "macro_f1_mean": 0.7033,
+            "macro_f1_std": 0.0023,
+            "rev_auroc_mean": 0.7283,
+            "rev_ece_mean": 0.1086
+          },
+          "dialog_nav": {
+            "n": 198,
+            "macro_f1_mean": 0.6989,
+            "macro_f1_std": 0.0053,
+            "rev_auroc_mean": 0.9044,
+            "rev_ece_mean": 0.0709
+          },
+          "custom_pixel": {
+            "n": 117,
+            "macro_f1_mean": 0.4844,
+            "macro_f1_std": 0.0145,
+            "rev_auroc_mean": 0.6695,
+            "rev_ece_mean": 0.0941
+          }
+        },
+        "seeds": [
+          {
+            "n": 695,
+            "macro_f1": 0.5948,
+            "macro_f1_ci": [
+              0.5673,
+              0.6224
+            ],
+            "accuracy": 0.7669,
+            "rev_auroc": 0.827,
+            "rev_auroc_ci": [
+              0.7927,
+              0.8627
+            ],
+            "rev_ece": 0.0879,
+            "delta_mae": 0.3178,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7322,
+                "macro_f1_ci": [
+                  0.6415,
+                  0.8035
+                ],
+                "rev_auroc": 0.6685,
+                "rev_auroc_ci": [
+                  0.5573,
+                  0.7697
+                ],
+                "rev_ece": 0.1319
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.7026,
+                "macro_f1_ci": [
+                  0.6772,
+                  0.7227
+                ],
+                "rev_auroc": 0.7251,
+                "rev_auroc_ci": [
+                  0.6012,
+                  0.8466
+                ],
+                "rev_ece": 0.0853
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6952,
+                "macro_f1_ci": [
+                  0.6619,
+                  0.7271
+                ],
+                "rev_auroc": 0.9154,
+                "rev_auroc_ci": [
+                  0.8678,
+                  0.9522
+                ],
+                "rev_ece": 0.063
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.4666,
+                "macro_f1_ci": [
+                  0.3623,
+                  0.5439
+                ],
+                "rev_auroc": 0.6273,
+                "rev_auroc_ci": [
+                  0.5245,
+                  0.732
+                ],
+                "rev_ece": 0.0996
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.6014,
+            "macro_f1_ci": [
+              0.5737,
+              0.6291
+            ],
+            "accuracy": 0.7626,
+            "rev_auroc": 0.8171,
+            "rev_auroc_ci": [
+              0.7808,
+              0.8531
+            ],
+            "rev_ece": 0.1023,
+            "delta_mae": 0.3114,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7031,
+                "macro_f1_ci": [
+                  0.6176,
+                  0.772
+                ],
+                "rev_auroc": 0.6756,
+                "rev_auroc_ci": [
+                  0.5657,
+                  0.775
+                ],
+                "rev_ece": 0.1713
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.7009,
+                "macro_f1_ci": [
+                  0.6794,
+                  0.7179
+                ],
+                "rev_auroc": 0.7175,
+                "rev_auroc_ci": [
+                  0.5988,
+                  0.8379
+                ],
+                "rev_ece": 0.1312
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.7064,
+                "macro_f1_ci": [
+                  0.6728,
+                  0.7368
+                ],
+                "rev_auroc": 0.899,
+                "rev_auroc_ci": [
+                  0.844,
+                  0.9385
+                ],
+                "rev_ece": 0.0751
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.5021,
+                "macro_f1_ci": [
+                  0.3716,
+                  0.6125
+                ],
+                "rev_auroc": 0.666,
+                "rev_auroc_ci": [
+                  0.5698,
+                  0.7718
+                ],
+                "rev_ece": 0.0277
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.5879,
+            "macro_f1_ci": [
+              0.5618,
+              0.6141
+            ],
+            "accuracy": 0.7496,
+            "rev_auroc": 0.8263,
+            "rev_auroc_ci": [
+              0.7903,
+              0.8625
+            ],
+            "rev_ece": 0.1162,
+            "delta_mae": 0.3045,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.6995,
+                "macro_f1_ci": [
+                  0.6192,
+                  0.7722
+                ],
+                "rev_auroc": 0.6885,
+                "rev_auroc_ci": [
+                  0.5861,
+                  0.7839
+                ],
+                "rev_ece": 0.1602
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.7064,
+                "macro_f1_ci": [
+                  0.6843,
+                  0.7227
+                ],
+                "rev_auroc": 0.7422,
+                "rev_auroc_ci": [
+                  0.6183,
+                  0.8573
+                ],
+                "rev_ece": 0.1092
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6951,
+                "macro_f1_ci": [
+                  0.6618,
+                  0.7269
+                ],
+                "rev_auroc": 0.8987,
+                "rev_auroc_ci": [
+                  0.8469,
+                  0.9397
+                ],
+                "rev_ece": 0.0745
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.4845,
+                "macro_f1_ci": [
+                  0.3862,
+                  0.5675
+                ],
+                "rev_auroc": 0.7152,
+                "rev_auroc_ci": [
+                  0.6124,
+                  0.8101
+                ],
+                "rev_ece": 0.1549
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A1_tree_hist": {
+      "arm": "A1_tree",
+      "use_history": true,
+      "episode_split": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.8418,
+        "macro_f1_std": 0.0088,
+        "accuracy_mean": 0.8319,
+        "rev_auroc_mean": 0.9552,
+        "rev_auroc_std": 0.0014,
+        "rev_ece_mean": 0.0623,
+        "delta_mae_mean": 0.258,
+        "per_control_type": {
+          "native_button": {
+            "n": 133,
+            "macro_f1_mean": 0.8342,
+            "macro_f1_std": 0.0094,
+            "rev_auroc_mean": 0.965,
+            "rev_ece_mean": 0.0984
+          },
+          "toggle_checkbox": {
+            "n": 68,
+            "macro_f1_mean": 0.8842,
+            "macro_f1_std": 0.0073,
+            "rev_auroc_mean": 0.9734,
+            "rev_ece_mean": 0.0838
+          },
+          "dialog_nav": {
+            "n": 166,
+            "macro_f1_mean": 0.8918,
+            "macro_f1_std": 0.0186,
+            "rev_auroc_mean": 0.9708,
+            "rev_ece_mean": 0.0536
+          },
+          "custom_pixel": {
+            "n": 111,
+            "macro_f1_mean": 0.6494,
+            "macro_f1_std": 0.0348,
+            "rev_auroc_mean": 0.8912,
+            "rev_ece_mean": 0.1064
+          }
+        },
+        "seeds": [
+          {
+            "n": 478,
+            "macro_f1": 0.8528,
+            "macro_f1_ci": [
+              0.8192,
+              0.8824
+            ],
+            "accuracy": 0.8326,
+            "rev_auroc": 0.957,
+            "rev_auroc_ci": [
+              0.9422,
+              0.9705
+            ],
+            "rev_ece": 0.0617,
+            "delta_mae": 0.2554,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.8278,
+                "macro_f1_ci": [
+                  0.7362,
+                  0.8987
+                ],
+                "rev_auroc": 0.9672,
+                "rev_auroc_ci": [
+                  0.9367,
+                  0.9879
+                ],
+                "rev_ece": 0.1002
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8739,
+                "macro_f1_ci": [
+                  0.7843,
+                  0.9397
+                ],
+                "rev_auroc": 0.9702,
+                "rev_auroc_ci": [
+                  0.9311,
+                  0.9991
+                ],
+                "rev_ece": 0.0907
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9178,
+                "macro_f1_ci": [
+                  0.8808,
+                  0.9491
+                ],
+                "rev_auroc": 0.9735,
+                "rev_auroc_ci": [
+                  0.951,
+                  0.9891
+                ],
+                "rev_ece": 0.0505
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6005,
+                "macro_f1_ci": [
+                  0.4862,
+                  0.7174
+                ],
+                "rev_auroc": 0.8956,
+                "rev_auroc_ci": [
+                  0.836,
+                  0.9442
+                ],
+                "rev_ece": 0.068
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.8414,
+            "macro_f1_ci": [
+              0.7652,
+              0.8842
+            ],
+            "accuracy": 0.8368,
+            "rev_auroc": 0.9548,
+            "rev_auroc_ci": [
+              0.9385,
+              0.97
+            ],
+            "rev_ece": 0.0595,
+            "delta_mae": 0.2663,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.8474,
+                "macro_f1_ci": [
+                  0.7539,
+                  0.9144
+                ],
+                "rev_auroc": 0.9651,
+                "rev_auroc_ci": [
+                  0.9333,
+                  0.9865
+                ],
+                "rev_ece": 0.0964
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8893,
+                "macro_f1_ci": [
+                  0.8099,
+                  0.9507
+                ],
+                "rev_auroc": 0.9746,
+                "rev_auroc_ci": [
+                  0.9403,
+                  0.9996
+                ],
+                "rev_ece": 0.0852
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.8825,
+                "macro_f1_ci": [
+                  0.8017,
+                  0.9341
+                ],
+                "rev_auroc": 0.972,
+                "rev_auroc_ci": [
+                  0.9502,
+                  0.9882
+                ],
+                "rev_ece": 0.0542
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6793,
+                "macro_f1_ci": [
+                  0.5563,
+                  0.7884
+                ],
+                "rev_auroc": 0.8843,
+                "rev_auroc_ci": [
+                  0.8202,
+                  0.9381
+                ],
+                "rev_ece": 0.1273
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.8313,
+            "macro_f1_ci": [
+              0.7488,
+              0.8732
+            ],
+            "accuracy": 0.8264,
+            "rev_auroc": 0.9537,
+            "rev_auroc_ci": [
+              0.9368,
+              0.969
+            ],
+            "rev_ece": 0.0658,
+            "delta_mae": 0.2523,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.8273,
+                "macro_f1_ci": [
+                  0.7497,
+                  0.902
+                ],
+                "rev_auroc": 0.9627,
+                "rev_auroc_ci": [
+                  0.9288,
+                  0.9858
+                ],
+                "rev_ece": 0.0987
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8893,
+                "macro_f1_ci": [
+                  0.8099,
+                  0.9507
+                ],
+                "rev_auroc": 0.9754,
+                "rev_auroc_ci": [
+                  0.941,
+                  0.9996
+                ],
+                "rev_ece": 0.0755
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.8751,
+                "macro_f1_ci": [
+                  0.7937,
+                  0.9259
+                ],
+                "rev_auroc": 0.967,
+                "rev_auroc_ci": [
+                  0.9408,
+                  0.9859
+                ],
+                "rev_ece": 0.056
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6683,
+                "macro_f1_ci": [
+                  0.5445,
+                  0.7698
+                ],
+                "rev_auroc": 0.8937,
+                "rev_auroc_ci": [
+                  0.8317,
+                  0.9426
+                ],
+                "rev_ece": 0.1238
+              }
+            }
+          }
+        ]
+      },
+      "heldout_gate_step_ge1": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.6519,
+        "macro_f1_std": 0.0015,
+        "accuracy_mean": 0.8211,
+        "rev_auroc_mean": 0.8484,
+        "rev_auroc_std": 0.0064,
+        "rev_ece_mean": 0.1306,
+        "delta_mae_mean": 0.2531,
+        "per_control_type": {
+          "native_button": {
+            "n": 213,
+            "macro_f1_mean": 0.7049,
+            "macro_f1_std": 0.0124,
+            "rev_auroc_mean": 0.7571,
+            "rev_ece_mean": 0.1666
+          },
+          "toggle_checkbox": {
+            "n": 167,
+            "macro_f1_mean": 0.6878,
+            "macro_f1_std": 0.0025,
+            "rev_auroc_mean": 0.7394,
+            "rev_ece_mean": 0.1228
+          },
+          "dialog_nav": {
+            "n": 198,
+            "macro_f1_mean": 0.7135,
+            "macro_f1_std": 0.0011,
+            "rev_auroc_mean": 0.8863,
+            "rev_ece_mean": 0.1379
+          },
+          "custom_pixel": {
+            "n": 117,
+            "macro_f1_mean": 0.7136,
+            "macro_f1_std": 0.0101,
+            "rev_auroc_mean": 0.9129,
+            "rev_ece_mean": 0.1127
+          }
+        },
+        "seeds": [
+          {
+            "n": 695,
+            "macro_f1": 0.6515,
+            "macro_f1_ci": [
+              0.6274,
+              0.6764
+            ],
+            "accuracy": 0.8245,
+            "rev_auroc": 0.8571,
+            "rev_auroc_ci": [
+              0.8252,
+              0.8902
+            ],
+            "rev_ece": 0.1245,
+            "delta_mae": 0.2555,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.6921,
+                "macro_f1_ci": [
+                  0.602,
+                  0.7715
+                ],
+                "rev_auroc": 0.7786,
+                "rev_auroc_ci": [
+                  0.7009,
+                  0.85
+                ],
+                "rev_ece": 0.1555
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6852,
+                "macro_f1_ci": [
+                  0.653,
+                  0.7053
+                ],
+                "rev_auroc": 0.7498,
+                "rev_auroc_ci": [
+                  0.6421,
+                  0.8552
+                ],
+                "rev_ece": 0.1166
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.7139,
+                "macro_f1_ci": [
+                  0.676,
+                  0.7462
+                ],
+                "rev_auroc": 0.8965,
+                "rev_auroc_ci": [
+                  0.8473,
+                  0.943
+                ],
+                "rev_ece": 0.1341
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.701,
+                "macro_f1_ci": [
+                  0.583,
+                  0.8033
+                ],
+                "rev_auroc": 0.9143,
+                "rev_auroc_ci": [
+                  0.8589,
+                  0.9547
+                ],
+                "rev_ece": 0.1246
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.6502,
+            "macro_f1_ci": [
+              0.6233,
+              0.6755
+            ],
+            "accuracy": 0.8201,
+            "rev_auroc": 0.8461,
+            "rev_auroc_ci": [
+              0.8138,
+              0.88
+            ],
+            "rev_ece": 0.131,
+            "delta_mae": 0.2571,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7009,
+                "macro_f1_ci": [
+                  0.6066,
+                  0.7854
+                ],
+                "rev_auroc": 0.7481,
+                "rev_auroc_ci": [
+                  0.652,
+                  0.8364
+                ],
+                "rev_ece": 0.1606
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6871,
+                "macro_f1_ci": [
+                  0.6577,
+                  0.708
+                ],
+                "rev_auroc": 0.7068,
+                "rev_auroc_ci": [
+                  0.5924,
+                  0.8212
+                ],
+                "rev_ece": 0.1297
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.7121,
+                "macro_f1_ci": [
+                  0.6788,
+                  0.7416
+                ],
+                "rev_auroc": 0.9058,
+                "rev_auroc_ci": [
+                  0.8551,
+                  0.9461
+                ],
+                "rev_ece": 0.1399
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.7256,
+                "macro_f1_ci": [
+                  0.5998,
+                  0.8204
+                ],
+                "rev_auroc": 0.9083,
+                "rev_auroc_ci": [
+                  0.8519,
+                  0.9504
+                ],
+                "rev_ece": 0.1055
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.6539,
+            "macro_f1_ci": [
+              0.6275,
+              0.6781
+            ],
+            "accuracy": 0.8187,
+            "rev_auroc": 0.842,
+            "rev_auroc_ci": [
+              0.8056,
+              0.8754
+            ],
+            "rev_ece": 0.1364,
+            "delta_mae": 0.2468,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7216,
+                "macro_f1_ci": [
+                  0.6428,
+                  0.7935
+                ],
+                "rev_auroc": 0.7445,
+                "rev_auroc_ci": [
+                  0.6563,
+                  0.8282
+                ],
+                "rev_ece": 0.1837
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6911,
+                "macro_f1_ci": [
+                  0.6661,
+                  0.7107
+                ],
+                "rev_auroc": 0.7616,
+                "rev_auroc_ci": [
+                  0.6547,
+                  0.8652
+                ],
+                "rev_ece": 0.1222
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.7146,
+                "macro_f1_ci": [
+                  0.682,
+                  0.7448
+                ],
+                "rev_auroc": 0.8566,
+                "rev_auroc_ci": [
+                  0.7878,
+                  0.9111
+                ],
+                "rev_ece": 0.1397
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.7143,
+                "macro_f1_ci": [
+                  0.5897,
+                  0.8181
+                ],
+                "rev_auroc": 0.9162,
+                "rev_auroc_ci": [
+                  0.8655,
+                  0.9553
+                ],
+                "rev_ece": 0.1079
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A2_pixels_nohist": {
+      "arm": "A2_pixels",
+      "use_history": false,
+      "episode_split": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.4407,
+        "macro_f1_std": 0.0314,
+        "accuracy_mean": 0.5607,
+        "rev_auroc_mean": 0.6535,
+        "rev_auroc_std": 0.017,
+        "rev_ece_mean": 0.2074,
+        "delta_mae_mean": 0.5134,
+        "per_control_type": {
+          "native_button": {
+            "n": 133,
+            "macro_f1_mean": 0.509,
+            "macro_f1_std": 0.1027,
+            "rev_auroc_mean": 0.6971,
+            "rev_ece_mean": 0.2008
+          },
+          "toggle_checkbox": {
+            "n": 68,
+            "macro_f1_mean": 0.4144,
+            "macro_f1_std": 0.0501,
+            "rev_auroc_mean": 0.5885,
+            "rev_ece_mean": 0.2307
+          },
+          "dialog_nav": {
+            "n": 166,
+            "macro_f1_mean": 0.4731,
+            "macro_f1_std": 0.0169,
+            "rev_auroc_mean": 0.6489,
+            "rev_ece_mean": 0.2276
+          },
+          "custom_pixel": {
+            "n": 111,
+            "macro_f1_mean": 0.4362,
+            "macro_f1_std": 0.0457,
+            "rev_auroc_mean": 0.5804,
+            "rev_ece_mean": 0.2294
+          }
+        },
+        "seeds": [
+          {
+            "n": 478,
+            "macro_f1": 0.3968,
+            "macro_f1_ci": [
+              0.3522,
+              0.4405
+            ],
+            "accuracy": 0.5272,
+            "rev_auroc": 0.63,
+            "rev_auroc_ci": [
+              0.5812,
+              0.6762
+            ],
+            "rev_ece": 0.2018,
+            "delta_mae": 0.5638,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.3673,
+                "macro_f1_ci": [
+                  0.282,
+                  0.4627
+                ],
+                "rev_auroc": 0.6742,
+                "rev_auroc_ci": [
+                  0.5763,
+                  0.7586
+                ],
+                "rev_ece": 0.2145
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.3584,
+                "macro_f1_ci": [
+                  0.2608,
+                  0.4685
+                ],
+                "rev_auroc": 0.5908,
+                "rev_auroc_ci": [
+                  0.4533,
+                  0.7141
+                ],
+                "rev_ece": 0.1677
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.4591,
+                "macro_f1_ci": [
+                  0.3886,
+                  0.5322
+                ],
+                "rev_auroc": 0.6028,
+                "rev_auroc_ci": [
+                  0.5203,
+                  0.6906
+                ],
+                "rev_ece": 0.1954
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.3802,
+                "macro_f1_ci": [
+                  0.2826,
+                  0.4634
+                ],
+                "rev_auroc": 0.5492,
+                "rev_auroc_ci": [
+                  0.4434,
+                  0.6563
+                ],
+                "rev_ece": 0.2279
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.4687,
+            "macro_f1_ci": [
+              0.4298,
+              0.5157
+            ],
+            "accuracy": 0.59,
+            "rev_auroc": 0.6606,
+            "rev_auroc_ci": [
+              0.6096,
+              0.7101
+            ],
+            "rev_ece": 0.2046,
+            "delta_mae": 0.4687,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.6077,
+                "macro_f1_ci": [
+                  0.4905,
+                  0.6954
+                ],
+                "rev_auroc": 0.694,
+                "rev_auroc_ci": [
+                  0.6047,
+                  0.7865
+                ],
+                "rev_ece": 0.182
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.4047,
+                "macro_f1_ci": [
+                  0.3105,
+                  0.5054
+                ],
+                "rev_auroc": 0.5154,
+                "rev_auroc_ci": [
+                  0.3858,
+                  0.6469
+                ],
+                "rev_ece": 0.3052
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.4968,
+                "macro_f1_ci": [
+                  0.4326,
+                  0.5659
+                ],
+                "rev_auroc": 0.686,
+                "rev_auroc_ci": [
+                  0.614,
+                  0.766
+                ],
+                "rev_ece": 0.2268
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.4363,
+                "macro_f1_ci": [
+                  0.3078,
+                  0.5456
+                ],
+                "rev_auroc": 0.5888,
+                "rev_auroc_ci": [
+                  0.4873,
+                  0.6897
+                ],
+                "rev_ece": 0.2418
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.4565,
+            "macro_f1_ci": [
+              0.417,
+              0.5074
+            ],
+            "accuracy": 0.5649,
+            "rev_auroc": 0.6698,
+            "rev_auroc_ci": [
+              0.6209,
+              0.7217
+            ],
+            "rev_ece": 0.2159,
+            "delta_mae": 0.5077,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.552,
+                "macro_f1_ci": [
+                  0.4403,
+                  0.6392
+                ],
+                "rev_auroc": 0.7232,
+                "rev_auroc_ci": [
+                  0.6242,
+                  0.8032
+                ],
+                "rev_ece": 0.2058
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.48,
+                "macro_f1_ci": [
+                  0.3247,
+                  0.6186
+                ],
+                "rev_auroc": 0.6592,
+                "rev_auroc_ci": [
+                  0.5268,
+                  0.7808
+                ],
+                "rev_ece": 0.2192
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.4633,
+                "macro_f1_ci": [
+                  0.3983,
+                  0.5392
+                ],
+                "rev_auroc": 0.658,
+                "rev_auroc_ci": [
+                  0.5796,
+                  0.7387
+                ],
+                "rev_ece": 0.2605
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.4921,
+                "macro_f1_ci": [
+                  0.3455,
+                  0.607
+                ],
+                "rev_auroc": 0.6031,
+                "rev_auroc_ci": [
+                  0.5126,
+                  0.7096
+                ],
+                "rev_ece": 0.2184
+              }
+            }
+          }
+        ]
+      },
+      "heldout_gate_step_ge1": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.5669,
+        "macro_f1_std": 0.0372,
+        "accuracy_mean": 0.6777,
+        "rev_auroc_mean": 0.7267,
+        "rev_auroc_std": 0.0162,
+        "rev_ece_mean": 0.1238,
+        "delta_mae_mean": 0.4521,
+        "per_control_type": {
+          "native_button": {
+            "n": 213,
+            "macro_f1_mean": 0.4418,
+            "macro_f1_std": 0.019,
+            "rev_auroc_mean": 0.5731,
+            "rev_ece_mean": 0.1793
+          },
+          "toggle_checkbox": {
+            "n": 167,
+            "macro_f1_mean": 0.4026,
+            "macro_f1_std": 0.0018,
+            "rev_auroc_mean": 0.6542,
+            "rev_ece_mean": 0.0733
+          },
+          "dialog_nav": {
+            "n": 198,
+            "macro_f1_mean": 0.6679,
+            "macro_f1_std": 0.0336,
+            "rev_auroc_mean": 0.8525,
+            "rev_ece_mean": 0.177
+          },
+          "custom_pixel": {
+            "n": 117,
+            "macro_f1_mean": 0.4485,
+            "macro_f1_std": 0.0558,
+            "rev_auroc_mean": 0.6194,
+            "rev_ece_mean": 0.1536
+          }
+        },
+        "seeds": [
+          {
+            "n": 695,
+            "macro_f1": 0.5168,
+            "macro_f1_ci": [
+              0.4821,
+              0.5472
+            ],
+            "accuracy": 0.6604,
+            "rev_auroc": 0.7127,
+            "rev_auroc_ci": [
+              0.6686,
+              0.749
+            ],
+            "rev_ece": 0.1108,
+            "delta_mae": 0.5018,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.415,
+                "macro_f1_ci": [
+                  0.3117,
+                  0.4983
+                ],
+                "rev_auroc": 0.5803,
+                "rev_auroc_ci": [
+                  0.4892,
+                  0.6679
+                ],
+                "rev_ece": 0.12
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.4024,
+                "macro_f1_ci": [
+                  0.3717,
+                  0.4301
+                ],
+                "rev_auroc": 0.5531,
+                "rev_auroc_ci": [
+                  0.4519,
+                  0.6627
+                ],
+                "rev_ece": 0.1011
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6207,
+                "macro_f1_ci": [
+                  0.5741,
+                  0.6657
+                ],
+                "rev_auroc": 0.9025,
+                "rev_auroc_ci": [
+                  0.8517,
+                  0.9441
+                ],
+                "rev_ece": 0.2012
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.379,
+                "macro_f1_ci": [
+                  0.2705,
+                  0.4862
+                ],
+                "rev_auroc": 0.5029,
+                "rev_auroc_ci": [
+                  0.3966,
+                  0.6208
+                ],
+                "rev_ece": 0.195
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.5781,
+            "macro_f1_ci": [
+              0.5017,
+              0.6602
+            ],
+            "accuracy": 0.6777,
+            "rev_auroc": 0.7494,
+            "rev_auroc_ci": [
+              0.7085,
+              0.788
+            ],
+            "rev_ece": 0.1385,
+            "delta_mae": 0.4143,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.4545,
+                "macro_f1_ci": [
+                  0.3542,
+                  0.5431
+                ],
+                "rev_auroc": 0.6018,
+                "rev_auroc_ci": [
+                  0.513,
+                  0.6869
+                ],
+                "rev_ece": 0.2281
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.4048,
+                "macro_f1_ci": [
+                  0.3681,
+                  0.4329
+                ],
+                "rev_auroc": 0.7151,
+                "rev_auroc_ci": [
+                  0.6085,
+                  0.8289
+                ],
+                "rev_ece": 0.0802
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6868,
+                "macro_f1_ci": [
+                  0.6025,
+                  0.7759
+                ],
+                "rev_auroc": 0.858,
+                "rev_auroc_ci": [
+                  0.804,
+                  0.9052
+                ],
+                "rev_ece": 0.1602
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.4509,
+                "macro_f1_ci": [
+                  0.3237,
+                  0.5712
+                ],
+                "rev_auroc": 0.6511,
+                "rev_auroc_ci": [
+                  0.5379,
+                  0.7603
+                ],
+                "rev_ece": 0.1272
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.6058,
+            "macro_f1_ci": [
+              0.5009,
+              0.6907
+            ],
+            "accuracy": 0.695,
+            "rev_auroc": 0.7179,
+            "rev_auroc_ci": [
+              0.6732,
+              0.7554
+            ],
+            "rev_ece": 0.1221,
+            "delta_mae": 0.4402,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.456,
+                "macro_f1_ci": [
+                  0.3652,
+                  0.5467
+                ],
+                "rev_auroc": 0.5371,
+                "rev_auroc_ci": [
+                  0.4398,
+                  0.6434
+                ],
+                "rev_ece": 0.1899
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.4005,
+                "macro_f1_ci": [
+                  0.3648,
+                  0.4303
+                ],
+                "rev_auroc": 0.6943,
+                "rev_auroc_ci": [
+                  0.5977,
+                  0.7928
+                ],
+                "rev_ece": 0.0387
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6961,
+                "macro_f1_ci": [
+                  0.5842,
+                  0.7947
+                ],
+                "rev_auroc": 0.7971,
+                "rev_auroc_ci": [
+                  0.7269,
+                  0.8523
+                ],
+                "rev_ece": 0.1697
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.5157,
+                "macro_f1_ci": [
+                  0.3963,
+                  0.628
+                ],
+                "rev_auroc": 0.7041,
+                "rev_auroc_ci": [
+                  0.6025,
+                  0.8002
+                ],
+                "rev_ece": 0.1385
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A2_pixels_hist": {
+      "arm": "A2_pixels",
+      "use_history": true,
+      "episode_split": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.6203,
+        "macro_f1_std": 0.0407,
+        "accuracy_mean": 0.7908,
+        "rev_auroc_mean": 0.913,
+        "rev_auroc_std": 0.0058,
+        "rev_ece_mean": 0.0755,
+        "delta_mae_mean": 0.3396,
+        "per_control_type": {
+          "native_button": {
+            "n": 133,
+            "macro_f1_mean": 0.7022,
+            "macro_f1_std": 0.0554,
+            "rev_auroc_mean": 0.9276,
+            "rev_ece_mean": 0.0829
+          },
+          "toggle_checkbox": {
+            "n": 68,
+            "macro_f1_mean": 0.7779,
+            "macro_f1_std": 0.0276,
+            "rev_auroc_mean": 0.8646,
+            "rev_ece_mean": 0.1374
+          },
+          "dialog_nav": {
+            "n": 166,
+            "macro_f1_mean": 0.666,
+            "macro_f1_std": 0.0311,
+            "rev_auroc_mean": 0.9392,
+            "rev_ece_mean": 0.0749
+          },
+          "custom_pixel": {
+            "n": 111,
+            "macro_f1_mean": 0.6484,
+            "macro_f1_std": 0.0306,
+            "rev_auroc_mean": 0.8727,
+            "rev_ece_mean": 0.1337
+          }
+        },
+        "seeds": [
+          {
+            "n": 478,
+            "macro_f1": 0.5756,
+            "macro_f1_ci": [
+              0.5346,
+              0.6192
+            ],
+            "accuracy": 0.7782,
+            "rev_auroc": 0.9172,
+            "rev_auroc_ci": [
+              0.8916,
+              0.9393
+            ],
+            "rev_ece": 0.0693,
+            "delta_mae": 0.3374,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.6253,
+                "macro_f1_ci": [
+                  0.5023,
+                  0.7175
+                ],
+                "rev_auroc": 0.935,
+                "rev_auroc_ci": [
+                  0.8908,
+                  0.9678
+                ],
+                "rev_ece": 0.0714
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.7468,
+                "macro_f1_ci": [
+                  0.567,
+                  0.9021
+                ],
+                "rev_auroc": 0.9044,
+                "rev_auroc_ci": [
+                  0.8294,
+                  0.9664
+                ],
+                "rev_ece": 0.0955
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.6303,
+                "macro_f1_ci": [
+                  0.568,
+                  0.691
+                ],
+                "rev_auroc": 0.939,
+                "rev_auroc_ci": [
+                  0.9011,
+                  0.97
+                ],
+                "rev_ece": 0.0716
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6202,
+                "macro_f1_ci": [
+                  0.4823,
+                  0.7361
+                ],
+                "rev_auroc": 0.8571,
+                "rev_auroc_ci": [
+                  0.7877,
+                  0.9177
+                ],
+                "rev_ece": 0.1426
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.6114,
+            "macro_f1_ci": [
+              0.5735,
+              0.6513
+            ],
+            "accuracy": 0.8033,
+            "rev_auroc": 0.917,
+            "rev_auroc_ci": [
+              0.8932,
+              0.9375
+            ],
+            "rev_ece": 0.0753,
+            "delta_mae": 0.3561,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.7275,
+                "macro_f1_ci": [
+                  0.622,
+                  0.8138
+                ],
+                "rev_auroc": 0.9414,
+                "rev_auroc_ci": [
+                  0.8983,
+                  0.9734
+                ],
+                "rev_ece": 0.0986
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8138,
+                "macro_f1_ci": [
+                  0.5851,
+                  0.9121
+                ],
+                "rev_auroc": 0.8965,
+                "rev_auroc_ci": [
+                  0.8296,
+                  0.9631
+                ],
+                "rev_ece": 0.1163
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.6615,
+                "macro_f1_ci": [
+                  0.5975,
+                  0.7236
+                ],
+                "rev_auroc": 0.9379,
+                "rev_auroc_ci": [
+                  0.8992,
+                  0.9678
+                ],
+                "rev_ece": 0.079
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6341,
+                "macro_f1_ci": [
+                  0.5037,
+                  0.7468
+                ],
+                "rev_auroc": 0.8659,
+                "rev_auroc_ci": [
+                  0.7984,
+                  0.9229
+                ],
+                "rev_ece": 0.132
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.674,
+            "macro_f1_ci": [
+              0.5975,
+              0.7734
+            ],
+            "accuracy": 0.7908,
+            "rev_auroc": 0.9049,
+            "rev_auroc_ci": [
+              0.878,
+              0.9285
+            ],
+            "rev_ece": 0.0819,
+            "delta_mae": 0.3254,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.7537,
+                "macro_f1_ci": [
+                  0.661,
+                  0.8294
+                ],
+                "rev_auroc": 0.9063,
+                "rev_auroc_ci": [
+                  0.8508,
+                  0.9568
+                ],
+                "rev_ece": 0.0786
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.773,
+                "macro_f1_ci": [
+                  0.5438,
+                  0.8827
+                ],
+                "rev_auroc": 0.793,
+                "rev_auroc_ci": [
+                  0.6897,
+                  0.8933
+                ],
+                "rev_ece": 0.2004
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.7062,
+                "macro_f1_ci": [
+                  0.6024,
+                  0.8204
+                ],
+                "rev_auroc": 0.9406,
+                "rev_auroc_ci": [
+                  0.9057,
+                  0.9698
+                ],
+                "rev_ece": 0.0741
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6909,
+                "macro_f1_ci": [
+                  0.5726,
+                  0.7989
+                ],
+                "rev_auroc": 0.8951,
+                "rev_auroc_ci": [
+                  0.8346,
+                  0.9428
+                ],
+                "rev_ece": 0.1265
+              }
+            }
+          }
+        ]
+      },
+      "heldout_gate_step_ge1": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.5812,
+        "macro_f1_std": 0.0084,
+        "accuracy_mean": 0.7631,
+        "rev_auroc_mean": 0.8084,
+        "rev_auroc_std": 0.0034,
+        "rev_ece_mean": 0.134,
+        "delta_mae_mean": 0.3601,
+        "per_control_type": {
+          "native_button": {
+            "n": 213,
+            "macro_f1_mean": 0.5034,
+            "macro_f1_std": 0.0103,
+            "rev_auroc_mean": 0.5763,
+            "rev_ece_mean": 0.1927
+          },
+          "toggle_checkbox": {
+            "n": 167,
+            "macro_f1_mean": 0.4853,
+            "macro_f1_std": 0.0151,
+            "rev_auroc_mean": 0.6724,
+            "rev_ece_mean": 0.1228
+          },
+          "dialog_nav": {
+            "n": 198,
+            "macro_f1_mean": 0.6732,
+            "macro_f1_std": 0.003,
+            "rev_auroc_mean": 0.8973,
+            "rev_ece_mean": 0.1331
+          },
+          "custom_pixel": {
+            "n": 117,
+            "macro_f1_mean": 0.6637,
+            "macro_f1_std": 0.0294,
+            "rev_auroc_mean": 0.8947,
+            "rev_ece_mean": 0.1275
+          }
+        },
+        "seeds": [
+          {
+            "n": 695,
+            "macro_f1": 0.5856,
+            "macro_f1_ci": [
+              0.5517,
+              0.6145
+            ],
+            "accuracy": 0.7683,
+            "rev_auroc": 0.8128,
+            "rev_auroc_ci": [
+              0.7712,
+              0.851
+            ],
+            "rev_ece": 0.1253,
+            "delta_mae": 0.3683,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.5165,
+                "macro_f1_ci": [
+                  0.4084,
+                  0.6073
+                ],
+                "rev_auroc": 0.6159,
+                "rev_auroc_ci": [
+                  0.4965,
+                  0.7241
+                ],
+                "rev_ece": 0.1789
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.4811,
+                "macro_f1_ci": [
+                  0.3956,
+                  0.5867
+                ],
+                "rev_auroc": 0.671,
+                "rev_auroc_ci": [
+                  0.5527,
+                  0.7841
+                ],
+                "rev_ece": 0.13
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.675,
+                "macro_f1_ci": [
+                  0.6341,
+                  0.711
+                ],
+                "rev_auroc": 0.8943,
+                "rev_auroc_ci": [
+                  0.8371,
+                  0.9433
+                ],
+                "rev_ece": 0.1372
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.633,
+                "macro_f1_ci": [
+                  0.5096,
+                  0.7382
+                ],
+                "rev_auroc": 0.8711,
+                "rev_auroc_ci": [
+                  0.8045,
+                  0.9286
+                ],
+                "rev_ece": 0.1387
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.5885,
+            "macro_f1_ci": [
+              0.5565,
+              0.6187
+            ],
+            "accuracy": 0.7655,
+            "rev_auroc": 0.8079,
+            "rev_auroc_ci": [
+              0.7667,
+              0.8457
+            ],
+            "rev_ece": 0.1427,
+            "delta_mae": 0.3666,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.4912,
+                "macro_f1_ci": [
+                  0.4044,
+                  0.584
+                ],
+                "rev_auroc": 0.5658,
+                "rev_auroc_ci": [
+                  0.4463,
+                  0.6791
+                ],
+                "rev_ece": 0.1926
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.5056,
+                "macro_f1_ci": [
+                  0.412,
+                  0.6171
+                ],
+                "rev_auroc": 0.6748,
+                "rev_auroc_ci": [
+                  0.5561,
+                  0.7836
+                ],
+                "rev_ece": 0.1296
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.669,
+                "macro_f1_ci": [
+                  0.6227,
+                  0.7078
+                ],
+                "rev_auroc": 0.9005,
+                "rev_auroc_ci": [
+                  0.8444,
+                  0.9444
+                ],
+                "rev_ece": 0.1283
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.7033,
+                "macro_f1_ci": [
+                  0.5802,
+                  0.81
+                ],
+                "rev_auroc": 0.9057,
+                "rev_auroc_ci": [
+                  0.8505,
+                  0.9522
+                ],
+                "rev_ece": 0.1438
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.5694,
+            "macro_f1_ci": [
+              0.5349,
+              0.6012
+            ],
+            "accuracy": 0.7554,
+            "rev_auroc": 0.8046,
+            "rev_auroc_ci": [
+              0.7638,
+              0.8443
+            ],
+            "rev_ece": 0.1339,
+            "delta_mae": 0.3453,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.5025,
+                "macro_f1_ci": [
+                  0.3971,
+                  0.5802
+                ],
+                "rev_auroc": 0.5471,
+                "rev_auroc_ci": [
+                  0.4263,
+                  0.6618
+                ],
+                "rev_ece": 0.2065
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.4693,
+                "macro_f1_ci": [
+                  0.3995,
+                  0.5494
+                ],
+                "rev_auroc": 0.6715,
+                "rev_auroc_ci": [
+                  0.5478,
+                  0.7897
+                ],
+                "rev_ece": 0.1089
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6757,
+                "macro_f1_ci": [
+                  0.6319,
+                  0.7126
+                ],
+                "rev_auroc": 0.897,
+                "rev_auroc_ci": [
+                  0.8442,
+                  0.941
+                ],
+                "rev_ece": 0.1339
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.6548,
+                "macro_f1_ci": [
+                  0.561,
+                  0.7474
+                ],
+                "rev_auroc": 0.9073,
+                "rev_auroc_ci": [
+                  0.8516,
+                  0.9569
+                ],
+                "rev_ece": 0.1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A3_pixels_tree_nohist": {
+      "arm": "A3_pixels_tree",
+      "use_history": false,
+      "episode_split": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.6242,
+        "macro_f1_std": 0.0429,
+        "accuracy_mean": 0.7455,
+        "rev_auroc_mean": 0.8458,
+        "rev_auroc_std": 0.0023,
+        "rev_ece_mean": 0.0837,
+        "delta_mae_mean": 0.3577,
+        "per_control_type": {
+          "native_button": {
+            "n": 133,
+            "macro_f1_mean": 0.7446,
+            "macro_f1_std": 0.0205,
+            "rev_auroc_mean": 0.862,
+            "rev_ece_mean": 0.1321
+          },
+          "toggle_checkbox": {
+            "n": 68,
+            "macro_f1_mean": 0.7903,
+            "macro_f1_std": 0.0236,
+            "rev_auroc_mean": 0.9219,
+            "rev_ece_mean": 0.1729
+          },
+          "dialog_nav": {
+            "n": 166,
+            "macro_f1_mean": 0.7284,
+            "macro_f1_std": 0.0379,
+            "rev_auroc_mean": 0.8491,
+            "rev_ece_mean": 0.0777
+          },
+          "custom_pixel": {
+            "n": 111,
+            "macro_f1_mean": 0.432,
+            "macro_f1_std": 0.04,
+            "rev_auroc_mean": 0.6535,
+            "rev_ece_mean": 0.1589
+          }
+        },
+        "seeds": [
+          {
+            "n": 478,
+            "macro_f1": 0.5944,
+            "macro_f1_ci": [
+              0.5548,
+              0.6332
+            ],
+            "accuracy": 0.7406,
+            "rev_auroc": 0.8444,
+            "rev_auroc_ci": [
+              0.8053,
+              0.8825
+            ],
+            "rev_ece": 0.0588,
+            "delta_mae": 0.363,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.7314,
+                "macro_f1_ci": [
+                  0.6364,
+                  0.8074
+                ],
+                "rev_auroc": 0.8845,
+                "rev_auroc_ci": [
+                  0.8096,
+                  0.9352
+                ],
+                "rev_ece": 0.0852
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8125,
+                "macro_f1_ci": [
+                  0.7112,
+                  0.8807
+                ],
+                "rev_auroc": 0.9272,
+                "rev_auroc_ci": [
+                  0.8427,
+                  0.9957
+                ],
+                "rev_ece": 0.1765
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.6992,
+                "macro_f1_ci": [
+                  0.6597,
+                  0.7428
+                ],
+                "rev_auroc": 0.8385,
+                "rev_auroc_ci": [
+                  0.7651,
+                  0.9079
+                ],
+                "rev_ece": 0.0963
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.3838,
+                "macro_f1_ci": [
+                  0.2792,
+                  0.486
+                ],
+                "rev_auroc": 0.6502,
+                "rev_auroc_ci": [
+                  0.5486,
+                  0.7433
+                ],
+                "rev_ece": 0.1095
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.5934,
+            "macro_f1_ci": [
+              0.5563,
+              0.638
+            ],
+            "accuracy": 0.7385,
+            "rev_auroc": 0.849,
+            "rev_auroc_ci": [
+              0.8138,
+              0.8869
+            ],
+            "rev_ece": 0.1053,
+            "delta_mae": 0.353,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.7289,
+                "macro_f1_ci": [
+                  0.6307,
+                  0.8146
+                ],
+                "rev_auroc": 0.8544,
+                "rev_auroc_ci": [
+                  0.7751,
+                  0.9108
+                ],
+                "rev_ece": 0.1424
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.7576,
+                "macro_f1_ci": [
+                  0.6377,
+                  0.831
+                ],
+                "rev_auroc": 0.907,
+                "rev_auroc_ci": [
+                  0.8205,
+                  0.98
+                ],
+                "rev_ece": 0.1839
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.704,
+                "macro_f1_ci": [
+                  0.6656,
+                  0.7456
+                ],
+                "rev_auroc": 0.8591,
+                "rev_auroc_ci": [
+                  0.7936,
+                  0.922
+                ],
+                "rev_ece": 0.0748
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.4303,
+                "macro_f1_ci": [
+                  0.2955,
+                  0.538
+                ],
+                "rev_auroc": 0.6531,
+                "rev_auroc_ci": [
+                  0.5548,
+                  0.7468
+                ],
+                "rev_ece": 0.2172
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.6848,
+            "macro_f1_ci": [
+              0.5785,
+              0.7959
+            ],
+            "accuracy": 0.7573,
+            "rev_auroc": 0.844,
+            "rev_auroc_ci": [
+              0.806,
+              0.8831
+            ],
+            "rev_ece": 0.087,
+            "delta_mae": 0.357,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.7735,
+                "macro_f1_ci": [
+                  0.6708,
+                  0.8493
+                ],
+                "rev_auroc": 0.8472,
+                "rev_auroc_ci": [
+                  0.769,
+                  0.9063
+                ],
+                "rev_ece": 0.1686
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8008,
+                "macro_f1_ci": [
+                  0.699,
+                  0.8724
+                ],
+                "rev_auroc": 0.9316,
+                "rev_auroc_ci": [
+                  0.851,
+                  0.993
+                ],
+                "rev_ece": 0.1583
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.7819,
+                "macro_f1_ci": [
+                  0.6652,
+                  0.89
+                ],
+                "rev_auroc": 0.8496,
+                "rev_auroc_ci": [
+                  0.7805,
+                  0.9167
+                ],
+                "rev_ece": 0.0621
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.4818,
+                "macro_f1_ci": [
+                  0.3791,
+                  0.5751
+                ],
+                "rev_auroc": 0.6573,
+                "rev_auroc_ci": [
+                  0.5627,
+                  0.7634
+                ],
+                "rev_ece": 0.1499
+              }
+            }
+          }
+        ]
+      },
+      "heldout_gate_step_ge1": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.6122,
+        "macro_f1_std": 0.0068,
+        "accuracy_mean": 0.778,
+        "rev_auroc_mean": 0.8454,
+        "rev_auroc_std": 0.0085,
+        "rev_ece_mean": 0.0922,
+        "delta_mae_mean": 0.3513,
+        "per_control_type": {
+          "native_button": {
+            "n": 213,
+            "macro_f1_mean": 0.6603,
+            "macro_f1_std": 0.0423,
+            "rev_auroc_mean": 0.766,
+            "rev_ece_mean": 0.1137
+          },
+          "toggle_checkbox": {
+            "n": 167,
+            "macro_f1_mean": 0.691,
+            "macro_f1_std": 0.006,
+            "rev_auroc_mean": 0.7551,
+            "rev_ece_mean": 0.1047
+          },
+          "dialog_nav": {
+            "n": 198,
+            "macro_f1_mean": 0.6916,
+            "macro_f1_std": 0.0078,
+            "rev_auroc_mean": 0.8923,
+            "rev_ece_mean": 0.082
+          },
+          "custom_pixel": {
+            "n": 117,
+            "macro_f1_mean": 0.4667,
+            "macro_f1_std": 0.0876,
+            "rev_auroc_mean": 0.7108,
+            "rev_ece_mean": 0.1164
+          }
+        },
+        "seeds": [
+          {
+            "n": 695,
+            "macro_f1": 0.6132,
+            "macro_f1_ci": [
+              0.5866,
+              0.6389
+            ],
+            "accuracy": 0.7727,
+            "rev_auroc": 0.8339,
+            "rev_auroc_ci": [
+              0.7986,
+              0.8666
+            ],
+            "rev_ece": 0.1145,
+            "delta_mae": 0.3692,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.6595,
+                "macro_f1_ci": [
+                  0.5835,
+                  0.7423
+                ],
+                "rev_auroc": 0.7314,
+                "rev_auroc_ci": [
+                  0.6307,
+                  0.8165
+                ],
+                "rev_ece": 0.1358
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6837,
+                "macro_f1_ci": [
+                  0.6521,
+                  0.7073
+                ],
+                "rev_auroc": 0.7377,
+                "rev_auroc_ci": [
+                  0.6209,
+                  0.8515
+                ],
+                "rev_ece": 0.1325
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6988,
+                "macro_f1_ci": [
+                  0.6624,
+                  0.7301
+                ],
+                "rev_auroc": 0.8939,
+                "rev_auroc_ci": [
+                  0.8406,
+                  0.936
+                ],
+                "rev_ece": 0.1033
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.3674,
+                "macro_f1_ci": [
+                  0.2875,
+                  0.4542
+                ],
+                "rev_auroc": 0.7022,
+                "rev_auroc_ci": [
+                  0.603,
+                  0.795
+                ],
+                "rev_ece": 0.1579
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.6035,
+            "macro_f1_ci": [
+              0.5756,
+              0.6284
+            ],
+            "accuracy": 0.7698,
+            "rev_auroc": 0.848,
+            "rev_auroc_ci": [
+              0.8153,
+              0.8808
+            ],
+            "rev_ece": 0.0806,
+            "delta_mae": 0.3542,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.6088,
+                "macro_f1_ci": [
+                  0.5091,
+                  0.6859
+                ],
+                "rev_auroc": 0.7651,
+                "rev_auroc_ci": [
+                  0.668,
+                  0.8467
+                ],
+                "rev_ece": 0.1056
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6911,
+                "macro_f1_ci": [
+                  0.6657,
+                  0.7142
+                ],
+                "rev_auroc": 0.7725,
+                "rev_auroc_ci": [
+                  0.6599,
+                  0.8852
+                ],
+                "rev_ece": 0.0912
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6951,
+                "macro_f1_ci": [
+                  0.6608,
+                  0.7288
+                ],
+                "rev_auroc": 0.8913,
+                "rev_auroc_ci": [
+                  0.8408,
+                  0.9328
+                ],
+                "rev_ece": 0.0642
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.4522,
+                "macro_f1_ci": [
+                  0.3285,
+                  0.5625
+                ],
+                "rev_auroc": 0.7073,
+                "rev_auroc_ci": [
+                  0.6149,
+                  0.7953
+                ],
+                "rev_ece": 0.1159
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.62,
+            "macro_f1_ci": [
+              0.5922,
+              0.6457
+            ],
+            "accuracy": 0.7914,
+            "rev_auroc": 0.8543,
+            "rev_auroc_ci": [
+              0.823,
+              0.887
+            ],
+            "rev_ece": 0.0814,
+            "delta_mae": 0.3304,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7125,
+                "macro_f1_ci": [
+                  0.6218,
+                  0.7866
+                ],
+                "rev_auroc": 0.8014,
+                "rev_auroc_ci": [
+                  0.7209,
+                  0.8748
+                ],
+                "rev_ece": 0.0996
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6983,
+                "macro_f1_ci": [
+                  0.6735,
+                  0.7194
+                ],
+                "rev_auroc": 0.7552,
+                "rev_auroc_ci": [
+                  0.6281,
+                  0.8773
+                ],
+                "rev_ece": 0.0905
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6808,
+                "macro_f1_ci": [
+                  0.6414,
+                  0.7172
+                ],
+                "rev_auroc": 0.8917,
+                "rev_auroc_ci": [
+                  0.8383,
+                  0.935
+                ],
+                "rev_ece": 0.0786
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.5806,
+                "macro_f1_ci": [
+                  0.4654,
+                  0.6764
+                ],
+                "rev_auroc": 0.7229,
+                "rev_auroc_ci": [
+                  0.6253,
+                  0.8096
+                ],
+                "rev_ece": 0.0754
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A3_pixels_tree_hist": {
+      "arm": "A3_pixels_tree",
+      "use_history": true,
+      "episode_split": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.8602,
+        "macro_f1_std": 0.0143,
+        "accuracy_mean": 0.8438,
+        "rev_auroc_mean": 0.9547,
+        "rev_auroc_std": 0.0004,
+        "rev_ece_mean": 0.0828,
+        "delta_mae_mean": 0.2627,
+        "per_control_type": {
+          "native_button": {
+            "n": 133,
+            "macro_f1_mean": 0.8421,
+            "macro_f1_std": 0.0276,
+            "rev_auroc_mean": 0.9641,
+            "rev_ece_mean": 0.0899
+          },
+          "toggle_checkbox": {
+            "n": 68,
+            "macro_f1_mean": 0.9031,
+            "macro_f1_std": 0.0113,
+            "rev_auroc_mean": 0.9766,
+            "rev_ece_mean": 0.0724
+          },
+          "dialog_nav": {
+            "n": 166,
+            "macro_f1_mean": 0.9057,
+            "macro_f1_std": 0.0076,
+            "rev_auroc_mean": 0.9674,
+            "rev_ece_mean": 0.0737
+          },
+          "custom_pixel": {
+            "n": 111,
+            "macro_f1_mean": 0.6606,
+            "macro_f1_std": 0.0206,
+            "rev_auroc_mean": 0.885,
+            "rev_ece_mean": 0.1524
+          }
+        },
+        "seeds": [
+          {
+            "n": 478,
+            "macro_f1": 0.8656,
+            "macro_f1_ci": [
+              0.8348,
+              0.8947
+            ],
+            "accuracy": 0.8431,
+            "rev_auroc": 0.9547,
+            "rev_auroc_ci": [
+              0.9381,
+              0.9697
+            ],
+            "rev_ece": 0.0857,
+            "delta_mae": 0.2634,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.8554,
+                "macro_f1_ci": [
+                  0.7647,
+                  0.9195
+                ],
+                "rev_auroc": 0.9634,
+                "rev_auroc_ci": [
+                  0.9318,
+                  0.9873
+                ],
+                "rev_ece": 0.0751
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.8893,
+                "macro_f1_ci": [
+                  0.8099,
+                  0.9507
+                ],
+                "rev_auroc": 0.9772,
+                "rev_auroc_ci": [
+                  0.9464,
+                  0.9996
+                ],
+                "rev_ece": 0.0796
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9132,
+                "macro_f1_ci": [
+                  0.8733,
+                  0.9462
+                ],
+                "rev_auroc": 0.9719,
+                "rev_auroc_ci": [
+                  0.9507,
+                  0.9878
+                ],
+                "rev_ece": 0.078
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6328,
+                "macro_f1_ci": [
+                  0.5108,
+                  0.7457
+                ],
+                "rev_auroc": 0.8789,
+                "rev_auroc_ci": [
+                  0.8114,
+                  0.9341
+                ],
+                "rev_ece": 0.1651
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.8744,
+            "macro_f1_ci": [
+              0.8411,
+              0.9007
+            ],
+            "accuracy": 0.8494,
+            "rev_auroc": 0.9552,
+            "rev_auroc_ci": [
+              0.9391,
+              0.9691
+            ],
+            "rev_ece": 0.0906,
+            "delta_mae": 0.2678,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.8672,
+                "macro_f1_ci": [
+                  0.7856,
+                  0.9294
+                ],
+                "rev_auroc": 0.9694,
+                "rev_auroc_ci": [
+                  0.9407,
+                  0.9896
+                ],
+                "rev_ece": 0.0878
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.9171,
+                "macro_f1_ci": [
+                  0.844,
+                  0.967
+                ],
+                "rev_auroc": 0.9746,
+                "rev_auroc_ci": [
+                  0.938,
+                  0.9996
+                ],
+                "rev_ece": 0.0718
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9087,
+                "macro_f1_ci": [
+                  0.8664,
+                  0.9432
+                ],
+                "rev_auroc": 0.9664,
+                "rev_auroc_ci": [
+                  0.9433,
+                  0.986
+                ],
+                "rev_ece": 0.0719
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6667,
+                "macro_f1_ci": [
+                  0.5572,
+                  0.7706
+                ],
+                "rev_auroc": 0.8789,
+                "rev_auroc_ci": [
+                  0.8152,
+                  0.9397
+                ],
+                "rev_ece": 0.152
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.8407,
+            "macro_f1_ci": [
+              0.7622,
+              0.8829
+            ],
+            "accuracy": 0.8389,
+            "rev_auroc": 0.9543,
+            "rev_auroc_ci": [
+              0.9377,
+              0.9688
+            ],
+            "rev_ece": 0.072,
+            "delta_mae": 0.2568,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.8037,
+                "macro_f1_ci": [
+                  0.7087,
+                  0.8765
+                ],
+                "rev_auroc": 0.9596,
+                "rev_auroc_ci": [
+                  0.9248,
+                  0.9839
+                ],
+                "rev_ece": 0.1067
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.903,
+                "macro_f1_ci": [
+                  0.8329,
+                  0.9593
+                ],
+                "rev_auroc": 0.9781,
+                "rev_auroc_ci": [
+                  0.9482,
+                  0.9982
+                ],
+                "rev_ece": 0.0658
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.8953,
+                "macro_f1_ci": [
+                  0.8156,
+                  0.9438
+                ],
+                "rev_auroc": 0.9638,
+                "rev_auroc_ci": [
+                  0.9382,
+                  0.9827
+                ],
+                "rev_ece": 0.0713
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.6822,
+                "macro_f1_ci": [
+                  0.5596,
+                  0.7927
+                ],
+                "rev_auroc": 0.8971,
+                "rev_auroc_ci": [
+                  0.8356,
+                  0.9493
+                ],
+                "rev_ece": 0.1402
+              }
+            }
+          }
+        ]
+      },
+      "heldout_gate_step_ge1": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.6429,
+        "macro_f1_std": 0.0063,
+        "accuracy_mean": 0.811,
+        "rev_auroc_mean": 0.8283,
+        "rev_auroc_std": 0.0036,
+        "rev_ece_mean": 0.1373,
+        "delta_mae_mean": 0.2662,
+        "per_control_type": {
+          "native_button": {
+            "n": 213,
+            "macro_f1_mean": 0.6975,
+            "macro_f1_std": 0.0155,
+            "rev_auroc_mean": 0.6926,
+            "rev_ece_mean": 0.1781
+          },
+          "toggle_checkbox": {
+            "n": 167,
+            "macro_f1_mean": 0.6879,
+            "macro_f1_std": 0.0031,
+            "rev_auroc_mean": 0.7099,
+            "rev_ece_mean": 0.1142
+          },
+          "dialog_nav": {
+            "n": 198,
+            "macro_f1_mean": 0.711,
+            "macro_f1_std": 0.002,
+            "rev_auroc_mean": 0.8713,
+            "rev_ece_mean": 0.1371
+          },
+          "custom_pixel": {
+            "n": 117,
+            "macro_f1_mean": 0.6683,
+            "macro_f1_std": 0.0591,
+            "rev_auroc_mean": 0.897,
+            "rev_ece_mean": 0.1192
+          }
+        },
+        "seeds": [
+          {
+            "n": 695,
+            "macro_f1": 0.6468,
+            "macro_f1_ci": [
+              0.6202,
+              0.671
+            ],
+            "accuracy": 0.8158,
+            "rev_auroc": 0.8279,
+            "rev_auroc_ci": [
+              0.7933,
+              0.8669
+            ],
+            "rev_ece": 0.1374,
+            "delta_mae": 0.2666,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.6786,
+                "macro_f1_ci": [
+                  0.5793,
+                  0.7536
+                ],
+                "rev_auroc": 0.6805,
+                "rev_auroc_ci": [
+                  0.5771,
+                  0.785
+                ],
+                "rev_ece": 0.1828
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6899,
+                "macro_f1_ci": [
+                  0.6606,
+                  0.7118
+                ],
+                "rev_auroc": 0.7139,
+                "rev_auroc_ci": [
+                  0.5963,
+                  0.8342
+                ],
+                "rev_ece": 0.1115
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.7116,
+                "macro_f1_ci": [
+                  0.6765,
+                  0.7435
+                ],
+                "rev_auroc": 0.8777,
+                "rev_auroc_ci": [
+                  0.8158,
+                  0.9292
+                ],
+                "rev_ece": 0.1352
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.7221,
+                "macro_f1_ci": [
+                  0.592,
+                  0.8204
+                ],
+                "rev_auroc": 0.8911,
+                "rev_auroc_ci": [
+                  0.8258,
+                  0.9451
+                ],
+                "rev_ece": 0.1148
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.634,
+            "macro_f1_ci": [
+              0.606,
+              0.6603
+            ],
+            "accuracy": 0.8058,
+            "rev_auroc": 0.8241,
+            "rev_auroc_ci": [
+              0.7884,
+              0.8612
+            ],
+            "rev_ece": 0.1403,
+            "delta_mae": 0.2679,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.6975,
+                "macro_f1_ci": [
+                  0.6117,
+                  0.7702
+                ],
+                "rev_auroc": 0.6867,
+                "rev_auroc_ci": [
+                  0.5817,
+                  0.7894
+                ],
+                "rev_ece": 0.1833
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6903,
+                "macro_f1_ci": [
+                  0.6607,
+                  0.7124
+                ],
+                "rev_auroc": 0.704,
+                "rev_auroc_ci": [
+                  0.5807,
+                  0.8328
+                ],
+                "rev_ece": 0.1105
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.7083,
+                "macro_f1_ci": [
+                  0.6705,
+                  0.7394
+                ],
+                "rev_auroc": 0.869,
+                "rev_auroc_ci": [
+                  0.8025,
+                  0.922
+                ],
+                "rev_ece": 0.1382
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.5861,
+                "macro_f1_ci": [
+                  0.4854,
+                  0.6791
+                ],
+                "rev_auroc": 0.8968,
+                "rev_auroc_ci": [
+                  0.8339,
+                  0.947
+                ],
+                "rev_ece": 0.1235
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.648,
+            "macro_f1_ci": [
+              0.6227,
+              0.6729
+            ],
+            "accuracy": 0.8115,
+            "rev_auroc": 0.8328,
+            "rev_auroc_ci": [
+              0.7972,
+              0.87
+            ],
+            "rev_ece": 0.1342,
+            "delta_mae": 0.2641,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7165,
+                "macro_f1_ci": [
+                  0.6376,
+                  0.7878
+                ],
+                "rev_auroc": 0.7105,
+                "rev_auroc_ci": [
+                  0.6173,
+                  0.8008
+                ],
+                "rev_ece": 0.1683
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.6835,
+                "macro_f1_ci": [
+                  0.6516,
+                  0.706
+                ],
+                "rev_auroc": 0.7118,
+                "rev_auroc_ci": [
+                  0.5956,
+                  0.836
+                ],
+                "rev_ece": 0.1207
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.7132,
+                "macro_f1_ci": [
+                  0.6777,
+                  0.7454
+                ],
+                "rev_auroc": 0.8673,
+                "rev_auroc_ci": [
+                  0.7954,
+                  0.9238
+                ],
+                "rev_ece": 0.138
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.6968,
+                "macro_f1_ci": [
+                  0.5815,
+                  0.7986
+                ],
+                "rev_auroc": 0.9032,
+                "rev_auroc_ci": [
+                  0.8457,
+                  0.9508
+                ],
+                "rev_ece": 0.1194
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A4_oracle_nohist": {
+      "arm": "A4_oracle",
+      "use_history": false,
+      "episode_split": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.9135,
+        "macro_f1_std": 0.0065,
+        "accuracy_mean": 0.9519,
+        "rev_auroc_mean": 0.9964,
+        "rev_auroc_std": 0.0002,
+        "rev_ece_mean": 0.0197,
+        "delta_mae_mean": 0.1219,
+        "per_control_type": {
+          "native_button": {
+            "n": 133,
+            "macro_f1_mean": 0.928,
+            "macro_f1_std": 0.0171,
+            "rev_auroc_mean": 0.9979,
+            "rev_ece_mean": 0.027
+          },
+          "toggle_checkbox": {
+            "n": 68,
+            "macro_f1_mean": 0.9956,
+            "macro_f1_std": 0.0063,
+            "rev_auroc_mean": 1.0,
+            "rev_ece_mean": 0.0077
+          },
+          "dialog_nav": {
+            "n": 166,
+            "macro_f1_mean": 0.969,
+            "macro_f1_std": 0.0087,
+            "rev_auroc_mean": 1.0,
+            "rev_ece_mean": 0.0022
+          },
+          "custom_pixel": {
+            "n": 111,
+            "macro_f1_mean": 0.7393,
+            "macro_f1_std": 0.0127,
+            "rev_auroc_mean": 0.9635,
+            "rev_ece_mean": 0.0719
+          }
+        },
+        "seeds": [
+          {
+            "n": 478,
+            "macro_f1": 0.9203,
+            "macro_f1_ci": [
+              0.8472,
+              0.9589
+            ],
+            "accuracy": 0.9603,
+            "rev_auroc": 0.9966,
+            "rev_auroc_ci": [
+              0.9937,
+              0.9988
+            ],
+            "rev_ece": 0.0221,
+            "delta_mae": 0.1236,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.9438,
+                "macro_f1_ci": [
+                  0.8807,
+                  0.99
+                ],
+                "rev_auroc": 0.9971,
+                "rev_auroc_ci": [
+                  0.9907,
+                  1.0
+                ],
+                "rev_ece": 0.0296
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 1.0,
+                "macro_f1_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0057
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9751,
+                "macro_f1_ci": [
+                  0.9072,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0021
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.7544,
+                "macro_f1_ci": [
+                  0.6471,
+                  0.8564
+                ],
+                "rev_auroc": 0.9641,
+                "rev_auroc_ci": [
+                  0.9332,
+                  0.9875
+                ],
+                "rev_ece": 0.0684
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.9047,
+            "macro_f1_ci": [
+              0.8291,
+              0.9463
+            ],
+            "accuracy": 0.9435,
+            "rev_auroc": 0.9964,
+            "rev_auroc_ci": [
+              0.9935,
+              0.9986
+            ],
+            "rev_ece": 0.0159,
+            "delta_mae": 0.1217,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.9042,
+                "macro_f1_ci": [
+                  0.8269,
+                  0.9662
+                ],
+                "rev_auroc": 0.9981,
+                "rev_auroc_ci": [
+                  0.9937,
+                  1.0
+                ],
+                "rev_ece": 0.0238
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 1.0,
+                "macro_f1_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0068
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9567,
+                "macro_f1_ci": [
+                  0.8894,
+                  0.9945
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.002
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.7233,
+                "macro_f1_ci": [
+                  0.5901,
+                  0.8305
+                ],
+                "rev_auroc": 0.9654,
+                "rev_auroc_ci": [
+                  0.9361,
+                  0.9887
+                ],
+                "rev_ece": 0.0658
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.9154,
+            "macro_f1_ci": [
+              0.8419,
+              0.9533
+            ],
+            "accuracy": 0.9519,
+            "rev_auroc": 0.9961,
+            "rev_auroc_ci": [
+              0.9927,
+              0.9986
+            ],
+            "rev_ece": 0.0212,
+            "delta_mae": 0.1204,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.9359,
+                "macro_f1_ci": [
+                  0.8781,
+                  0.9856
+                ],
+                "rev_auroc": 0.9986,
+                "rev_auroc_ci": [
+                  0.9951,
+                  1.0
+                ],
+                "rev_ece": 0.0276
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.9867,
+                "macro_f1_ci": [
+                  0.9548,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0106
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9751,
+                "macro_f1_ci": [
+                  0.9072,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0026
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.7402,
+                "macro_f1_ci": [
+                  0.628,
+                  0.8446
+                ],
+                "rev_auroc": 0.9609,
+                "rev_auroc_ci": [
+                  0.9278,
+                  0.9861
+                ],
+                "rev_ece": 0.0815
+              }
+            }
+          }
+        ]
+      },
+      "heldout_gate_step_ge1": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.6555,
+        "macro_f1_std": 0.0296,
+        "accuracy_mean": 0.812,
+        "rev_auroc_mean": 0.9669,
+        "rev_auroc_std": 0.0062,
+        "rev_ece_mean": 0.1809,
+        "delta_mae_mean": 0.1933,
+        "per_control_type": {
+          "native_button": {
+            "n": 213,
+            "macro_f1_mean": 0.7254,
+            "macro_f1_std": 0.0561,
+            "rev_auroc_mean": 0.9903,
+            "rev_ece_mean": 0.2711
+          },
+          "toggle_checkbox": {
+            "n": 167,
+            "macro_f1_mean": 0.8512,
+            "macro_f1_std": 0.0505,
+            "rev_auroc_mean": 0.9713,
+            "rev_ece_mean": 0.1146
+          },
+          "dialog_nav": {
+            "n": 198,
+            "macro_f1_mean": 0.6665,
+            "macro_f1_std": 0.0061,
+            "rev_auroc_mean": 0.9811,
+            "rev_ece_mean": 0.2077
+          },
+          "custom_pixel": {
+            "n": 117,
+            "macro_f1_mean": 0.7767,
+            "macro_f1_std": 0.0323,
+            "rev_auroc_mean": 0.9606,
+            "rev_ece_mean": 0.118
+          }
+        },
+        "seeds": [
+          {
+            "n": 695,
+            "macro_f1": 0.6168,
+            "macro_f1_ci": [
+              0.5887,
+              0.6438
+            ],
+            "accuracy": 0.754,
+            "rev_auroc": 0.9582,
+            "rev_auroc_ci": [
+              0.9445,
+              0.9712
+            ],
+            "rev_ece": 0.2182,
+            "delta_mae": 0.2103,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.6607,
+                "macro_f1_ci": [
+                  0.5626,
+                  0.732
+                ],
+                "rev_auroc": 0.9913,
+                "rev_auroc_ci": [
+                  0.9792,
+                  0.9998
+                ],
+                "rev_ece": 0.3434
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.7869,
+                "macro_f1_ci": [
+                  0.7224,
+                  0.8462
+                ],
+                "rev_auroc": 0.9507,
+                "rev_auroc_ci": [
+                  0.9193,
+                  0.9768
+                ],
+                "rev_ece": 0.1438
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6583,
+                "macro_f1_ci": [
+                  0.6125,
+                  0.6985
+                ],
+                "rev_auroc": 0.967,
+                "rev_auroc_ci": [
+                  0.9445,
+                  0.9862
+                ],
+                "rev_ece": 0.2112
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.7329,
+                "macro_f1_ci": [
+                  0.5902,
+                  0.8369
+                ],
+                "rev_auroc": 0.9625,
+                "rev_auroc_ci": [
+                  0.9317,
+                  0.9857
+                ],
+                "rev_ece": 0.1283
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.6609,
+            "macro_f1_ci": [
+              0.6371,
+              0.6846
+            ],
+            "accuracy": 0.8129,
+            "rev_auroc": 0.9702,
+            "rev_auroc_ci": [
+              0.9579,
+              0.9806
+            ],
+            "rev_ece": 0.1881,
+            "delta_mae": 0.1937,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7179,
+                "macro_f1_ci": [
+                  0.622,
+                  0.7924
+                ],
+                "rev_auroc": 0.9906,
+                "rev_auroc_ci": [
+                  0.9715,
+                  1.0
+                ],
+                "rev_ece": 0.2955
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.8563,
+                "macro_f1_ci": [
+                  0.7995,
+                  0.9039
+                ],
+                "rev_auroc": 0.9798,
+                "rev_auroc_ci": [
+                  0.956,
+                  0.9952
+                ],
+                "rev_ece": 0.1169
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6685,
+                "macro_f1_ci": [
+                  0.626,
+                  0.7086
+                ],
+                "rev_auroc": 0.9867,
+                "rev_auroc_ci": [
+                  0.9715,
+                  0.9977
+                ],
+                "rev_ece": 0.2086
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.7871,
+                "macro_f1_ci": [
+                  0.6502,
+                  0.8711
+                ],
+                "rev_auroc": 0.9587,
+                "rev_auroc_ci": [
+                  0.9256,
+                  0.9837
+                ],
+                "rev_ece": 0.1081
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.6888,
+            "macro_f1_ci": [
+              0.6613,
+              0.7104
+            ],
+            "accuracy": 0.8691,
+            "rev_auroc": 0.9723,
+            "rev_auroc_ci": [
+              0.9617,
+              0.9818
+            ],
+            "rev_ece": 0.1364,
+            "delta_mae": 0.1759,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7975,
+                "macro_f1_ci": [
+                  0.7095,
+                  0.8769
+                ],
+                "rev_auroc": 0.9891,
+                "rev_auroc_ci": [
+                  0.975,
+                  0.9982
+                ],
+                "rev_ece": 0.1744
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.9104,
+                "macro_f1_ci": [
+                  0.8471,
+                  0.9536
+                ],
+                "rev_auroc": 0.9834,
+                "rev_auroc_ci": [
+                  0.9611,
+                  0.9993
+                ],
+                "rev_ece": 0.0831
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6728,
+                "macro_f1_ci": [
+                  0.6296,
+                  0.7111
+                ],
+                "rev_auroc": 0.9896,
+                "rev_auroc_ci": [
+                  0.9786,
+                  0.9981
+                ],
+                "rev_ece": 0.2034
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.81,
+                "macro_f1_ci": [
+                  0.6903,
+                  0.8933
+                ],
+                "rev_auroc": 0.9606,
+                "rev_auroc_ci": [
+                  0.9294,
+                  0.9851
+                ],
+                "rev_ece": 0.1176
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A4_oracle_hist": {
+      "arm": "A4_oracle",
+      "use_history": true,
+      "episode_split": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.9208,
+        "macro_f1_std": 0.0013,
+        "accuracy_mean": 0.9575,
+        "rev_auroc_mean": 0.997,
+        "rev_auroc_std": 0.0002,
+        "rev_ece_mean": 0.02,
+        "delta_mae_mean": 0.1283,
+        "per_control_type": {
+          "native_button": {
+            "n": 133,
+            "macro_f1_mean": 0.9277,
+            "macro_f1_std": 0.0052,
+            "rev_auroc_mean": 0.9986,
+            "rev_ece_mean": 0.0272
+          },
+          "toggle_checkbox": {
+            "n": 68,
+            "macro_f1_mean": 0.9864,
+            "macro_f1_std": 0.0111,
+            "rev_auroc_mean": 1.0,
+            "rev_ece_mean": 0.0129
+          },
+          "dialog_nav": {
+            "n": 166,
+            "macro_f1_mean": 0.9751,
+            "macro_f1_std": 0.0,
+            "rev_auroc_mean": 1.0,
+            "rev_ece_mean": 0.0022
+          },
+          "custom_pixel": {
+            "n": 111,
+            "macro_f1_mean": 0.7803,
+            "macro_f1_std": 0.0089,
+            "rev_auroc_mean": 0.9767,
+            "rev_ece_mean": 0.076
+          }
+        },
+        "seeds": [
+          {
+            "n": 478,
+            "macro_f1": 0.9191,
+            "macro_f1_ci": [
+              0.8441,
+              0.9552
+            ],
+            "accuracy": 0.9561,
+            "rev_auroc": 0.997,
+            "rev_auroc_ci": [
+              0.9943,
+              0.9989
+            ],
+            "rev_ece": 0.0184,
+            "delta_mae": 0.1313,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.935,
+                "macro_f1_ci": [
+                  0.8755,
+                  0.9868
+                ],
+                "rev_auroc": 0.9986,
+                "rev_auroc_ci": [
+                  0.9954,
+                  1.0
+                ],
+                "rev_ece": 0.0258
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.9729,
+                "macro_f1_ci": [
+                  0.9239,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0154
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9751,
+                "macro_f1_ci": [
+                  0.9072,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0023
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.7783,
+                "macro_f1_ci": [
+                  0.6543,
+                  0.8781
+                ],
+                "rev_auroc": 0.9766,
+                "rev_auroc_ci": [
+                  0.9543,
+                  0.9932
+                ],
+                "rev_ece": 0.0706
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.9209,
+            "macro_f1_ci": [
+              0.8474,
+              0.9584
+            ],
+            "accuracy": 0.9582,
+            "rev_auroc": 0.9973,
+            "rev_auroc_ci": [
+              0.9948,
+              0.9991
+            ],
+            "rev_ece": 0.0183,
+            "delta_mae": 0.1238,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.9236,
+                "macro_f1_ci": [
+                  0.856,
+                  0.9766
+                ],
+                "rev_auroc": 0.999,
+                "rev_auroc_ci": [
+                  0.997,
+                  1.0
+                ],
+                "rev_ece": 0.0179
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 1.0,
+                "macro_f1_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0098
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9751,
+                "macro_f1_ci": [
+                  0.9072,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0012
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.7705,
+                "macro_f1_ci": [
+                  0.6452,
+                  0.8718
+                ],
+                "rev_auroc": 0.9782,
+                "rev_auroc_ci": [
+                  0.9569,
+                  0.9936
+                ],
+                "rev_ece": 0.073
+              }
+            }
+          },
+          {
+            "n": 478,
+            "macro_f1": 0.9223,
+            "macro_f1_ci": [
+              0.8468,
+              0.9595
+            ],
+            "accuracy": 0.9582,
+            "rev_auroc": 0.9968,
+            "rev_auroc_ci": [
+              0.994,
+              0.9988
+            ],
+            "rev_ece": 0.0233,
+            "delta_mae": 0.1298,
+            "per_control_type": {
+              "native_button": {
+                "n": 133,
+                "macro_f1": 0.9245,
+                "macro_f1_ci": [
+                  0.8611,
+                  0.9808
+                ],
+                "rev_auroc": 0.9981,
+                "rev_auroc_ci": [
+                  0.9943,
+                  1.0
+                ],
+                "rev_ece": 0.0379
+              },
+              "toggle_checkbox": {
+                "n": 68,
+                "macro_f1": 0.9862,
+                "macro_f1_ci": [
+                  0.9443,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0135
+              },
+              "dialog_nav": {
+                "n": 166,
+                "macro_f1": 0.9751,
+                "macro_f1_ci": [
+                  0.9072,
+                  1.0
+                ],
+                "rev_auroc": 1.0,
+                "rev_auroc_ci": [
+                  1.0,
+                  1.0
+                ],
+                "rev_ece": 0.0031
+              },
+              "custom_pixel": {
+                "n": 111,
+                "macro_f1": 0.7921,
+                "macro_f1_ci": [
+                  0.6726,
+                  0.8976
+                ],
+                "rev_auroc": 0.9753,
+                "rev_auroc_ci": [
+                  0.9528,
+                  0.9922
+                ],
+                "rev_ece": 0.0845
+              }
+            }
+          }
+        ]
+      },
+      "heldout_gate_step_ge1": {
+        "n_seeds": 3,
+        "macro_f1_mean": 0.654,
+        "macro_f1_std": 0.0218,
+        "accuracy_mean": 0.799,
+        "rev_auroc_mean": 0.9604,
+        "rev_auroc_std": 0.0135,
+        "rev_ece_mean": 0.1988,
+        "delta_mae_mean": 0.1911,
+        "per_control_type": {
+          "native_button": {
+            "n": 213,
+            "macro_f1_mean": 0.7271,
+            "macro_f1_std": 0.0529,
+            "rev_auroc_mean": 0.9774,
+            "rev_ece_mean": 0.3129
+          },
+          "toggle_checkbox": {
+            "n": 167,
+            "macro_f1_mean": 0.8305,
+            "macro_f1_std": 0.0265,
+            "rev_auroc_mean": 0.967,
+            "rev_ece_mean": 0.1332
+          },
+          "dialog_nav": {
+            "n": 198,
+            "macro_f1_mean": 0.6728,
+            "macro_f1_std": 0.0146,
+            "rev_auroc_mean": 0.9792,
+            "rev_ece_mean": 0.2089
+          },
+          "custom_pixel": {
+            "n": 117,
+            "macro_f1_mean": 0.794,
+            "macro_f1_std": 0.0195,
+            "rev_auroc_mean": 0.9631,
+            "rev_ece_mean": 0.1081
+          }
+        },
+        "seeds": [
+          {
+            "n": 695,
+            "macro_f1": 0.6275,
+            "macro_f1_ci": [
+              0.6008,
+              0.6534
+            ],
+            "accuracy": 0.7597,
+            "rev_auroc": 0.9413,
+            "rev_auroc_ci": [
+              0.9237,
+              0.9569
+            ],
+            "rev_ece": 0.2181,
+            "delta_mae": 0.2064,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.6759,
+                "macro_f1_ci": [
+                  0.5895,
+                  0.7451
+                ],
+                "rev_auroc": 0.9645,
+                "rev_auroc_ci": [
+                  0.9341,
+                  0.9879
+                ],
+                "rev_ece": 0.3485
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.7963,
+                "macro_f1_ci": [
+                  0.7392,
+                  0.8519
+                ],
+                "rev_auroc": 0.9393,
+                "rev_auroc_ci": [
+                  0.9045,
+                  0.9693
+                ],
+                "rev_ece": 0.1475
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6532,
+                "macro_f1_ci": [
+                  0.6044,
+                  0.6978
+                ],
+                "rev_auroc": 0.9436,
+                "rev_auroc_ci": [
+                  0.9146,
+                  0.9704
+                ],
+                "rev_ece": 0.2102
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.8047,
+                "macro_f1_ci": [
+                  0.6733,
+                  0.8919
+                ],
+                "rev_auroc": 0.957,
+                "rev_auroc_ci": [
+                  0.9227,
+                  0.9831
+                ],
+                "rev_ece": 0.1158
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.6534,
+            "macro_f1_ci": [
+              0.626,
+              0.6761
+            ],
+            "accuracy": 0.7986,
+            "rev_auroc": 0.9692,
+            "rev_auroc_ci": [
+              0.9566,
+              0.9798
+            ],
+            "rev_ece": 0.2036,
+            "delta_mae": 0.1883,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.7055,
+                "macro_f1_ci": [
+                  0.6189,
+                  0.7773
+                ],
+                "rev_auroc": 0.9832,
+                "rev_auroc_ci": [
+                  0.9601,
+                  0.9981
+                ],
+                "rev_ece": 0.333
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.8342,
+                "macro_f1_ci": [
+                  0.772,
+                  0.8861
+                ],
+                "rev_auroc": 0.9775,
+                "rev_auroc_ci": [
+                  0.9584,
+                  0.993
+                ],
+                "rev_ece": 0.1355
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6884,
+                "macro_f1_ci": [
+                  0.6468,
+                  0.7248
+                ],
+                "rev_auroc": 0.9956,
+                "rev_auroc_ci": [
+                  0.9893,
+                  1.0
+                ],
+                "rev_ece": 0.2087
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.7666,
+                "macro_f1_ci": [
+                  0.6353,
+                  0.8657
+                ],
+                "rev_auroc": 0.9651,
+                "rev_auroc_ci": [
+                  0.9352,
+                  0.987
+                ],
+                "rev_ece": 0.1138
+              }
+            }
+          },
+          {
+            "n": 695,
+            "macro_f1": 0.681,
+            "macro_f1_ci": [
+              0.6591,
+              0.7047
+            ],
+            "accuracy": 0.8388,
+            "rev_auroc": 0.9708,
+            "rev_auroc_ci": [
+              0.9598,
+              0.9807
+            ],
+            "rev_ece": 0.1747,
+            "delta_mae": 0.1786,
+            "per_control_type": {
+              "native_button": {
+                "n": 213,
+                "macro_f1": 0.8,
+                "macro_f1_ci": [
+                  0.7257,
+                  0.866
+                ],
+                "rev_auroc": 0.9844,
+                "rev_auroc_ci": [
+                  0.9703,
+                  0.9948
+                ],
+                "rev_ece": 0.2573
+              },
+              "toggle_checkbox": {
+                "n": 167,
+                "macro_f1": 0.861,
+                "macro_f1_ci": [
+                  0.7988,
+                  0.9113
+                ],
+                "rev_auroc": 0.9841,
+                "rev_auroc_ci": [
+                  0.9674,
+                  0.9963
+                ],
+                "rev_ece": 0.1165
+              },
+              "dialog_nav": {
+                "n": 198,
+                "macro_f1": 0.6768,
+                "macro_f1_ci": [
+                  0.634,
+                  0.7165
+                ],
+                "rev_auroc": 0.9983,
+                "rev_auroc_ci": [
+                  0.9936,
+                  1.0
+                ],
+                "rev_ece": 0.2078
+              },
+              "custom_pixel": {
+                "n": 117,
+                "macro_f1": 0.8106,
+                "macro_f1_ci": [
+                  0.69,
+                  0.8932
+                ],
+                "rev_auroc": 0.9673,
+                "rev_auroc_ci": [
+                  0.9384,
+                  0.9883
+                ],
+                "rev_ece": 0.0947
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_sec": 300.48
+}

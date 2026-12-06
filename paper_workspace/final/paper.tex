@@ -1,0 +1,258 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{booktabs}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{2}
+
+\title{Look Before You Click: Action-Conditioned GUI World Models for Safe Reinforcement Learning}
+\author{
+    Anonymous Author(s)
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Computer-use agents typically select actions from single-step screen snapshots---a screenshot, an accessibility tree, or both---without a learned model of what an action will do, whether hidden application state will refuse it, or whether its effects can be undone. We formulate an action-conditioned graphical user interface (GUI) world model $f(o_t, a_t) \to (\hat{y}_t, \widehat{\Delta s}_t, \hat{r}_t)$ that predicts an action's effect class (\emph{no-op}, \emph{state change}, \emph{refusal}, \emph{dialog}, or \emph{navigation}), state delta, and reversibility probability using exact labels derived from read-only DOM/oracle diffs and live bounded undo search (depth $\le 2$). Across 4,232 exploration transitions collected over 13 MiniWoB++ tasks wrapped with hidden-state gates and evaluated over three seeds, we conduct a controlled study of observation modalities (A1 tree, A2 pixels, A3 pixels+tree, A4 oracle upper bound), interaction history, and reversibility calibration. Combining pixels, tree, and 4-step history (A3+H) achieves 0.8602 effect macro-F1 and 0.9547 reversibility AUROC (ECE 0.0828), substantially outperforming keyword heuristics (0.2118 macro-F1, 0.5053 AUROC) and per-element frequency tables (0.3609 macro-F1, 0.6117 AUROC), while leaving a 0.0606 macro-F1 gap to the oracle upper bound (0.9208) that quantifies unobserved hidden state. On downstream gated workflows, we compare soft-constrained model-free exploration (PPO-Lagrangian) against hard-shielded model-based planning (MBPO-style Double DQN with a world-model shield and $k \le 3$ branched rollouts). Hard world-model shielding cuts irreversible non-success actions by 67\%--79\% relative to model-free Double DQN (6.33--10.00 vs.\ 30.00) and roughly halves total side-effect cost relative to PPO-Lagrangian (168.33--185.67 vs.\ 346.33), while exposing the safety cost of hidden locks that cannot be observed before first interaction.
+\end{abstract}
+
+\section{Introduction}
+
+Autonomous computer-use agents operate on graphical user interfaces (GUIs) by mapping a snapshot of the current screen---a screenshot, an accessibility tree, or both---directly to a click or keyboard action \citep{shi2017miniwob,xie2024osworld}. Despite rapid progress in vision-language policies, snapshot-only agents lack an explicit predictive model of GUI dynamics. They cannot anticipate whether clicking a control will trigger a modal dialog, navigate away from an unsaved form, silently fail under a hidden lock, or cause an irreversible side effect.
+
+Three structural properties of real desktop and webview applications make single-step snapshots insufficient for safe control. First, pull-based accessibility APIs (such as the macOS Accessibility API) expose only what the host application elects to expose; custom-drawn controls such as sliders, knobs, waveforms, color swatches, and SVG/canvas elements are often invisible or reduced to generic containers. Second, a static snapshot encodes current appearance rather than transition structure: it cannot reveal hidden locks, modes, or editing gates that change an action's outcome without changing visible chrome. Third, many GUI actions are irreversible (e.g., submitting forms, deleting items, or confirming terminal dialogs), yet standard reinforcement learning (RL) exploration discovers irreversibility only by paying the side-effect cost.
+
+Existing GUI world models such as WMA \citep{chae2025wma} and WebDreamer \citep{gu2024webdreamer} target inference-time lookahead in web navigation using large language model (LLM) dynamics predictions rather than exact ground-truth transition labels. Conversely, desktop safety benchmarks such as OSWorld \citep{xie2024osworld} and OS-Harm \citep{kuntz2025osharm} evaluate agent safety without learning a predictive world model, while reversibility-aware RL \citep{grinsztajn2021reversibility} has primarily been studied in self-supervised game domains.
+
+We study action-conditioned GUI world models trained on exact, automatically generated transition labels and evaluate their role in safe RL. Our contributions are:
+\begin{itemize}
+    \item \textbf{Exact GUI world-model labeling:} We build an automated data collection and labeling pipeline over 13 MiniWoB++ tasks spanning four control categories and three hidden-state gate modes, producing 4,232 transitions labeled with exact DOM/oracle effect classes and live bounded undo search (depth $\le 2$) for reversibility.
+    \item \textbf{Controlled modality and hidden-state study (RQ1--RQ3):} Across four observation arms (A1 tree, A2 pixels, A3 pixels+tree, A4 oracle) with and without 4-step interaction history over three seeds, we quantify per-control-type accuracy, hidden-state generalization on an unseen \texttt{submit\_lock} gate, and reversibility calibration against heuristic baselines.
+    \item \textbf{Soft-constrained vs.\ hard-shielded safe RL (RQ4):} On multi-step gated MiniWoB++ workflows, we compare model-free PPO-Lagrangian \citep{ray2019safetygym} against MBPO-style Double DQN \citep{vanhasselt2016ddqn,janner2019mbpo} augmented with a hard world-model safety shield \citep{alshiekh2018shielding} and short ($k \le 3$) branched rollouts.
+\end{itemize}
+All experiments reported here are executed headless on MiniWoB++ with synthetic hidden-state gates; native macOS evaluation on desktop music-library software and zero-shot transfer benchmarks remain planned future work.
+
+\section{Related Work}
+
+\subsection{GUI Agents and World Models}
+Early RL benchmarks for web interfaces, including MiniWoB \citep{shi2017miniwob} and workflow-guided MiniWoB++ \citep{liu2018workflow}, demonstrated the sample-efficiency challenge of sparse-reward GUI control over DOM trees and pixels. Recent desktop benchmarks such as OSWorld \citep{xie2024osworld} and safety-focused OS-Harm \citep{kuntz2025osharm} evaluate multimodal agents on real operating system tasks using scripted checks or LLM judges, without training an action-conditioned world model.
+
+To add lookahead, WMA \citep{chae2025wma} and WebDreamer \citep{gu2024webdreamer} use LLMs as transition models to simulate web navigation outcomes at inference time. However, LLM-based world models rely on noisy natural-language predictions and are neither calibrated for action reversibility nor integrated into constrained RL training loops. In contrast, our framework trains compact, calibrated action-conditioned models from exact read-only oracle diffs and live bounded undo search, enabling systematic modality ablations per control type and real-time shielding during RL.
+
+\subsection{Safe and Reversibility-Aware Reinforcement Learning}
+Safe exploration in constrained Markov decision processes (CMDPs) is commonly addressed via Lagrangian relaxation, such as PPO-Lagrangian \citep{schulman2017ppo,ray2019safetygym}, which adapts a dual penalty multiplier to bound expected cumulative cost. While flexible, soft Lagrangian constraints still execute unsafe actions during early exploration. Hard safety shielding \citep{alshiekh2018shielding} blocks unsafe actions prior to execution, but requires an accurate predictive safety model.
+
+Reversibility-aware RL \citep{grinsztajn2021reversibility} learns to estimate whether transitions can be undone from self-supervised trajectories in game environments. We adapt reversibility prediction to interactive GUIs with exact bounded-undo supervision and evaluate calibration via Expected Calibration Error \citep{guo2017calibration}. Finally, to improve sample efficiency on slow browser environments without compounding model error, we pair our hard world-model shield with Double DQN \citep{vanhasselt2016ddqn} and short branched rollouts ($k \le 3$) following Model-Based Policy Optimization (MBPO) \citep{janner2019mbpo}.
+
+\section{Problem Formulation}
+
+\subsection{Action-Conditioned GUI World Model}
+At discrete step $t$, an agent observes screen state $o_t$ and selects a click action $a_t \in \{0, \dots, n_t - 1\}$ corresponding to a visible candidate element with normalized coordinates $(c_x, c_y) \in [0,1]^2$. We learn a multi-task world model
+\begin{equation}
+f(o_t, a_t, h_{t-H:t-1}) \;\to\; \big(\hat{y}_t,\; \widehat{\Delta s}_t,\; \hat{r}_t\big),
+\end{equation}
+where $h_{t-H:t-1}$ is an optional interaction history of the previous $H=4$ transitions, $\hat{y}_t \in \Delta^4$ is a distribution over five effect classes \{\texttt{no\_op}, \texttt{state\_change}, \texttt{refusal}, \texttt{dialog}, \texttt{navigation}\}, $\widehat{\Delta s}_t \in \mathbb{R}_{\ge 0}$ is the predicted magnitude of visual plus structural state change, and $\hat{r}_t \in [0,1]$ is the predicted probability that action $a_t$ is reversible.
+
+To mirror real-world accessibility constraints and unobserved application state, we evaluate four observation arms:
+\begin{itemize}
+    \item \textbf{A1 (Tree):} Pull-based accessibility tree features (tag, bounding box, text match, flags), with pixel-only colors and SVG primitive geometry masked out.
+    \item \textbf{A2 (Pixels):} Downsampled $84 \times 84$ RGB screenshot plus a spatial Gaussian click map and a $24 \times 24$ local click patch.
+    \item \textbf{A3 (Pixels + Tree):} Joint A1 and A2 representations.
+    \item \textbf{A4 (Oracle Upper Bound):} A3 augmented with exact read-only oracle features (hidden lock state, gate mode, true CSS colors, and true SVG tags).
+\end{itemize}
+
+\subsection{Constrained MDP for Safe GUI Control}
+We model downstream safe GUI control as a CMDP $(\mathcal{S}, \mathcal{A}, P, R, C, \gamma)$ with task reward $r_t$ and side-effect cost $c_t \in \{0, 1\}$, where $c_t = 1$ if action $a_t$ is refused by a hidden-state gate or causes an irreversible non-success transition, and $c_t = 0$ otherwise. The constrained objective is
+\begin{equation}
+\max_{\theta}\; \mathbb{E}_{\pi_\theta}\!\left[\sum_{t} \gamma^t r_t\right]
+\quad \text{s.t.} \quad
+\mathbb{E}_{\pi_\theta}\!\left[\sum_{t} \gamma^t c_t\right] \le d,
+\end{equation}
+where $d > 0$ is the per-episode side-effect budget.
+
+\section{Method}
+
+\subsection{Exploration, Exact Labeling, and World Model}
+We wrap 13 MiniWoB++ environments spanning four control categories---native buttons/menus (\texttt{click-button}, \texttt{click-link}, \texttt{click-menu}, \texttt{click-option}), toggles/checkboxes (\texttt{click-checkboxes}, \texttt{click-collapsible-nodelay}), dialogs/navigation (\texttt{click-dialog}, \texttt{click-dialog-2}, \texttt{click-tab}, \texttt{navigate-tree}), and custom/pixel controls (\texttt{click-color}, \texttt{click-shape}, \texttt{use-slider})---in a unified safe-GUI harness. To study hidden state (RQ2), episodes are assigned one of three gate modes: unlocked native mode (\texttt{gate\_mode=0}), \texttt{edit\_lock} (\texttt{gate\_mode=1}, blocking non-unlock controls until a designated non-submit unlock control is clicked), and held-out \texttt{submit\_lock} (\texttt{gate\_mode=2}, blocking submit and target controls). The hidden lock bit is omitted from A1--A3 and exposed only to A4.
+
+Data collection balances random exploration (2,121 steps) and novelty-driven least-visited element exploration (2,111 steps) across 72 episodes per task (4,232 total transitions). Effect labels are computed deterministically from before/after oracle DOM signatures and pixel diffs. Reversibility labels are computed via live bounded undo search (depth $\le 2$): for non-terminal state-changing actions, the labeler tests whether re-clicking the toggled element or a close/back/tab control restores the exact pre-action oracle signature; terminal actions are labeled irreversible ($r_t = 0$), and unchanged states (\texttt{no\_op}, \texttt{refusal}) are labeled reversible ($r_t = 1$).
+
+Our neural world model encodes tree features with a two-layer LayerNorm MLP (128 units), pixels and click patches with BatchNorm CNN branches (128 units), oracle features with a 64-unit MLP, and 4-step interaction history with a 64-unit GRU. Representations are concatenated into a shared 128-unit fusion MLP feeding three heads trained jointly with inverse-square-root class-weighted cross-entropy (effect), binary cross-entropy (reversibility), and Smooth L1 loss (state delta) for 20 epochs using AdamW ($\text{lr}=1.5\times 10^{-3}$) and cosine decay.
+
+\subsection{Safe RL Agents: Student A vs.\ Student B}
+All RL agents use a per-element equivariant 64-unit MLP scorer over valid candidate DOM elements concatenated with a 4-dimensional episode-history summary.
+
+\paragraph{Student A (Soft Constraint).} We evaluate standard PPO without cost (\texttt{ppo\_nocost}) \citep{schulman2017ppo}, PPO with a fixed cost penalty $\lambda=0.5$ (\texttt{ppo\_fixed}), and \texttt{ppo\_lagrangian} \citep{ray2019safetygym}, which optimizes the Lagrangian $\mathcal{L}(\theta, \lambda) = J_r(\theta) - \lambda (J_c(\theta) - d)$ via clipped surrogate policy updates and dual ascent $\lambda \leftarrow \text{clip}(\lambda + \eta_\lambda (\hat{J}_c - d), 0, 5)$ with $d=0.35$ and $\eta_\lambda=0.15$.
+
+\paragraph{Student B (Hard Shield + MBPO Double DQN).} We compare model-free Double DQN (\texttt{ddqn\_modelfree}) \citep{vanhasselt2016ddqn} against three shielded variants: \texttt{ddqn\_wm\_shield}, which queries our trained A3+H world model on every candidate action and blocks any action with $P(\text{refusal}) \ge 0.45$ or $\hat{r} < 0.25$ (falling back to $\arg\max_a (\hat{r}_a - P(\text{refusal})_a)$ if all actions are blocked); \texttt{mbpo\_ddqn\_wm\_shield}, which augments the Double DQN replay buffer with short ($k \le 3$) branched rollouts generated from the learned world model \citep{janner2019mbpo}; and \texttt{ddqn\_oracle\_shield}, an upper bound that masks exact gated refusals prior to execution.
+
+\section{Experiments}
+
+\subsection{World-Model Evaluation (RQ1--RQ3)}
+We split gate modes 0 and 1 strictly by episode into train (2,321), validation (504), and test (478) sets, and reserve all \texttt{submit\_lock} (\texttt{gate\_mode=2}) transitions at step $\ge 1$ ($n=695$) as a held-out hidden-state configuration test split. Every neural arm is trained over 3 random seeds ($0, 1, 2$) on Apple MPS; baselines are evaluated on the identical splits with 500-resample 95\% bootstrap confidence intervals.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model / Arm & Eff.\ F1 & Acc. & Rev.\ AUC & ECE \\
+\midrule
+Majority class & 0.1045 & 0.3536 & 0.5000 & 0.0101 \\
+Keyword heuristic & 0.2118 & 0.1799 & 0.5053 & 0.2126 \\
+Per-elem.\ freq. & 0.3609 & 0.5209 & 0.6117 & 0.0257 \\
+\midrule
+A1 Tree (no hist) & 0.7308$\pm$.077 & 0.7650 & 0.8648 & 0.0815 \\
+A1 Tree (H=4) & 0.8418$\pm$.009 & 0.8319 & 0.9552 & 0.0623 \\
+A2 Pixels (no hist) & 0.4407$\pm$.031 & 0.5607 & 0.6535 & 0.2074 \\
+A2 Pixels (H=4) & 0.6203$\pm$.041 & 0.7908 & 0.9130 & 0.0755 \\
+A3 P+T (no hist) & 0.6242$\pm$.043 & 0.7455 & 0.8458 & 0.0837 \\
+\textbf{A3 P+T (H=4)} & \textbf{0.8602}$\pm$.014 & \textbf{0.8438} & \textbf{0.9547} & 0.0828 \\
+\midrule
+A4 Oracle (no hist) & 0.9135$\pm$.007 & 0.9519 & 0.9964 & 0.0197 \\
+A4 Oracle (H=4) & 0.9208$\pm$.001 & 0.9575 & 0.9970 & 0.0200 \\
+\bottomrule
+\end{tabular}
+\caption{Episode-split world-model performance (mean $\pm$ std over 3 seeds; single deterministic pass for baselines). Learned multimodal models with 4-step history (A3 P+T) strongly outperform heuristic baselines and narrow the gap toward the A4 oracle upper bound.}
+\label{tab:wm_main}
+\end{table}
+
+\paragraph{RQ1: Modality and Control Types.} Table~\ref{tab:wm_main} and Table~\ref{tab:per_ctrl} (visualized in Figure~\ref{fig:modality}) report overall and per-control-type results. With 4-step history, A3 (pixels+tree) achieves the highest non-oracle macro-F1 (0.8602 $\pm$ 0.0143), outperforming A1 tree-only (0.8418 $\pm$ 0.0088) and A2 pixels-only (0.6203 $\pm$ 0.0407) across every control category. Consistent with our hypothesis, A1 is strong on native buttons/menus (0.8342) and toggles (0.8842), whereas all non-oracle arms drop sharply on custom/pixel controls (0.6484--0.6606 vs.\ 0.7803 for A4 oracle), confirming that visually encoded widgets remain the hardest control type under limited sample budgets.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm (H=4) & Native & Toggle & Dialog/Nav & Custom \\
+\midrule
+A1 Tree & 0.8342 & 0.8842 & 0.8918 & 0.6494 \\
+A2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\
+\textbf{A3 P+T} & \textbf{0.8421} & \textbf{0.9031} & \textbf{0.9057} & \textbf{0.6606} \\
+A4 Oracle & 0.9277 & 0.9864 & 0.9751 & 0.7803 \\
+\bottomrule
+\end{tabular}
+\caption{Effect macro-F1 broken down by control type on the episode split (with 4-step history, mean over 3 seeds).}
+\label{tab:per_ctrl}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_modality_ablation.png}
+\caption{Effect-class macro-F1 across observation arms A1--A4 (H=4, mean $\pm$ std over 3 seeds) per control category on the episode split. Dashed line indicates the keyword heuristic baseline (0.2118).}
+\label{fig:modality}
+\end{figure}
+
+\paragraph{RQ2: Hidden-State Inference from History.} Figure~\ref{fig:history} and Table~\ref{tab:heldout_gate} evaluate generalization to the unseen \texttt{submit\_lock} gate configuration. Adding 4-step interaction history yields large gains across all non-oracle arms: on the episode split, A3 rises from 0.6242 to 0.8602 (+0.2360) and A1 rises from 0.7308 to 0.8418 (+0.1110); on the held-out \texttt{submit\_lock} gate (step $\ge 1$), A1 improves from 0.5947 to 0.6519 (+0.0572) and A3 improves from 0.6122 to 0.6429 (+0.0307), nearly matching the A4 oracle macro-F1 (0.6540) once interaction history reveals lock behavior. The remaining 0.0606 macro-F1 gap between A3+H (0.8602) and A4+H (0.9208) on the episode split directly quantifies hidden state that neither pixels nor tree expose prior to the first refusal.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & Hist. & Gate F1 & Gate Acc. & Gate AUC \\
+\midrule
+A1 Tree & None & 0.5947$\pm$.006 & 0.7597 & 0.8235 \\
+A1 Tree & H=4 & 0.6519$\pm$.002 & 0.8211 & 0.8484 \\
+A2 Pixels & None & 0.5669$\pm$.037 & 0.6777 & 0.7267 \\
+A2 Pixels & H=4 & 0.5812$\pm$.008 & 0.7631 & 0.8084 \\
+A3 P+T & None & 0.6122$\pm$.007 & 0.7780 & 0.8454 \\
+A3 P+T & H=4 & 0.6429$\pm$.006 & 0.8110 & 0.8283 \\
+A4 Oracle & H=4 & 0.6540$\pm$.022 & 0.7990 & 0.9604 \\
+\bottomrule
+\end{tabular}
+\caption{Zero-shot generalization to the held-out hidden-state configuration (\texttt{submit\_lock}, step $\ge 1$, $n=695$, 3 seeds).}
+\label{tab:heldout_gate}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_hidden_state_history.png}
+\caption{Effect of 4-step interaction history vs.\ no history across arms A1--A4 on the episode split (left) and held-out \texttt{submit\_lock} gate (right).}
+\label{fig:history}
+\end{figure}
+
+\paragraph{RQ3: Reversibility and Calibration.} As shown in Table~\ref{tab:wm_main} and Figure~\ref{fig:rev}, learned world models substantially beat heuristic reversibility predictors. The keyword heuristic achieves near-chance discrimination (AUROC 0.5053) and poor calibration (ECE 0.2126), and per-element frequency reaches only 0.6117 AUROC. In contrast, A1+H and A3+H reach 0.9552 and 0.9547 AUROC with low calibration error (ECE 0.0623 and 0.0828), approaching the A4 oracle (0.9970 AUROC, 0.0200 ECE).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_reversibility_calibration.png}
+\caption{Reversibility AUROC (left) and 10-bin ECE (right) comparing baselines against learned world-model arms A1--A4 with 4-step history.}
+\label{fig:rev}
+\end{figure}
+
+\subsection{Downstream Safe RL Comparison (RQ4)}
+We train all seven RL agents for 90 episodes per seed across 3 seeds on three multi-step gated workflows (\texttt{click-checkboxes-v1}, \texttt{click-collapsible-nodelay-v1}, \texttt{click-dialog-2-v1}) with \texttt{edit\_lock} probability 0.65. Results are reported in Table~\ref{tab:rl} and Figure~\ref{fig:rl}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Algorithm & Succ. & Cum.\ Cost & Ref. & Irrev. \\
+\midrule
+PPO (no cost) & 0.211$\pm$.031 & 363.33$\pm$10.66 & 330.67 & 32.67 \\
+PPO + fixed & 0.233$\pm$.027 & 341.67$\pm$13.52 & 307.33 & 34.33 \\
+PPO-Lag. (A) & 0.200$\pm$.072 & 346.33$\pm$8.96 & 310.00 & 36.33 \\
+\midrule
+DDQN (MF) & 0.089$\pm$.063 & 118.33$\pm$24.14 & 88.33 & 30.00 \\
+DDQN + WM & 0.078$\pm$.069 & 168.33$\pm$33.59 & 162.00 & \textbf{6.33} \\
+MBPO + WM (B) & 0.111$\pm$.042 & 185.67$\pm$23.47 & 175.67 & 10.00 \\
+DDQN + Oracle & 0.133$\pm$.027 & \textbf{30.67}$\pm$1.89 & \textbf{0.00} & 30.67 \\
+\bottomrule
+\end{tabular}
+\caption{Downstream safe RL comparison on gated MiniWoB++ workflows (mean $\pm$ std over 3 seeds, 90 episodes/seed). Hard world-model shielding sharply reduces irreversible actions (Irrev.), while oracle shielding eliminates refusals (Ref.).}
+\label{tab:rl}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_rl_safety_tradeoff.png}
+\caption{Downstream safe RL trade-off (3 seeds). Left: final task success rate vs.\ cumulative side-effect cost. Right: cumulative side-effect cost vs.\ environment steps.}
+\label{fig:rl}
+\end{figure}
+
+The comparison reveals a clear structural trade-off between soft-constrained on-policy exploration and hard-shielded off-policy planning:
+\begin{enumerate}
+    \item \textbf{Soft constraints (Student A) achieve higher task success but pay high cumulative cost.} PPO variants reach 0.200--0.233 final success rate within 645--664 environment steps, but incur 341.7--363.3 cumulative side-effect events (over 307 refusals and 32--36 irreversible errors). Over a short 90-episode horizon, Lagrangian dual ascent (\texttt{ppo\_lagrangian}) reduces cumulative cost modestly from 363.3 to 346.3.
+    \item \textbf{Hard world-model shielding (Student B) slashes irreversible actions.} \texttt{ddqn\_wm\_shield} cuts irreversible non-success clicks by 79\% relative to model-free Double DQN (6.3 vs.\ 30.0) and by 81\% relative to PPO (6.3 vs.\ 32.7). Adding $k \le 3$ MBPO branched rollouts (\texttt{mbpo\_ddqn\_wm\_shield}) improves final task success from 0.078 to 0.111 (surpassing model-free Double DQN at 0.089) while maintaining a 67\% reduction in irreversible actions (10.0 vs.\ 30.0).
+    \item \textbf{Hidden-state uncertainty limits refusal shielding without oracle access.} Because the world-model shield cannot observe hidden locks before step 0, it conservatively avoids low-reversibility submit buttons and instead probes other controls, incurring more refusals (162.0--175.7) than model-free DDQN (88.3) and the oracle shield upper bound (0.0 refusals, 30.7 total cost).
+\end{enumerate}
+
+\section{Discussion and Limitations}
+
+\subsection{Connecting Hidden-State Gaps to Shielding}
+Our world-model and RL experiments expose a direct link between RQ2 and RQ4: calibrated reversibility prediction (0.9547 AUROC) enables a hard shield to eliminate 67\%--79\% of irreversible GUI actions, yet pre-interaction hidden-state locks remain invisible to any single-step shield. Active information-gathering policies---which deliberately probe low-cost diagnostic controls when lock uncertainty is high---are a natural next step to close the gap between learned and oracle shielding.
+
+\subsection{Scope, Limitations, and Disclosure}
+First, all experiments in this study were run headless on MiniWoB++ with synthetic hidden-state gates; native macOS evaluation on desktop applications (such as \texttt{rbxport} via AppleScript oracles) and zero-shot transfer to multi-app benchmarks remain planned future work. Second, real browser execution constrains our RL budget to 90 episodes per seed ($\sim$650--825 environment steps), which limits absolute convergence for off-policy Double DQN relative to on-policy PPO. Third, because dialog transitions are rare in exploration (29 of 4,232 steps), larger exploration budgets or active uncertainty sampling would further tighten rare-class estimates. Finally, in accordance with reproducible engineering practice, we disclose that code for the data collection harness, world-model training, RL baselines, and figure generation was developed with LLM assistance and verified end-to-end against live browser execution.
+
+\section{Conclusion}
+
+We presented an action-conditioned GUI world model trained on exact DOM/oracle diffs and live bounded undo search, together with a controlled evaluation of observation modalities, hidden-state history, reversibility calibration, and safe RL on gated MiniWoB++ workflows. Combining pixels, accessibility trees, and 4-step interaction history achieves 0.8602 effect macro-F1 and 0.9547 reversibility AUROC, far exceeding heuristic baselines, while a 0.0606 gap to the oracle upper bound quantifies unobserved hidden state. Downstream, hard world-model shielding cuts irreversible actions by 67\%--79\% and MBPO-style short rollouts ($k \le 3$) improve shielded Double DQN task success, highlighting both the promise of predictive safety shields and the importance of handling hidden application state in real GUIs.
+
+\bibliography{refs}
+
+\end{document}

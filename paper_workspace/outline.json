@@ -1,0 +1,179 @@
+{
+  "plotting_plan": [
+    {
+      "figure_id": "fig1_modality_ablation",
+      "title": "Action-Effect Prediction by Modality and Control Type",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Compare effect macro-F1 across A1 (Tree), A2 (Pixels), A3 (Pixels+Tree), and A4 (Oracle) per control category alongside the keyword heuristic baseline.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "figure_id": "fig2_hidden_state_history",
+      "title": "Inferring Hidden-State Gates from Interaction History",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Show the effect of 4-step interaction history vs no history on both episode split and held-out submit_lock hidden-state gate configurations.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "figure_id": "fig3_reversibility_calibration",
+      "title": "Reversibility Discrimination and Calibration",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Compare reversibility AUROC and 10-bin ECE across baselines and learned world-model arms A1-A4.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "figure_id": "fig4_rl_safety_tradeoff",
+      "title": "Safe RL Trade-Off: Student A vs Student B",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Compare task success rate vs cumulative side-effect cost and cost learning curves across PPO, PPO-Fixed, PPO-Lagrangian, DDQN, DDQN+WM Shield, MBPO-DDQN+WM Shield, and DDQN+Oracle Shield.",
+      "aspect_ratio": "16:9"
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Computer-use agents act from single-step screen snapshots without predicting action effects, hidden locks, or reversibility, causing avoidable refusals and irreversible side effects.",
+      "problem_gap_hypothesis": "Existing GUI world models rely on LLM-generated labels for inference-time lookahead on the web, while desktop safety benchmarks evaluate without a learned world model; neither provides exact oracle/undo labels or integrates the model into safe RL shielding.",
+      "search_directions": [
+        "action-conditioned GUI world models web agents lookahead",
+        "reversibility-aware reinforcement learning side effects",
+        "safe reinforcement learning Lagrangian shielding constrained MDP",
+        "desktop GUI benchmarks accessibility tree limitations"
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Position our action-conditioned GUI world model and safe RL comparison against GUI world models, desktop/web agent benchmarks, and safe/reversibility-aware reinforcement learning.",
+      "subsections": [
+        {
+          "subsection_title": "GUI Agents and World Models",
+          "methodology_cluster": "Web and desktop GUI agents with and without learned dynamics",
+          "sota_investigation_mission": "Survey MiniWoB++, OSWorld, OS-Harm, WMA, and WebDreamer.",
+          "limitation_hypothesis": "Prior GUI world models focus on web lookahead with LLM-judged outcomes rather than exact oracle and bounded-undo labels.",
+          "limitation_search_queries": ["WMA WebDreamer world model web agent", "OSWorld OS-Harm desktop agent safety"],
+          "bridge_to_our_method": "We learn an action-conditioned world model from exact DOM/oracle diffs and live bounded undo search, studying modality gaps per control type."
+        },
+        {
+          "subsection_title": "Safe and Reversibility-Aware Reinforcement Learning",
+          "methodology_cluster": "Constrained MDPs, Lagrangian relaxation, shielding, and model-based RL",
+          "sota_investigation_mission": "Survey PPO-Lagrangian, CPO, Safe RL shielding, Grinsztajn et al. reversibility-aware RL, Double DQN, and MBPO.",
+          "limitation_hypothesis": "Soft Lagrangian constraints incur substantial side-effect cost during exploration, while reversibility methods have largely been studied in games rather than interactive GUIs with hidden-state gates.",
+          "limitation_search_queries": ["PPO Lagrangian safe exploration", "reversibility aware RL shielding MBPO"],
+          "bridge_to_our_method": "We directly compare model-free PPO-Lagrangian against hard world-model shielding with MBPO-style short branched rollouts on gated GUI workflows."
+        }
+      ]
+    }
+  },
+  "section_plan": [
+    {
+      "section_title": "Introduction",
+      "subsections": [
+        {
+          "subsection_title": "Motivation and Contributions",
+          "content_bullets": [
+            "Motivate why snapshot-only GUI agents fail under pull-based accessibility gaps, hidden-state gates, and irreversible actions.",
+            "Formulate the action-conditioned GUI world model f(o_t, a_t) -> (y_hat, delta_s_hat, r_hat) with exact oracle and bounded-undo labels.",
+            "Summarize four empirical findings across RQ1-RQ4 on MiniWoB++ and clearly scope native macOS (rbxport/MacArena) transfer as future work."
+          ],
+          "citation_hints": ["chae2025wma", "gu2024webdreamer", "xie2024osworld", "kuntz2025osharm", "grinsztajn2021reversibility"]
+        }
+      ]
+    },
+    {
+      "section_title": "Related Work",
+      "subsections": [
+        {
+          "subsection_title": "GUI Agents and World Models",
+          "content_bullets": [
+            "Contrast WMA and WebDreamer (web lookahead, LLM labels) and OSWorld/OS-Harm (evaluation without world models) with our exact-label desktop/GUI world model."
+          ],
+          "citation_hints": ["shi2017miniwob", "liu2018workflow", "chae2025wma", "gu2024webdreamer", "xie2024osworld", "kuntz2025osharm"]
+        },
+        {
+          "subsection_title": "Safe and Reversibility-Aware Reinforcement Learning",
+          "content_bullets": [
+            "Review CMDP/PPO-Lagrangian, shielding, reversibility-aware RL, Double DQN, and MBPO short branched rollouts."
+          ],
+          "citation_hints": ["ray2019safetygym", "schulman2017ppo", "alshiekh2018shielding", "grinsztajn2021reversibility", "vanhasselt2016ddqn", "janner2019mbpo"]
+        }
+      ]
+    },
+    {
+      "section_title": "Problem Formulation",
+      "subsections": [
+        {
+          "subsection_title": "Action-Conditioned GUI World Model and Constrained MDP",
+          "content_bullets": [
+            "Define observation arms A1-A4, 5 effect classes, bounded undo search reversibility, hidden-state gates, and CMDP side-effect cost."
+          ],
+          "citation_hints": ["ray2019safetygym", "grinsztajn2021reversibility"]
+        }
+      ]
+    },
+    {
+      "section_title": "Method",
+      "subsections": [
+        {
+          "subsection_title": "Data Collection, Exact Labeling, and World-Model Architecture",
+          "content_bullets": [
+            "Describe random and novelty-driven exploration, pull-based AX tree masking, click-patch CNN + GRU history architecture, and multi-task loss."
+          ],
+          "citation_hints": ["guo2017calibration"]
+        },
+        {
+          "subsection_title": "Safe RL Agents: PPO-Lagrangian vs. Shielded MBPO-Double DQN",
+          "content_bullets": [
+            "Detail Student A (PPO, PPO-Fixed, PPO-Lagrangian) and Student B (Double DQN, hard world-model shield, k<=3 branched rollouts, oracle shield)."
+          ],
+          "citation_hints": ["schulman2017ppo", "ray2019safetygym", "vanhasselt2016ddqn", "janner2019mbpo", "alshiekh2018shielding"]
+        }
+      ]
+    },
+    {
+      "section_title": "Experiments",
+      "subsections": [
+        {
+          "subsection_title": "RQ1-RQ3: World-Model Modality, Hidden-State History, and Reversibility",
+          "content_bullets": [
+            "Present exact tables and figures for baselines, A1-A4 arms, per-control-type breakdown, held-out submit_lock gate, and reversibility AUROC/ECE."
+          ],
+          "citation_hints": ["guo2017calibration"]
+        },
+        {
+          "subsection_title": "RQ4: Downstream Safe RL Comparison",
+          "content_bullets": [
+            "Present exact 3-seed results comparing Student A and Student B on task success, cumulative cost, refusals, and irreversible actions."
+          ],
+          "citation_hints": ["ray2019safetygym", "janner2019mbpo"]
+        }
+      ]
+    },
+    {
+      "section_title": "Discussion and Limitations",
+      "subsections": [
+        {
+          "subsection_title": "Hidden-State Gap, Scope, and Disclosure",
+          "content_bullets": [
+            "Analyze why hard shielding cuts irreversible actions by 67%-79% while still facing pre-interaction lock refusals.",
+            "Clearly state MiniWoB++ scope, planned rbxport and MacArena transfer, and disclose LLM-assisted code."
+          ],
+          "citation_hints": ["xie2024osworld", "kuntz2025osharm"]
+        }
+      ]
+    },
+    {
+      "section_title": "Conclusion",
+      "subsections": [
+        {
+          "subsection_title": "Summary",
+          "content_bullets": [
+            "Recap key verified empirical findings and future work on native macOS applications."
+          ],
+          "citation_hints": []
+        }
+      ]
+    }
+  ]
+}

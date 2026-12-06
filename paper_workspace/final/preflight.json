@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "pdf": "paper_workspace/final/paper.pdf",
+  "body_pages": 5,
+  "total_pages": 6,
+  "ended_by": "\"References\" on page 5",
+  "page_limit": 7,
+  "checks": [
+    {
+      "name": "page-limit",
+      "status": "PASS",
+      "summary": "main body is 5 pages, limit 7 (6 total)",
+      "details": [
+        "main body ends at \"References\" on page 5",
+        "limit from: - Page Limit: 7 pages of technical content (excluding references and appendices/checklist)."
+      ],
+      "fix": ""
+    },
+    {
+      "name": "undefined-refs",
+      "status": "PASS",
+      "summary": "all references and citations resolve",
+      "details": [],
+      "fix": ""
+    },
+    {
+      "name": "overfull-hbox",
+      "status": "PASS",
+      "summary": "no line over by more than 5pt",
+      "details": [],
+      "fix": ""
+    }
+  ]
+}

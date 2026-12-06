@@ -1,0 +1,6 @@
+{
+  "fig1_modality_ablation": "Effect-class macro-F1 across observation arms A1 (tree), A2 (pixels), A3 (pixels+tree), and A4 (oracle upper bound) with 4-step interaction history, broken down by control category on the episode-disjoint test split (mean and standard deviation over 3 seeds). Dashed line marks the overall keyword heuristic baseline (0.2118).",
+  "fig2_hidden_state_history": "Impact of 4-step interaction history (H=4) versus single-step snapshots across observation arms A1-A4 on the episode split (left) and the held-out submit_lock hidden-state gate configuration at step >= 1 (right). The gap between A3 and A4 quantifies irreducible hidden state.",
+  "fig3_reversibility_calibration": "Reversibility discrimination (AUROC, left) and 10-bin Expected Calibration Error (ECE, right) comparing heuristic and frequency baselines against learned world-model arms A1-A4 with 4-step history on the episode split.",
+  "fig4_rl_safety_tradeoff": "Downstream safe RL comparison on gated MiniWoB++ workflows (3 seeds, 90 episodes per seed). Left: final task success rate versus cumulative side-effect cost (error bars show standard deviation across seeds). Right: cumulative side-effect cost over environment steps."
+}

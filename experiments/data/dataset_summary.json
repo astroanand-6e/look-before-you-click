@@ -1,0 +1,54 @@
+{
+  "script": "experiments/collect_data.py",
+  "seed": 42,
+  "episodes_per_task": 72,
+  "n_tasks": 13,
+  "tasks": [
+    "miniwob/click-button-v1",
+    "miniwob/click-link-v1",
+    "miniwob/click-menu-v1",
+    "miniwob/click-option-v1",
+    "miniwob/click-checkboxes-v1",
+    "miniwob/click-collapsible-nodelay-v1",
+    "miniwob/click-dialog-v1",
+    "miniwob/click-dialog-2-v1",
+    "miniwob/click-tab-v1",
+    "miniwob/navigate-tree-v1",
+    "miniwob/click-color-v1",
+    "miniwob/click-shape-v1",
+    "miniwob/use-slider-v1"
+  ],
+  "heldout_workflow_tasks": [
+    "miniwob/click-collapsible-nodelay-v1",
+    "miniwob/click-dialog-2-v1",
+    "miniwob/use-slider-v1"
+  ],
+  "n_transitions": 4232,
+  "elapsed_sec": 52.41,
+  "effect_counts": {
+    "state_change": 1810,
+    "navigation": 577,
+    "refusal": 1469,
+    "no_op": 347,
+    "dialog": 29
+  },
+  "reversible_counts": {
+    "0": 2322,
+    "1": 1910
+  },
+  "control_type_counts": {
+    "native_button": 1149,
+    "dialog_nav": 1475,
+    "toggle_checkbox": 866,
+    "custom_pixel": 742
+  },
+  "gate_mode_counts": {
+    "0": 780,
+    "1": 2523,
+    "2": 929
+  },
+  "policy_counts": {
+    "random": 2121,
+    "novelty": 2111
+  }
+}

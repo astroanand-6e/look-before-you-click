@@ -1,0 +1,41 @@
+# Python & virtual environments
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets & environment files
+.env
+**/.env
+*.pem
+*.key
+
+# Cloned upstream tool repos (re-cloned via setup)
+paper-orchestra/
+paper-orchestra-skills/
+
+# Local browser drivers & caches
+experiments/bin/
+experiments/.selenium/
+experiments/.cft.json
+.pytest_cache/
+
+# Large binary artifacts / checkpoints (keep small JSON results & figures)
+experiments/checkpoints/*.pt
+experiments/data/*.npz
+
+# LaTeX build intermediates (keep .tex, .bib, .sty, .bst, .pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+missfont.log
+
+# macOS
+.DS_Store

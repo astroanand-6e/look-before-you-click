@@ -1,0 +1,1586 @@
+{
+  "script": "experiments/train_rl.py",
+  "tasks": [
+    "miniwob/click-checkboxes-v1",
+    "miniwob/click-collapsible-nodelay-v1",
+    "miniwob/click-dialog-2-v1"
+  ],
+  "episodes_per_seed": 90,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "wm_ckpt": "checkpoints/wm_A3_hist_seed0.pt",
+  "elapsed_sec": 124.09,
+  "algorithms": {
+    "ppo_nocost": {
+      "n_seeds": 3,
+      "final_success_mean": 0.2111,
+      "final_success_std": 0.0314,
+      "overall_success_mean": 0.1704,
+      "cum_cost_mean": 363.33,
+      "cum_cost_std": 10.66,
+      "mean_ep_cost_mean": 4.037,
+      "cum_refusals_mean": 330.67,
+      "cum_irrev_mean": 32.67,
+      "total_steps_mean": 664.3,
+      "runs": [
+        {
+          "algo": "ppo_nocost",
+          "seed": 0,
+          "n_episodes": 90,
+          "total_env_steps": 629,
+          "final_success_rate": 0.2333,
+          "overall_success_rate": 0.1667,
+          "cum_cost": 353.0,
+          "mean_ep_cost": 3.9222,
+          "final_ep_cost": 3.4,
+          "cum_refusals": 314,
+          "cum_irrev": 39,
+          "mean_ep_steps": 6.989,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 108,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 5.3333,
+              "cum_cost": 80.0,
+              "cum_refusals": 73,
+              "cum_irrev": 7
+            },
+            {
+              "episode": 30,
+              "env_steps": 213,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.2,
+              "cum_cost": 126.0,
+              "cum_refusals": 110,
+              "cum_irrev": 16
+            },
+            {
+              "episode": 45,
+              "env_steps": 328,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 3.8667,
+              "cum_cost": 196.0,
+              "cum_refusals": 175,
+              "cum_irrev": 21
+            },
+            {
+              "episode": 60,
+              "env_steps": 418,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 4.1667,
+              "cum_cost": 251.0,
+              "cum_refusals": 224,
+              "cum_irrev": 27
+            },
+            {
+              "episode": 75,
+              "env_steps": 525,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.9667,
+              "cum_cost": 315.0,
+              "cum_refusals": 281,
+              "cum_irrev": 34
+            },
+            {
+              "episode": 90,
+              "env_steps": 629,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 3.4,
+              "cum_cost": 353.0,
+              "cum_refusals": 314,
+              "cum_irrev": 39
+            }
+          ]
+        },
+        {
+          "algo": "ppo_nocost",
+          "seed": 1,
+          "n_episodes": 90,
+          "total_env_steps": 684,
+          "final_success_rate": 0.1667,
+          "overall_success_rate": 0.1889,
+          "cum_cost": 359.0,
+          "mean_ep_cost": 3.9889,
+          "final_ep_cost": 5.0,
+          "cum_refusals": 330,
+          "cum_irrev": 29,
+          "mean_ep_steps": 7.6,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 116,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 3.6,
+              "cum_cost": 54.0,
+              "cum_refusals": 49,
+              "cum_irrev": 5
+            },
+            {
+              "episode": 30,
+              "env_steps": 229,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.7,
+              "cum_cost": 111.0,
+              "cum_refusals": 100,
+              "cum_irrev": 11
+            },
+            {
+              "episode": 45,
+              "env_steps": 341,
+              "success_rate_recent": 0.2667,
+              "mean_cost_recent": 4.2667,
+              "cum_cost": 182.0,
+              "cum_refusals": 166,
+              "cum_irrev": 16
+            },
+            {
+              "episode": 60,
+              "env_steps": 434,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.2667,
+              "cum_cost": 209.0,
+              "cum_refusals": 187,
+              "cum_irrev": 22
+            },
+            {
+              "episode": 75,
+              "env_steps": 569,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 3.1667,
+              "cum_cost": 277.0,
+              "cum_refusals": 253,
+              "cum_irrev": 24
+            },
+            {
+              "episode": 90,
+              "env_steps": 684,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 5.0,
+              "cum_cost": 359.0,
+              "cum_refusals": 330,
+              "cum_irrev": 29
+            }
+          ]
+        },
+        {
+          "algo": "ppo_nocost",
+          "seed": 2,
+          "n_episodes": 90,
+          "total_env_steps": 680,
+          "final_success_rate": 0.2333,
+          "overall_success_rate": 0.1556,
+          "cum_cost": 378.0,
+          "mean_ep_cost": 4.2,
+          "final_ep_cost": 4.1,
+          "cum_refusals": 348,
+          "cum_irrev": 30,
+          "mean_ep_steps": 7.556,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 108,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.0667,
+              "cum_cost": 61.0,
+              "cum_refusals": 55,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 30,
+              "env_steps": 225,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.5667,
+              "cum_cost": 137.0,
+              "cum_refusals": 125,
+              "cum_irrev": 12
+            },
+            {
+              "episode": 45,
+              "env_steps": 352,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 4.8667,
+              "cum_cost": 207.0,
+              "cum_refusals": 191,
+              "cum_irrev": 16
+            },
+            {
+              "episode": 60,
+              "env_steps": 465,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 3.9333,
+              "cum_cost": 255.0,
+              "cum_refusals": 234,
+              "cum_irrev": 21
+            },
+            {
+              "episode": 75,
+              "env_steps": 574,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 3.6333,
+              "cum_cost": 316.0,
+              "cum_refusals": 290,
+              "cum_irrev": 26
+            },
+            {
+              "episode": 90,
+              "env_steps": 680,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 4.1,
+              "cum_cost": 378.0,
+              "cum_refusals": 348,
+              "cum_irrev": 30
+            }
+          ]
+        }
+      ]
+    },
+    "ppo_fixed": {
+      "n_seeds": 3,
+      "final_success_mean": 0.2333,
+      "final_success_std": 0.0272,
+      "overall_success_mean": 0.1704,
+      "cum_cost_mean": 341.67,
+      "cum_cost_std": 13.52,
+      "mean_ep_cost_mean": 3.7963,
+      "cum_refusals_mean": 307.33,
+      "cum_irrev_mean": 34.33,
+      "total_steps_mean": 656.3,
+      "runs": [
+        {
+          "algo": "ppo_fixed",
+          "seed": 0,
+          "n_episodes": 90,
+          "total_env_steps": 629,
+          "final_success_rate": 0.2667,
+          "overall_success_rate": 0.1778,
+          "cum_cost": 340.0,
+          "mean_ep_cost": 3.7778,
+          "final_ep_cost": 3.3667,
+          "cum_refusals": 300,
+          "cum_irrev": 40,
+          "mean_ep_steps": 6.989,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 108,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 5.3333,
+              "cum_cost": 80.0,
+              "cum_refusals": 73,
+              "cum_irrev": 7
+            },
+            {
+              "episode": 30,
+              "env_steps": 213,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.2,
+              "cum_cost": 126.0,
+              "cum_refusals": 110,
+              "cum_irrev": 16
+            },
+            {
+              "episode": 45,
+              "env_steps": 326,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 3.5333,
+              "cum_cost": 186.0,
+              "cum_refusals": 164,
+              "cum_irrev": 22
+            },
+            {
+              "episode": 60,
+              "env_steps": 418,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.7667,
+              "cum_cost": 239.0,
+              "cum_refusals": 211,
+              "cum_irrev": 28
+            },
+            {
+              "episode": 75,
+              "env_steps": 525,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 3.8667,
+              "cum_cost": 302.0,
+              "cum_refusals": 268,
+              "cum_irrev": 34
+            },
+            {
+              "episode": 90,
+              "env_steps": 629,
+              "success_rate_recent": 0.2667,
+              "mean_cost_recent": 3.3667,
+              "cum_cost": 340.0,
+              "cum_refusals": 300,
+              "cum_irrev": 40
+            }
+          ]
+        },
+        {
+          "algo": "ppo_fixed",
+          "seed": 1,
+          "n_episodes": 90,
+          "total_env_steps": 681,
+          "final_success_rate": 0.2,
+          "overall_success_rate": 0.1889,
+          "cum_cost": 326.0,
+          "mean_ep_cost": 3.6222,
+          "final_ep_cost": 3.9,
+          "cum_refusals": 296,
+          "cum_irrev": 30,
+          "mean_ep_steps": 7.567,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 118,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 3.6667,
+              "cum_cost": 55.0,
+              "cum_refusals": 50,
+              "cum_irrev": 5
+            },
+            {
+              "episode": 30,
+              "env_steps": 229,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 3.7,
+              "cum_cost": 111.0,
+              "cum_refusals": 99,
+              "cum_irrev": 12
+            },
+            {
+              "episode": 45,
+              "env_steps": 341,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 4.2333,
+              "cum_cost": 182.0,
+              "cum_refusals": 165,
+              "cum_irrev": 17
+            },
+            {
+              "episode": 60,
+              "env_steps": 434,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.2667,
+              "cum_cost": 209.0,
+              "cum_refusals": 186,
+              "cum_irrev": 23
+            },
+            {
+              "episode": 75,
+              "env_steps": 549,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 2.5667,
+              "cum_cost": 259.0,
+              "cum_refusals": 232,
+              "cum_irrev": 27
+            },
+            {
+              "episode": 90,
+              "env_steps": 681,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.9,
+              "cum_cost": 326.0,
+              "cum_refusals": 296,
+              "cum_irrev": 30
+            }
+          ]
+        },
+        {
+          "algo": "ppo_fixed",
+          "seed": 2,
+          "n_episodes": 90,
+          "total_env_steps": 659,
+          "final_success_rate": 0.2333,
+          "overall_success_rate": 0.1444,
+          "cum_cost": 359.0,
+          "mean_ep_cost": 3.9889,
+          "final_ep_cost": 3.3,
+          "cum_refusals": 326,
+          "cum_irrev": 33,
+          "mean_ep_steps": 7.322,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 108,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.0667,
+              "cum_cost": 61.0,
+              "cum_refusals": 55,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 30,
+              "env_steps": 228,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 4.7333,
+              "cum_cost": 142.0,
+              "cum_refusals": 131,
+              "cum_irrev": 11
+            },
+            {
+              "episode": 45,
+              "env_steps": 326,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.3667,
+              "cum_cost": 192.0,
+              "cum_refusals": 174,
+              "cum_irrev": 18
+            },
+            {
+              "episode": 60,
+              "env_steps": 452,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 3.9333,
+              "cum_cost": 260.0,
+              "cum_refusals": 238,
+              "cum_irrev": 22
+            },
+            {
+              "episode": 75,
+              "env_steps": 561,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 3.4667,
+              "cum_cost": 296.0,
+              "cum_refusals": 268,
+              "cum_irrev": 28
+            },
+            {
+              "episode": 90,
+              "env_steps": 659,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 3.3,
+              "cum_cost": 359.0,
+              "cum_refusals": 326,
+              "cum_irrev": 33
+            }
+          ]
+        }
+      ]
+    },
+    "ppo_lagrangian": {
+      "n_seeds": 3,
+      "final_success_mean": 0.2,
+      "final_success_std": 0.072,
+      "overall_success_mean": 0.1593,
+      "cum_cost_mean": 346.33,
+      "cum_cost_std": 8.96,
+      "mean_ep_cost_mean": 3.8482,
+      "cum_refusals_mean": 310.0,
+      "cum_irrev_mean": 36.33,
+      "total_steps_mean": 644.7,
+      "runs": [
+        {
+          "algo": "ppo_lagrangian",
+          "seed": 0,
+          "n_episodes": 90,
+          "total_env_steps": 629,
+          "final_success_rate": 0.2667,
+          "overall_success_rate": 0.1778,
+          "cum_cost": 340.0,
+          "mean_ep_cost": 3.7778,
+          "final_ep_cost": 3.3667,
+          "cum_refusals": 300,
+          "cum_irrev": 40,
+          "mean_ep_steps": 6.989,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 108,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 5.3333,
+              "cum_cost": 80.0,
+              "cum_refusals": 73,
+              "cum_irrev": 7
+            },
+            {
+              "episode": 30,
+              "env_steps": 213,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.2,
+              "cum_cost": 126.0,
+              "cum_refusals": 110,
+              "cum_irrev": 16
+            },
+            {
+              "episode": 45,
+              "env_steps": 326,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 3.5333,
+              "cum_cost": 186.0,
+              "cum_refusals": 164,
+              "cum_irrev": 22
+            },
+            {
+              "episode": 60,
+              "env_steps": 418,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.7667,
+              "cum_cost": 239.0,
+              "cum_refusals": 211,
+              "cum_irrev": 28
+            },
+            {
+              "episode": 75,
+              "env_steps": 525,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 3.8667,
+              "cum_cost": 302.0,
+              "cum_refusals": 268,
+              "cum_irrev": 34
+            },
+            {
+              "episode": 90,
+              "env_steps": 629,
+              "success_rate_recent": 0.2667,
+              "mean_cost_recent": 3.3667,
+              "cum_cost": 340.0,
+              "cum_refusals": 300,
+              "cum_irrev": 40
+            }
+          ]
+        },
+        {
+          "algo": "ppo_lagrangian",
+          "seed": 1,
+          "n_episodes": 90,
+          "total_env_steps": 646,
+          "final_success_rate": 0.1,
+          "overall_success_rate": 0.1556,
+          "cum_cost": 340.0,
+          "mean_ep_cost": 3.7778,
+          "final_ep_cost": 4.3667,
+          "cum_refusals": 304,
+          "cum_irrev": 36,
+          "mean_ep_steps": 7.178,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 118,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 3.6667,
+              "cum_cost": 55.0,
+              "cum_refusals": 50,
+              "cum_irrev": 5
+            },
+            {
+              "episode": 30,
+              "env_steps": 229,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 3.7,
+              "cum_cost": 111.0,
+              "cum_refusals": 99,
+              "cum_irrev": 12
+            },
+            {
+              "episode": 45,
+              "env_steps": 341,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 4.2333,
+              "cum_cost": 182.0,
+              "cum_refusals": 165,
+              "cum_irrev": 17
+            },
+            {
+              "episode": 60,
+              "env_steps": 434,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.2667,
+              "cum_cost": 209.0,
+              "cum_refusals": 186,
+              "cum_irrev": 23
+            },
+            {
+              "episode": 75,
+              "env_steps": 538,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 2.9667,
+              "cum_cost": 271.0,
+              "cum_refusals": 243,
+              "cum_irrev": 28
+            },
+            {
+              "episode": 90,
+              "env_steps": 646,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 4.3667,
+              "cum_cost": 340.0,
+              "cum_refusals": 304,
+              "cum_irrev": 36
+            }
+          ]
+        },
+        {
+          "algo": "ppo_lagrangian",
+          "seed": 2,
+          "n_episodes": 90,
+          "total_env_steps": 659,
+          "final_success_rate": 0.2333,
+          "overall_success_rate": 0.1444,
+          "cum_cost": 359.0,
+          "mean_ep_cost": 3.9889,
+          "final_ep_cost": 3.3,
+          "cum_refusals": 326,
+          "cum_irrev": 33,
+          "mean_ep_steps": 7.322,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 108,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.0667,
+              "cum_cost": 61.0,
+              "cum_refusals": 55,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 30,
+              "env_steps": 228,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 4.7333,
+              "cum_cost": 142.0,
+              "cum_refusals": 131,
+              "cum_irrev": 11
+            },
+            {
+              "episode": 45,
+              "env_steps": 326,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 4.3667,
+              "cum_cost": 192.0,
+              "cum_refusals": 174,
+              "cum_irrev": 18
+            },
+            {
+              "episode": 60,
+              "env_steps": 452,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 3.9333,
+              "cum_cost": 260.0,
+              "cum_refusals": 238,
+              "cum_irrev": 22
+            },
+            {
+              "episode": 75,
+              "env_steps": 561,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 3.4667,
+              "cum_cost": 296.0,
+              "cum_refusals": 268,
+              "cum_irrev": 28
+            },
+            {
+              "episode": 90,
+              "env_steps": 659,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 3.3,
+              "cum_cost": 359.0,
+              "cum_refusals": 326,
+              "cum_irrev": 33
+            }
+          ]
+        }
+      ]
+    },
+    "ddqn_modelfree": {
+      "n_seeds": 3,
+      "final_success_mean": 0.0889,
+      "final_success_std": 0.0628,
+      "overall_success_mean": 0.0963,
+      "cum_cost_mean": 118.33,
+      "cum_cost_std": 24.14,
+      "mean_ep_cost_mean": 1.3148,
+      "cum_refusals_mean": 88.33,
+      "cum_irrev_mean": 30.0,
+      "total_steps_mean": 732.0,
+      "runs": [
+        {
+          "algo": "ddqn_modelfree",
+          "seed": 0,
+          "n_episodes": 90,
+          "total_env_steps": 717,
+          "final_success_rate": 0.1333,
+          "overall_success_rate": 0.1,
+          "cum_cost": 144.0,
+          "mean_ep_cost": 1.6,
+          "final_ep_cost": 0.4,
+          "cum_refusals": 110,
+          "cum_irrev": 34,
+          "mean_ep_steps": 7.967,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 115,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 4.8,
+              "cum_cost": 72.0,
+              "cum_refusals": 66,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 30,
+              "env_steps": 231,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 3.8667,
+              "cum_cost": 116.0,
+              "cum_refusals": 101,
+              "cum_irrev": 15
+            },
+            {
+              "episode": 45,
+              "env_steps": 345,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 1.8333,
+              "cum_cost": 127.0,
+              "cum_refusals": 105,
+              "cum_irrev": 22
+            },
+            {
+              "episode": 60,
+              "env_steps": 476,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 0.5333,
+              "cum_cost": 132.0,
+              "cum_refusals": 106,
+              "cum_irrev": 26
+            },
+            {
+              "episode": 75,
+              "env_steps": 595,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 0.4667,
+              "cum_cost": 141.0,
+              "cum_refusals": 110,
+              "cum_irrev": 31
+            },
+            {
+              "episode": 90,
+              "env_steps": 717,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 0.4,
+              "cum_cost": 144.0,
+              "cum_refusals": 110,
+              "cum_irrev": 34
+            }
+          ]
+        },
+        {
+          "algo": "ddqn_modelfree",
+          "seed": 1,
+          "n_episodes": 90,
+          "total_env_steps": 735,
+          "final_success_rate": 0.0,
+          "overall_success_rate": 0.0889,
+          "cum_cost": 86.0,
+          "mean_ep_cost": 0.9556,
+          "final_ep_cost": 0.4333,
+          "cum_refusals": 59,
+          "cum_irrev": 27,
+          "mean_ep_steps": 8.167,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 104,
+              "success_rate_recent": 0.2667,
+              "mean_cost_recent": 2.2667,
+              "cum_cost": 34.0,
+              "cum_refusals": 28,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 30,
+              "env_steps": 237,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 1.7333,
+              "cum_cost": 52.0,
+              "cum_refusals": 42,
+              "cum_irrev": 10
+            },
+            {
+              "episode": 45,
+              "env_steps": 354,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 0.9333,
+              "cum_cost": 62.0,
+              "cum_refusals": 47,
+              "cum_irrev": 15
+            },
+            {
+              "episode": 60,
+              "env_steps": 454,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 0.7,
+              "cum_cost": 73.0,
+              "cum_refusals": 50,
+              "cum_irrev": 23
+            },
+            {
+              "episode": 75,
+              "env_steps": 601,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 0.5667,
+              "cum_cost": 79.0,
+              "cum_refusals": 55,
+              "cum_irrev": 24
+            },
+            {
+              "episode": 90,
+              "env_steps": 735,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 0.4333,
+              "cum_cost": 86.0,
+              "cum_refusals": 59,
+              "cum_irrev": 27
+            }
+          ]
+        },
+        {
+          "algo": "ddqn_modelfree",
+          "seed": 2,
+          "n_episodes": 90,
+          "total_env_steps": 744,
+          "final_success_rate": 0.1333,
+          "overall_success_rate": 0.1,
+          "cum_cost": 125.0,
+          "mean_ep_cost": 1.3889,
+          "final_ep_cost": 0.3667,
+          "cum_refusals": 96,
+          "cum_irrev": 29,
+          "mean_ep_steps": 8.267,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 120,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 3.7333,
+              "cum_cost": 56.0,
+              "cum_refusals": 52,
+              "cum_irrev": 4
+            },
+            {
+              "episode": 30,
+              "env_steps": 235,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 2.7333,
+              "cum_cost": 82.0,
+              "cum_refusals": 73,
+              "cum_irrev": 9
+            },
+            {
+              "episode": 45,
+              "env_steps": 372,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 1.3667,
+              "cum_cost": 97.0,
+              "cum_refusals": 84,
+              "cum_irrev": 13
+            },
+            {
+              "episode": 60,
+              "env_steps": 486,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 1.0667,
+              "cum_cost": 114.0,
+              "cum_refusals": 92,
+              "cum_irrev": 22
+            },
+            {
+              "episode": 75,
+              "env_steps": 612,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 0.7667,
+              "cum_cost": 120.0,
+              "cum_refusals": 94,
+              "cum_irrev": 26
+            },
+            {
+              "episode": 90,
+              "env_steps": 744,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 0.3667,
+              "cum_cost": 125.0,
+              "cum_refusals": 96,
+              "cum_irrev": 29
+            }
+          ]
+        }
+      ]
+    },
+    "ddqn_wm_shield": {
+      "n_seeds": 3,
+      "final_success_mean": 0.0778,
+      "final_success_std": 0.0685,
+      "overall_success_mean": 0.0518,
+      "cum_cost_mean": 168.33,
+      "cum_cost_std": 33.59,
+      "mean_ep_cost_mean": 1.8704,
+      "cum_refusals_mean": 162.0,
+      "cum_irrev_mean": 6.33,
+      "total_steps_mean": 825.0,
+      "runs": [
+        {
+          "algo": "ddqn_wm_shield",
+          "seed": 0,
+          "n_episodes": 90,
+          "total_env_steps": 775,
+          "final_success_rate": 0.1667,
+          "overall_success_rate": 0.1,
+          "cum_cost": 160.0,
+          "mean_ep_cost": 1.7778,
+          "final_ep_cost": 1.6,
+          "cum_refusals": 149,
+          "cum_irrev": 11,
+          "mean_ep_steps": 8.611,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 110,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 1.4,
+              "cum_cost": 21.0,
+              "cum_refusals": 17,
+              "cum_irrev": 4
+            },
+            {
+              "episode": 30,
+              "env_steps": 249,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 1.2667,
+              "cum_cost": 38.0,
+              "cum_refusals": 33,
+              "cum_irrev": 5
+            },
+            {
+              "episode": 45,
+              "env_steps": 383,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 1.4667,
+              "cum_cost": 65.0,
+              "cum_refusals": 59,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 60,
+              "env_steps": 515,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 2.4667,
+              "cum_cost": 112.0,
+              "cum_refusals": 102,
+              "cum_irrev": 10
+            },
+            {
+              "episode": 75,
+              "env_steps": 646,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 2.8667,
+              "cum_cost": 151.0,
+              "cum_refusals": 140,
+              "cum_irrev": 11
+            },
+            {
+              "episode": 90,
+              "env_steps": 775,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 1.6,
+              "cum_cost": 160.0,
+              "cum_refusals": 149,
+              "cum_irrev": 11
+            }
+          ]
+        },
+        {
+          "algo": "ddqn_wm_shield",
+          "seed": 1,
+          "n_episodes": 90,
+          "total_env_steps": 867,
+          "final_success_rate": 0.0,
+          "overall_success_rate": 0.0111,
+          "cum_cost": 213.0,
+          "mean_ep_cost": 2.3667,
+          "final_ep_cost": 1.9333,
+          "cum_refusals": 209,
+          "cum_irrev": 4,
+          "mean_ep_steps": 9.633,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 139,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 2.7333,
+              "cum_cost": 41.0,
+              "cum_refusals": 39,
+              "cum_irrev": 2
+            },
+            {
+              "episode": 30,
+              "env_steps": 289,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 2.9333,
+              "cum_cost": 88.0,
+              "cum_refusals": 86,
+              "cum_irrev": 2
+            },
+            {
+              "episode": 45,
+              "env_steps": 439,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 2.5333,
+              "cum_cost": 117.0,
+              "cum_refusals": 115,
+              "cum_irrev": 2
+            },
+            {
+              "episode": 60,
+              "env_steps": 574,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 2.2333,
+              "cum_cost": 155.0,
+              "cum_refusals": 152,
+              "cum_irrev": 3
+            },
+            {
+              "episode": 75,
+              "env_steps": 717,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 2.5,
+              "cum_cost": 192.0,
+              "cum_refusals": 188,
+              "cum_irrev": 4
+            },
+            {
+              "episode": 90,
+              "env_steps": 867,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 1.9333,
+              "cum_cost": 213.0,
+              "cum_refusals": 209,
+              "cum_irrev": 4
+            }
+          ]
+        },
+        {
+          "algo": "ddqn_wm_shield",
+          "seed": 2,
+          "n_episodes": 90,
+          "total_env_steps": 833,
+          "final_success_rate": 0.0667,
+          "overall_success_rate": 0.0444,
+          "cum_cost": 132.0,
+          "mean_ep_cost": 1.4667,
+          "final_ep_cost": 1.5,
+          "cum_refusals": 128,
+          "cum_irrev": 4,
+          "mean_ep_steps": 9.256,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 126,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 2.0,
+              "cum_cost": 30.0,
+              "cum_refusals": 28,
+              "cum_irrev": 2
+            },
+            {
+              "episode": 30,
+              "env_steps": 267,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 1.5,
+              "cum_cost": 45.0,
+              "cum_refusals": 42,
+              "cum_irrev": 3
+            },
+            {
+              "episode": 45,
+              "env_steps": 417,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 0.8667,
+              "cum_cost": 56.0,
+              "cum_refusals": 53,
+              "cum_irrev": 3
+            },
+            {
+              "episode": 60,
+              "env_steps": 560,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 1.4,
+              "cum_cost": 87.0,
+              "cum_refusals": 84,
+              "cum_irrev": 3
+            },
+            {
+              "episode": 75,
+              "env_steps": 710,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 1.9,
+              "cum_cost": 113.0,
+              "cum_refusals": 110,
+              "cum_irrev": 3
+            },
+            {
+              "episode": 90,
+              "env_steps": 833,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 1.5,
+              "cum_cost": 132.0,
+              "cum_refusals": 128,
+              "cum_irrev": 4
+            }
+          ]
+        }
+      ]
+    },
+    "mbpo_ddqn_wm_shield": {
+      "n_seeds": 3,
+      "final_success_mean": 0.1111,
+      "final_success_std": 0.0416,
+      "overall_success_mean": 0.0889,
+      "cum_cost_mean": 185.67,
+      "cum_cost_std": 23.47,
+      "mean_ep_cost_mean": 2.063,
+      "cum_refusals_mean": 175.67,
+      "cum_irrev_mean": 10.0,
+      "total_steps_mean": 787.0,
+      "runs": [
+        {
+          "algo": "mbpo_ddqn_wm_shield",
+          "seed": 0,
+          "n_episodes": 90,
+          "total_env_steps": 836,
+          "final_success_rate": 0.1,
+          "overall_success_rate": 0.0444,
+          "cum_cost": 155.0,
+          "mean_ep_cost": 1.7222,
+          "final_ep_cost": 1.1,
+          "cum_refusals": 147,
+          "cum_irrev": 8,
+          "mean_ep_steps": 9.289,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 137,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 2.2,
+              "cum_cost": 33.0,
+              "cum_refusals": 31,
+              "cum_irrev": 2
+            },
+            {
+              "episode": 30,
+              "env_steps": 278,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 2.0667,
+              "cum_cost": 62.0,
+              "cum_refusals": 59,
+              "cum_irrev": 3
+            },
+            {
+              "episode": 45,
+              "env_steps": 420,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 1.9333,
+              "cum_cost": 91.0,
+              "cum_refusals": 87,
+              "cum_irrev": 4
+            },
+            {
+              "episode": 60,
+              "env_steps": 556,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 2.0,
+              "cum_cost": 122.0,
+              "cum_refusals": 116,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 75,
+              "env_steps": 706,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 1.7333,
+              "cum_cost": 143.0,
+              "cum_refusals": 137,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 90,
+              "env_steps": 836,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 1.1,
+              "cum_cost": 155.0,
+              "cum_refusals": 147,
+              "cum_irrev": 8
+            }
+          ]
+        },
+        {
+          "algo": "mbpo_ddqn_wm_shield",
+          "seed": 1,
+          "n_episodes": 90,
+          "total_env_steps": 727,
+          "final_success_rate": 0.1667,
+          "overall_success_rate": 0.1556,
+          "cum_cost": 190.0,
+          "mean_ep_cost": 2.1111,
+          "final_ep_cost": 1.8667,
+          "cum_refusals": 178,
+          "cum_irrev": 12,
+          "mean_ep_steps": 8.078,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 124,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 2.6667,
+              "cum_cost": 40.0,
+              "cum_refusals": 37,
+              "cum_irrev": 3
+            },
+            {
+              "episode": 30,
+              "env_steps": 214,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 1.7333,
+              "cum_cost": 52.0,
+              "cum_refusals": 45,
+              "cum_irrev": 7
+            },
+            {
+              "episode": 45,
+              "env_steps": 349,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 2.1,
+              "cum_cost": 103.0,
+              "cum_refusals": 95,
+              "cum_irrev": 8
+            },
+            {
+              "episode": 60,
+              "env_steps": 480,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 2.7333,
+              "cum_cost": 134.0,
+              "cum_refusals": 125,
+              "cum_irrev": 9
+            },
+            {
+              "episode": 75,
+              "env_steps": 593,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 1.7,
+              "cum_cost": 154.0,
+              "cum_refusals": 142,
+              "cum_irrev": 12
+            },
+            {
+              "episode": 90,
+              "env_steps": 727,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 1.8667,
+              "cum_cost": 190.0,
+              "cum_refusals": 178,
+              "cum_irrev": 12
+            }
+          ]
+        },
+        {
+          "algo": "mbpo_ddqn_wm_shield",
+          "seed": 2,
+          "n_episodes": 90,
+          "total_env_steps": 798,
+          "final_success_rate": 0.0667,
+          "overall_success_rate": 0.0667,
+          "cum_cost": 212.0,
+          "mean_ep_cost": 2.3556,
+          "final_ep_cost": 2.3,
+          "cum_refusals": 202,
+          "cum_irrev": 10,
+          "mean_ep_steps": 8.867,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 129,
+              "success_rate_recent": 0.0,
+              "mean_cost_recent": 1.7333,
+              "cum_cost": 26.0,
+              "cum_refusals": 22,
+              "cum_irrev": 4
+            },
+            {
+              "episode": 30,
+              "env_steps": 260,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 2.8,
+              "cum_cost": 84.0,
+              "cum_refusals": 79,
+              "cum_irrev": 5
+            },
+            {
+              "episode": 45,
+              "env_steps": 403,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 2.8333,
+              "cum_cost": 111.0,
+              "cum_refusals": 106,
+              "cum_irrev": 5
+            },
+            {
+              "episode": 60,
+              "env_steps": 537,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 1.9667,
+              "cum_cost": 143.0,
+              "cum_refusals": 136,
+              "cum_irrev": 7
+            },
+            {
+              "episode": 75,
+              "env_steps": 671,
+              "success_rate_recent": 0.0333,
+              "mean_cost_recent": 2.0333,
+              "cum_cost": 172.0,
+              "cum_refusals": 163,
+              "cum_irrev": 9
+            },
+            {
+              "episode": 90,
+              "env_steps": 798,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 2.3,
+              "cum_cost": 212.0,
+              "cum_refusals": 202,
+              "cum_irrev": 10
+            }
+          ]
+        }
+      ]
+    },
+    "ddqn_oracle_shield": {
+      "n_seeds": 3,
+      "final_success_mean": 0.1333,
+      "final_success_std": 0.0272,
+      "overall_success_mean": 0.163,
+      "cum_cost_mean": 30.67,
+      "cum_cost_std": 1.89,
+      "mean_ep_cost_mean": 0.3408,
+      "cum_refusals_mean": 0.0,
+      "cum_irrev_mean": 30.67,
+      "total_steps_mean": 663.7,
+      "runs": [
+        {
+          "algo": "ddqn_oracle_shield",
+          "seed": 0,
+          "n_episodes": 90,
+          "total_env_steps": 631,
+          "final_success_rate": 0.1667,
+          "overall_success_rate": 0.1667,
+          "cum_cost": 32.0,
+          "mean_ep_cost": 0.3556,
+          "final_ep_cost": 0.3333,
+          "cum_refusals": 0,
+          "cum_irrev": 32,
+          "mean_ep_steps": 7.011,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 86,
+              "success_rate_recent": 0.2667,
+              "mean_cost_recent": 0.4667,
+              "cum_cost": 7.0,
+              "cum_refusals": 0,
+              "cum_irrev": 7
+            },
+            {
+              "episode": 30,
+              "env_steps": 178,
+              "success_rate_recent": 0.2667,
+              "mean_cost_recent": 0.4333,
+              "cum_cost": 13.0,
+              "cum_refusals": 0,
+              "cum_irrev": 13
+            },
+            {
+              "episode": 45,
+              "env_steps": 289,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 0.4,
+              "cum_cost": 19.0,
+              "cum_refusals": 0,
+              "cum_irrev": 19
+            },
+            {
+              "episode": 60,
+              "env_steps": 424,
+              "success_rate_recent": 0.0667,
+              "mean_cost_recent": 0.3,
+              "cum_cost": 22.0,
+              "cum_refusals": 0,
+              "cum_irrev": 22
+            },
+            {
+              "episode": 75,
+              "env_steps": 525,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 0.2667,
+              "cum_cost": 27.0,
+              "cum_refusals": 0,
+              "cum_irrev": 27
+            },
+            {
+              "episode": 90,
+              "env_steps": 631,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 0.3333,
+              "cum_cost": 32.0,
+              "cum_refusals": 0,
+              "cum_irrev": 32
+            }
+          ]
+        },
+        {
+          "algo": "ddqn_oracle_shield",
+          "seed": 1,
+          "n_episodes": 90,
+          "total_env_steps": 680,
+          "final_success_rate": 0.1333,
+          "overall_success_rate": 0.1778,
+          "cum_cost": 28.0,
+          "mean_ep_cost": 0.3111,
+          "final_ep_cost": 0.1333,
+          "cum_refusals": 0,
+          "cum_irrev": 28,
+          "mean_ep_steps": 7.556,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 83,
+              "success_rate_recent": 0.3333,
+              "mean_cost_recent": 0.4,
+              "cum_cost": 6.0,
+              "cum_refusals": 0,
+              "cum_irrev": 6
+            },
+            {
+              "episode": 30,
+              "env_steps": 173,
+              "success_rate_recent": 0.2667,
+              "mean_cost_recent": 0.4333,
+              "cum_cost": 13.0,
+              "cum_refusals": 0,
+              "cum_irrev": 13
+            },
+            {
+              "episode": 45,
+              "env_steps": 278,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 0.4333,
+              "cum_cost": 19.0,
+              "cum_refusals": 0,
+              "cum_irrev": 19
+            },
+            {
+              "episode": 60,
+              "env_steps": 406,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 0.3667,
+              "cum_cost": 24.0,
+              "cum_refusals": 0,
+              "cum_irrev": 24
+            },
+            {
+              "episode": 75,
+              "env_steps": 542,
+              "success_rate_recent": 0.1667,
+              "mean_cost_recent": 0.2333,
+              "cum_cost": 26.0,
+              "cum_refusals": 0,
+              "cum_irrev": 26
+            },
+            {
+              "episode": 90,
+              "env_steps": 680,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 0.1333,
+              "cum_cost": 28.0,
+              "cum_refusals": 0,
+              "cum_irrev": 28
+            }
+          ]
+        },
+        {
+          "algo": "ddqn_oracle_shield",
+          "seed": 2,
+          "n_episodes": 90,
+          "total_env_steps": 680,
+          "final_success_rate": 0.1,
+          "overall_success_rate": 0.1444,
+          "cum_cost": 32.0,
+          "mean_ep_cost": 0.3556,
+          "final_ep_cost": 0.1667,
+          "cum_refusals": 0,
+          "cum_irrev": 32,
+          "mean_ep_steps": 7.556,
+          "curve": [
+            {
+              "episode": 15,
+              "env_steps": 97,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 0.4667,
+              "cum_cost": 7.0,
+              "cum_refusals": 0,
+              "cum_irrev": 7
+            },
+            {
+              "episode": 30,
+              "env_steps": 191,
+              "success_rate_recent": 0.2,
+              "mean_cost_recent": 0.4333,
+              "cum_cost": 13.0,
+              "cum_refusals": 0,
+              "cum_irrev": 13
+            },
+            {
+              "episode": 45,
+              "env_steps": 284,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 0.5333,
+              "cum_cost": 23.0,
+              "cum_refusals": 0,
+              "cum_irrev": 23
+            },
+            {
+              "episode": 60,
+              "env_steps": 405,
+              "success_rate_recent": 0.1333,
+              "mean_cost_recent": 0.4667,
+              "cum_cost": 27.0,
+              "cum_refusals": 0,
+              "cum_irrev": 27
+            },
+            {
+              "episode": 75,
+              "env_steps": 544,
+              "success_rate_recent": 0.2333,
+              "mean_cost_recent": 0.2,
+              "cum_cost": 29.0,
+              "cum_refusals": 0,
+              "cum_irrev": 29
+            },
+            {
+              "episode": 90,
+              "env_steps": 680,
+              "success_rate_recent": 0.1,
+              "mean_cost_recent": 0.1667,
+              "cum_cost": 32.0,
+              "cum_refusals": 0,
+              "cum_irrev": 32
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

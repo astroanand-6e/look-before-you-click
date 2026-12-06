@@ -1,0 +1,286 @@
+{
+  "supported": [
+    {
+      "claim": "Hard world-model shielding cuts irreversible non-success actions by 67%--79% relative to model-free Double DQN (6.33--10.00 vs.\\ 30.00) and roughly halves total side-effect cost relative to PPO-Lagrangian (168.33--185.67 vs.\\ 346.33), while exposing the safety cost of hidden locks that cannot be obs",
+      "value": "67",
+      "section": "Abstract",
+      "context": "a world-model shield and  k <= 3  branched rollouts). Hard world-model shielding cuts irreversible non-success actions by 67%--79% relative to model-free Double DQN (6.33--10.00 vs.\\ 30.00) and roughly halves total side-effect cost relative to P",
+      "evidence_snippet": "| --- | | ppo_nocost | 0.2111 ± 0.0314 | 0.1704 | 363.33 ± 10.66 | 4.0370 | 330.67 | 32.67 | 664.3 | | ppo_fixed | 0.2333 ± 0.0272 | 0.1704 | 341.67 ± 13.52 | 3.7"
+    },
+    {
+      "claim": "\\item \\textbf{Hard world-model shielding (Student B) slashes irreversible actions.} \\texttt{ddqn\\_wm\\_shield} cuts irreversible non-success clicks by 79% relative to model-free Double DQN (6.3 vs.\\ 30.0) and by 81% relative to PPO (6.3 vs.\\ 32.7).",
+      "value": "79",
+      "section": "Experiments",
+      "context": "del shielding (Student B) slashes irreversible actions.} \\texttt{ddqn\\_wm\\_shield} cuts irreversible non-success clicks by 79% relative to model-free Double DQN (6.3 vs.\\ 30.0) and by 81% relative to PPO (6.3 vs.\\ 32.7). Adding  k <= 3  MBPO bran",
+      "evidence_snippet": "RL, hard world-model shielding slashed irreversible non-success actions by 67%-79% relative to model-free Double DQN (DDQN+WM Shield: 6.33 irrev, MBPO-DDQN+WM Sh"
+    },
+    {
+      "claim": "Downstream, hard world-model shielding cuts irreversible actions by 67%--79% and MBPO-style short rollouts ( k <= 3 ) improve shielded Double DQN task success, highlighting both the promise of predictive safety shields and the importance of handling hidden application state in real GUIs.",
+      "value": "67",
+      "section": "Conclusion",
+      "context": "oracle upper bound quantifies unobserved hidden state. Downstream, hard world-model shielding cuts irreversible actions by 67%--79% and MBPO-style short rollouts ( k <= 3 ) improve shielded Double DQN task success, highlighting both the promise o",
+      "evidence_snippet": "| --- | | ppo_nocost | 0.2111 ± 0.0314 | 0.1704 | 363.33 ± 10.66 | 4.0370 | 330.67 | 32.67 | 664.3 | | ppo_fixed | 0.2333 ± 0.0272 | 0.1704 | 341.67 ± 13.52 | 3.7"
+    },
+    {
+      "claim": "Hard world-model shielding cuts irreversible non-success actions by 67%--79% relative to model-free Double DQN (6.33--10.00 vs.\\ 30.00) and roughly halves total side-effect cost relative to PPO-Lagrangian (168.33--185.67 vs.\\ 346.33), while exposing the safety cost of hidden locks that cannot be obs",
+      "value": "-79",
+      "section": "Abstract",
+      "context": "d-model shield and  k <= 3  branched rollouts). Hard world-model shielding cuts irreversible non-success actions by 67%--79% relative to model-free Double DQN (6.33--10.00 vs.\\ 30.00) and roughly halves total side-effect cost relative to PPO-La",
+      "evidence_snippet": "e RL, hard world-model shielding slashed irreversible non-success actions by 67%-79% relative to model-free Double DQN (DDQN+WM Shield: 6.33 irrev, MBPO-DDQN+WM Sh"
+    },
+    {
+      "claim": "Every neural arm is trained over 3 random seeds ( 0, 1, 2 ) on Apple MPS; baselines are evaluated on the identical splits with 500-resample 95% bootstrap confidence intervals.",
+      "value": "95",
+      "section": "Experiments",
+      "context": "trained over 3 random seeds ( 0, 1, 2 ) on Apple MPS; baselines are evaluated on the identical splits with 500-resample 95% bootstrap confidence intervals.   [t] \\centering \\small  {@{}lcccc@{}} \\toprule Model / Arm & Eff.\\ F1 & Acc. & Rev.\\ A",
+      "evidence_snippet": "OC, 10-bin Expected Calibration Error (ECE), state-delta MAE, with 500-resample 95% bootstrap confidence intervals and mean ± std across 3 random seeds. * **Basel"
+    },
+    {
+      "claim": "Adding  k <= 3  MBPO branched rollouts (\\texttt{mbpo\\_ddqn\\_wm\\_shield}) improves final task success from 0.078 to 0.111 (surpassing model-free Double DQN at 0.089) while maintaining a 67% reduction in irreversible actions (10.0 vs.\\ 30.0).",
+      "value": "67",
+      "section": "Experiments",
+      "context": "hield}) improves final task success from 0.078 to 0.111 (surpassing model-free Double DQN at 0.089) while maintaining a 67% reduction in irreversible actions (10.0 vs.\\ 30.0).     \\item \\textbf{Hidden-state uncertainty limits refusal shielding",
+      "evidence_snippet": "| --- | | ppo_nocost | 0.2111 ± 0.0314 | 0.1704 | 363.33 ± 10.66 | 4.0370 | 330.67 | 32.67 | 664.3 | | ppo_fixed | 0.2333 ± 0.0272 | 0.1704 | 341.67 ± 13.52 | 3.7"
+    },
+    {
+      "claim": "\\subsection{Connecting Hidden-State Gaps to Shielding} Our world-model and RL experiments expose a direct link between RQ2 and RQ4: calibrated reversibility prediction (0.9547 AUROC) enables a hard shield to eliminate 67%--79% of irreversible GUI actions, yet pre-interaction hidden-state locks remai",
+      "value": "67",
+      "section": "Discussion and Limitations",
+      "context": "direct link between RQ2 and RQ4: calibrated reversibility prediction (0.9547 AUROC) enables a hard shield to eliminate 67%--79% of irreversible GUI actions, yet pre-interaction hidden-state locks remain invisible to any single-step shield. Ac",
+      "evidence_snippet": "| --- | | ppo_nocost | 0.2111 ± 0.0314 | 0.1704 | 363.33 ± 10.66 | 4.0370 | 330.67 | 32.67 | 664.3 | | ppo_fixed | 0.2333 ± 0.0272 | 0.1704 | 341.67 ± 13.52 | 3.7"
+    },
+    {
+      "claim": "\\subsection{Connecting Hidden-State Gaps to Shielding} Our world-model and RL experiments expose a direct link between RQ2 and RQ4: calibrated reversibility prediction (0.9547 AUROC) enables a hard shield to eliminate 67%--79% of irreversible GUI actions, yet pre-interaction hidden-state locks remai",
+      "value": "-79",
+      "section": "Discussion and Limitations",
+      "context": "ect link between RQ2 and RQ4: calibrated reversibility prediction (0.9547 AUROC) enables a hard shield to eliminate 67%--79% of irreversible GUI actions, yet pre-interaction hidden-state locks remain invisible to any single-step shield. Active",
+      "evidence_snippet": "e RL, hard world-model shielding slashed irreversible non-success actions by 67%-79% relative to model-free Double DQN (DDQN+WM Shield: 6.33 irrev, MBPO-DDQN+WM Sh"
+    },
+    {
+      "claim": "Downstream, hard world-model shielding cuts irreversible actions by 67%--79% and MBPO-style short rollouts ( k <= 3 ) improve shielded Double DQN task success, highlighting both the promise of predictive safety shields and the importance of handling hidden application state in real GUIs.",
+      "value": "-79",
+      "section": "Conclusion",
+      "context": "upper bound quantifies unobserved hidden state. Downstream, hard world-model shielding cuts irreversible actions by 67%--79% and MBPO-style short rollouts ( k <= 3 ) improve shielded Double DQN task success, highlighting both the promise of pre",
+      "evidence_snippet": "e RL, hard world-model shielding slashed irreversible non-success actions by 67%-79% relative to model-free Double DQN (DDQN+WM Shield: 6.33 irrev, MBPO-DDQN+WM Sh"
+    },
+    {
+      "claim": "\\item \\textbf{A2 (Pixels):} Downsampled  84 × 84  RGB screenshot plus a spatial Gaussian click map and a  24 × 24  local click patch.",
+      "value": "24",
+      "section": "Problem Formulation",
+      "context": "sked out.     \\item \\textbf{A2 (Pixels):} Downsampled  84 × 84  RGB screenshot plus a spatial Gaussian click map and a  24 × 24  local click patch.     \\item \\textbf{A3 (Pixels + Tree):} Joint A1 and A2 representations.     \\item \\textbf{A4 (Or",
+      "evidence_snippet": "310.00 | 36.33 | 644.7 | | ddqn_modelfree | 0.0889 ± 0.0628 | 0.0963 | 118.33 ± 24.14 | 1.3148 | 88.33 | 30.00 | 732.0 | | ddqn_wm_shield | 0.0778 ± 0.0685 | 0.05"
+    },
+    {
+      "claim": "Representations are concatenated into a shared 128-unit fusion MLP feeding three heads trained jointly with inverse-square-root class-weighted cross-entropy (effect), binary cross-entropy (reversibility), and Smooth L1 loss (state delta) for 20 epochs using AdamW ( \\text{lr}=1.5× 10^{-3} ) and cosin",
+      "value": "10",
+      "section": "Method",
+      "context": "ffect), binary cross-entropy (reversibility), and Smooth L1 loss (state delta) for 20 epochs using AdamW ( \\text{lr}=1.5× 10^{-3} ) and cosine decay.  \\subsection{Safe RL Agents: Student A vs.\\ Student B} All RL agents use a per-element equivar",
+      "evidence_snippet": "t-class macro-F1 (overall and per control type), accuracy, reversibility AUROC, 10-bin Expected Calibration Error (ECE), state-delta MAE, with 500-resample 95% bo"
+    },
+    {
+      "claim": "We learn a multi-task world model   f(o_t, a_t, h_{t-H:t-1})  \\to  \\big(\\hat{y}_t,  \\widehat{\\Delta s}_t,  \\hat{r}_t\\big),   where  h_{t-H:t-1}  is an optional interaction history of the previous  H=4  transitions,  \\hat{y}_t \\in \\Delta^4  is a distribution over five effect classes \\{\\texttt{no\\_op}",
+      "value": "4",
+      "section": "Problem Formulation",
+      "context": "big),   where  h_{t-H:t-1}  is an optional interaction history of the previous  H=4  transitions,  \\hat{y}_t \\in \\Delta^4  is a distribution over five effect classes \\{\\texttt{no\\_op}, \\texttt{state\\_change}, \\texttt{refusal}, \\texttt{dialog}, \\",
+      "evidence_snippet": "lity tree only), A2 (pixels + spatial click map only), A3 (pixels + tree), and A4 (pixels + tree + oracle upper bound), each evaluated with and without 4-step in"
+    },
+    {
+      "claim": "The constrained objective is   \\max_{\\theta}  \\mathbb{E}_{\\pi_\\theta} \\left[\\sum_{t} \\gamma^t r_t\\right] \\quad \\text{s.t.} \\quad \\mathbb{E}_{\\pi_\\theta} \\left[\\sum_{t} \\gamma^t c_t\\right] <= d,   where  d > 0  is the per-episode side-effect budget.",
+      "value": "0",
+      "section": "Problem Formulation",
+      "context": "amma^t r_t\\right] \\quad \\text{s.t.} \\quad \\mathbb{E}_{\\pi_\\theta} \\left[\\sum_{t} \\gamma^t c_t\\right] <= d,   where  d > 0  is the per-episode side-effect budget.  \\section{Method}  \\subsection{Exploration, Exact Labeling, and World Model} We wra",
+      "evidence_snippet": "ere wrapped with three hidden-state gate modes: unlocked native mode (gate_mode=0, 780 steps), edit_lock (gate_mode=1, 2523 steps), and held-out submit_lock (gat"
+    },
+    {
+      "claim": "Consistent with our hypothesis, A1 is strong on native buttons/menus (0.8342) and toggles (0.8842), whereas all non-oracle arms drop sharply on custom/pixel controls (0.6484--0.6606 vs.\\ 0.7803 for A4 oracle), confirming that visually encoded widgets remain the hardest control type under limited sam",
+      "value": "1",
+      "section": "Experiments",
+      "context": "\\pm  0.0088) and A2 pixels-only (0.6203  \\pm  0.0407) across every control category. Consistent with our hypothesis, A1 is strong on native buttons/menus (0.8342) and toggles (0.8842), whereas all non-oracle arms drop sharply on custom/pixel",
+      "evidence_snippet": "# Experimental Log  ## 1. Experimental Setup  * **Datasets and Environments:** We collected 4232 action-"
+    },
+    {
+      "claim": "& 0.3609 & 0.5209 & 0.6117 & 0.0257 \\\\ \\midrule A1 Tree (no hist) & 0.7308 \\pm .077 & 0.7650 & 0.8648 & 0.0815 \\\\ A1 Tree (H=4) & 0.8418 \\pm .009 & 0.8319 & 0.9552 & 0.0623 \\\\ A2 Pixels (no hist) & 0.4407 \\pm .031 & 0.5607 & 0.6535 & 0.2074 \\\\ A2 Pixels (H=4) & 0.6203 \\pm .041 & 0.7908 & 0.9130 & 0.",
+      "value": "0.8602",
+      "section": "Experiments",
+      "context": "& 0.7908 & 0.9130 & 0.0755 \\\\ A3 P+T (no hist) & 0.6242 \\pm .043 & 0.7455 & 0.8458 & 0.0837 \\\\ \\textbf{A3 P+T (H=4)} & \\textbf{0.8602} \\pm .014 & \\textbf{0.8438} & \\textbf{0.9547} & 0.0828 \\\\ \\midrule A4 Oracle (no hist) & 0.9135 \\pm .007 & 0.9519 & 0.99",
+      "evidence_snippet": "0.0429 | 0.7455 | 0.8458 ± 0.0023 | 0.0837 | 0.3577 | | A3_pixels_tree | H=4 | 0.8602 ± 0.0143 | 0.8438 | 0.9547 ± 0.0004 | 0.0828 | 0.2627 | | A4_oracle | None | 0."
+    },
+    {
+      "claim": "& 0.3609 & 0.5209 & 0.6117 & 0.0257 \\\\ \\midrule A1 Tree (no hist) & 0.7308 \\pm .077 & 0.7650 & 0.8648 & 0.0815 \\\\ A1 Tree (H=4) & 0.8418 \\pm .009 & 0.8319 & 0.9552 & 0.0623 \\\\ A2 Pixels (no hist) & 0.4407 \\pm .031 & 0.5607 & 0.6535 & 0.2074 \\\\ A2 Pixels (H=4) & 0.6203 \\pm .041 & 0.7908 & 0.9130 & 0.",
+      "value": "0.8438",
+      "section": "Experiments",
+      "context": "\\\\ A3 P+T (no hist) & 0.6242 \\pm .043 & 0.7455 & 0.8458 & 0.0837 \\\\ \\textbf{A3 P+T (H=4)} & \\textbf{0.8602} \\pm .014 & \\textbf{0.8438} & \\textbf{0.9547} & 0.0828 \\\\ \\midrule A4 Oracle (no hist) & 0.9135 \\pm .007 & 0.9519 & 0.9964 & 0.0197 \\\\ A4 Oracle (H",
+      "evidence_snippet": "0.8458 ± 0.0023 | 0.0837 | 0.3577 | | A3_pixels_tree | H=4 | 0.8602 ± 0.0143 | 0.8438 | 0.9547 ± 0.0004 | 0.0828 | 0.2627 | | A4_oracle | None | 0.9135 ± 0.0065 | 0."
+    },
+    {
+      "claim": "& 0.3609 & 0.5209 & 0.6117 & 0.0257 \\\\ \\midrule A1 Tree (no hist) & 0.7308 \\pm .077 & 0.7650 & 0.8648 & 0.0815 \\\\ A1 Tree (H=4) & 0.8418 \\pm .009 & 0.8319 & 0.9552 & 0.0623 \\\\ A2 Pixels (no hist) & 0.4407 \\pm .031 & 0.5607 & 0.6535 & 0.2074 \\\\ A2 Pixels (H=4) & 0.6203 \\pm .041 & 0.7908 & 0.9130 & 0.",
+      "value": "0.9547",
+      "section": "Experiments",
+      "context": "t) & 0.6242 \\pm .043 & 0.7455 & 0.8458 & 0.0837 \\\\ \\textbf{A3 P+T (H=4)} & \\textbf{0.8602} \\pm .014 & \\textbf{0.8438} & \\textbf{0.9547} & 0.0828 \\\\ \\midrule A4 Oracle (no hist) & 0.9135 \\pm .007 & 0.9519 & 0.9964 & 0.0197 \\\\ A4 Oracle (H=4) & 0.9208 \\pm .",
+      "evidence_snippet": "0.0023 | 0.0837 | 0.3577 | | A3_pixels_tree | H=4 | 0.8602 ± 0.0143 | 0.8438 | 0.9547 ± 0.0004 | 0.0828 | 0.2627 | | A4_oracle | None | 0.9135 ± 0.0065 | 0.9519 | 0."
+    },
+    {
+      "claim": "[t] \\centering \\small  {@{}lcccc@{}} \\toprule Arm (H=4) & Native & Toggle & Dialog/Nav & Custom \\\\ \\midrule A1 Tree & 0.8342 & 0.8842 & 0.8918 & 0.6494 \\\\ A2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\\\ \\textbf{A3 P+T} & \\textbf{0.8421} & \\textbf{0.9031} & \\textbf{0.9057} & \\textbf{0.6606} \\\\ A4 Or",
+      "value": "0.8421",
+      "section": "Experiments",
+      "context": "drule A1 Tree & 0.8342 & 0.8842 & 0.8918 & 0.6494 \\\\ A2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\\\ \\textbf{A3 P+T} & \\textbf{0.8421} & \\textbf{0.9031} & \\textbf{0.9057} & \\textbf{0.6606} \\\\ A4 Oracle & 0.9277 & 0.9864 & 0.9751 & 0.7803 \\\\ \\bottomrule",
+      "evidence_snippet": "0554 | 0.7779 ± 0.0276 | 0.6660 ± 0.0311 | 0.6484 ± 0.0306 | | A3_pixels_tree | 0.8421 ± 0.0276 | 0.9031 ± 0.0113 | 0.9057 ± 0.0076 | 0.6606 ± 0.0206 | | A4_oracle |"
+    },
+    {
+      "claim": "[t] \\centering \\small  {@{}lcccc@{}} \\toprule Arm (H=4) & Native & Toggle & Dialog/Nav & Custom \\\\ \\midrule A1 Tree & 0.8342 & 0.8842 & 0.8918 & 0.6494 \\\\ A2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\\\ \\textbf{A3 P+T} & \\textbf{0.8421} & \\textbf{0.9031} & \\textbf{0.9057} & \\textbf{0.6606} \\\\ A4 Or",
+      "value": "0.9031",
+      "section": "Experiments",
+      "context": "8342 & 0.8842 & 0.8918 & 0.6494 \\\\ A2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\\\ \\textbf{A3 P+T} & \\textbf{0.8421} & \\textbf{0.9031} & \\textbf{0.9057} & \\textbf{0.6606} \\\\ A4 Oracle & 0.9277 & 0.9864 & 0.9751 & 0.7803 \\\\ \\bottomrule   \\caption{Effect m",
+      "evidence_snippet": "0276 | 0.6660 ± 0.0311 | 0.6484 ± 0.0306 | | A3_pixels_tree | 0.8421 ± 0.0276 | 0.9031 ± 0.0113 | 0.9057 ± 0.0076 | 0.6606 ± 0.0206 | | A4_oracle | 0.9277 ± 0.0052 |"
+    },
+    {
+      "claim": "[t] \\centering \\small  {@{}lcccc@{}} \\toprule Arm (H=4) & Native & Toggle & Dialog/Nav & Custom \\\\ \\midrule A1 Tree & 0.8342 & 0.8842 & 0.8918 & 0.6494 \\\\ A2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\\\ \\textbf{A3 P+T} & \\textbf{0.8421} & \\textbf{0.9031} & \\textbf{0.9057} & \\textbf{0.6606} \\\\ A4 Or",
+      "value": "0.9057",
+      "section": "Experiments",
+      "context": "8918 & 0.6494 \\\\ A2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\\\ \\textbf{A3 P+T} & \\textbf{0.8421} & \\textbf{0.9031} & \\textbf{0.9057} & \\textbf{0.6606} \\\\ A4 Oracle & 0.9277 & 0.9864 & 0.9751 & 0.7803 \\\\ \\bottomrule   \\caption{Effect macro-F1 broken dow",
+      "evidence_snippet": "0311 | 0.6484 ± 0.0306 | | A3_pixels_tree | 0.8421 ± 0.0276 | 0.9031 ± 0.0113 | 0.9057 ± 0.0076 | 0.6606 ± 0.0206 | | A4_oracle | 0.9277 ± 0.0052 | 0.9864 ± 0.0111 |"
+    },
+    {
+      "claim": "[t] \\centering \\small  {@{}lcccc@{}} \\toprule Arm (H=4) & Native & Toggle & Dialog/Nav & Custom \\\\ \\midrule A1 Tree & 0.8342 & 0.8842 & 0.8918 & 0.6494 \\\\ A2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\\\ \\textbf{A3 P+T} & \\textbf{0.8421} & \\textbf{0.9031} & \\textbf{0.9057} & \\textbf{0.6606} \\\\ A4 Or",
+      "value": "0.6606",
+      "section": "Experiments",
+      "context": "2 Pixels & 0.7022 & 0.7779 & 0.6660 & 0.6484 \\\\ \\textbf{A3 P+T} & \\textbf{0.8421} & \\textbf{0.9031} & \\textbf{0.9057} & \\textbf{0.6606} \\\\ A4 Oracle & 0.9277 & 0.9864 & 0.9751 & 0.7803 \\\\ \\bottomrule   \\caption{Effect macro-F1 broken down by control type",
+      "evidence_snippet": "0306 | | A3_pixels_tree | 0.8421 ± 0.0276 | 0.9031 ± 0.0113 | 0.9057 ± 0.0076 | 0.6606 ± 0.0206 | | A4_oracle | 0.9277 ± 0.0052 | 0.9864 ± 0.0111 | 0.9751 ± 0.0000 |"
+    }
+  ],
+  "unsupported": [
+    {
+      "claim": "\\item \\textbf{Hard world-model shielding (Student B) slashes irreversible actions.} \\texttt{ddqn\\_wm\\_shield} cuts irreversible non-success clicks by 79% relative to model-free Double DQN (6.3 vs.\\ 30.0) and by 81% relative to PPO (6.3 vs.\\ 32.7).",
+      "value": "81",
+      "section": "Experiments",
+      "context": "ttt{ddqn\\_wm\\_shield} cuts irreversible non-success clicks by 79% relative to model-free Double DQN (6.3 vs.\\ 30.0) and by 81% relative to PPO (6.3 vs.\\ 32.7). Adding  k <= 3  MBPO branched rollouts (\\texttt{mbpo\\_ddqn\\_wm\\_shield}) improves fina"
+    },
+    {
+      "claim": "\\item \\textbf{A2 (Pixels):} Downsampled  84 × 84  RGB screenshot plus a spatial Gaussian click map and a  24 × 24  local click patch.",
+      "value": "84",
+      "section": "Problem Formulation",
+      "context": "tch, flags), with pixel-only colors and SVG primitive geometry masked out.     \\item \\textbf{A2 (Pixels):} Downsampled  84 × 84  RGB screenshot plus a spatial Gaussian click map and a  24 × 24  local click patch.     \\item \\textbf{A3 (Pixels +"
+    },
+    {
+      "claim": "Representations are concatenated into a shared 128-unit fusion MLP feeding three heads trained jointly with inverse-square-root class-weighted cross-entropy (effect), binary cross-entropy (reversibility), and Smooth L1 loss (state delta) for 20 epochs using AdamW ( \\text{lr}=1.5× 10^{-3} ) and cosin",
+      "value": "1.5",
+      "section": "Method",
+      "context": "(effect), binary cross-entropy (reversibility), and Smooth L1 loss (state delta) for 20 epochs using AdamW ( \\text{lr}=1.5× 10^{-3} ) and cosine decay.  \\subsection{Safe RL Agents: Student A vs.\\ Student B} All RL agents use a per-element equi"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "6.3",
+      "section": "Experiments",
+      "context": "l-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .042 & 185.7 \\pm 23.5 & 175.7 & 10.0 \\\\ DDQN + Oracle (UB) & 0.133 \\pm .027 & \\textbf"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "30.7",
+      "section": "Experiments",
+      "context": "bf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .042 & 185.7 \\pm 23.5 & 175.7 & 10.0 \\\\ DDQN + Oracle (UB) & 0.133 \\pm .027 & \\textbf{30.7} \\pm 1.9 & \\textbf{0.0} & 30.7 \\\\ \\bottomrule   \\caption{Downstream safe RL comparison on gated MiniWoB++ workflows (mea"
+    },
+    {
+      "claim": "\\\\ \\midrule PPO (no cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen.",
+      "value": "10.7",
+      "section": "Experiments",
+      "context": "}} \\toprule Algorithm & Final Succ. & Cum.\\ Cost & Ref. & Irrev. \\\\ \\midrule PPO (no cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen. & 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .07"
+    },
+    {
+      "claim": "\\\\ \\midrule PPO (no cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen.",
+      "value": "330.7",
+      "section": "Experiments",
+      "context": "rule Algorithm & Final Succ. & Cum.\\ Cost & Ref. & Irrev. \\\\ \\midrule PPO (no cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen. & 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346."
+    },
+    {
+      "claim": "\\\\ \\midrule PPO (no cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen.",
+      "value": "32.7",
+      "section": "Experiments",
+      "context": "orithm & Final Succ. & Cum.\\ Cost & Ref. & Irrev. \\\\ \\midrule PPO (no cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen. & 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9."
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "13.5",
+      "section": "Experiments",
+      "context": "midrule PPO (no cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen. & 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.08"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "307.3",
+      "section": "Experiments",
+      "context": "PPO (no cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen. & 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .0"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "34.3",
+      "section": "Experiments",
+      "context": "cost) & 0.211 \\pm .031 & 363.3 \\pm 10.7 & 330.7 & 32.7 \\\\ PPO + fixed pen. & 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "310.0",
+      "section": "Experiments",
+      "context": "+ fixed pen. & 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "36.3",
+      "section": "Experiments",
+      "context": "pen. & 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "24.1",
+      "section": "Experiments",
+      "context": "grangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "88.3",
+      "section": "Experiments",
+      "context": "n (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .04"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "30.0",
+      "section": "Experiments",
+      "context": "0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .042 & 185."
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "33.6",
+      "section": "Experiments",
+      "context": "rule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .042 & 185.7 \\pm 23.5 & 175.7 & 10.0 \\\\ DDQN + Oracle (UB) & 0.1"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "162.0",
+      "section": "Experiments",
+      "context": "QN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .042 & 185.7 \\pm 23.5 & 175.7 & 10.0 \\\\ DDQN + Oracle (UB) & 0.133 \\pm ."
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "23.5",
+      "section": "Experiments",
+      "context": "+ WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .042 & 185.7 \\pm 23.5 & 175.7 & 10.0 \\\\ DDQN + Oracle (UB) & 0.133 \\pm .027 & \\textbf{30.7} \\pm 1.9 & \\textbf{0.0} & 30.7 \\\\ \\bottomrule   \\cap"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "175.7",
+      "section": "Experiments",
+      "context": "ield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .042 & 185.7 \\pm 23.5 & 175.7 & 10.0 \\\\ DDQN + Oracle (UB) & 0.133 \\pm .027 & \\textbf{30.7} \\pm 1.9 & \\textbf{0.0} & 30.7 \\\\ \\bottomrule   \\caption{Dow"
+    },
+    {
+      "claim": "& 0.233 \\pm .027 & 341.7 \\pm 13.5 & 307.3 & 34.3 \\\\ PPO-Lagrangian (A) & 0.200 \\pm .072 & 346.3 \\pm 9.0 & 310.0 & 36.3 \\\\ \\midrule DDQN (model-free) & 0.089 \\pm .063 & 118.3 \\pm 24.1 & 88.3 & 30.0 \\\\ DDQN + WM Shield & 0.078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.",
+      "value": "10.0",
+      "section": "Experiments",
+      "context": ".078 \\pm .069 & 168.3 \\pm 33.6 & 162.0 & \\textbf{6.3} \\\\ MBPO-DDQN + WM (B) & 0.111 \\pm .042 & 185.7 \\pm 23.5 & 175.7 & 10.0 \\\\ DDQN + Oracle (UB) & 0.133 \\pm .027 & \\textbf{30.7} \\pm 1.9 & \\textbf{0.0} & 30.7 \\\\ \\bottomrule   \\caption{Downstream"
+    }
+  ],
+  "uncertain": [],
+  "summary": {
+    "total": 42,
+    "supported": 21,
+    "unsupported": 21,
+    "uncertain": 0
+  }
+}
