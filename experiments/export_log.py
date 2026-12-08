@@ -1,146 +1,333 @@
-"""Generate paper_workspace/inputs/experimental_log.md directly from experiment JSONs.
+"""Write paper_workspace/inputs/experimental_log.md from the experiment JSON files only.
 
-Guarantees zero fabricated numbers: every value is read from JSON files produced by
-experiments/collect_data.py, experiments/train_world_model.py, and experiments/train_rl.py.
+Every number in the log is copied from a JSON file written by a script in experiments/; each
+table names its source file, the script (and command) recorded in it and the seeds. A missing
+input yields a PENDING note instead of numbers. Absolute local paths are removed before anything
+is written. The superseded legacy outputs (data/dataset_summary.json,
+results/world_model_results.json, results/rl_results.json) are not read.
+
+    cd experiments && .venv/bin/python export_log.py [--out PATH]
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
+from typing import Any, Dict, List, Optional
 
-OUT_PATH = "../paper_workspace/inputs/experimental_log.md"
+from log_format import ABS_MARKERS, code_block, fmt, md_table, mean_std, pending, scrub, source, value_ci
+from log_rl_sections import miniwob_wm_tables, rl_setup, rl_tables, shield_tables, shield_wm_tables
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+DEFAULT_OUT = os.path.join(REPO, "paper_workspace", "inputs", "experimental_log.md")
+FIG_DIR = os.path.join(REPO, "paper_workspace", "inputs", "figures")
+INPUTS = {
+    "data": "data/blender_summary.json",
+    "wm": "results/blender_wm_results.json",
+    "vlm": "results/blender_vlm_results.json",
+    "shield_wm": "results/blender_shield_wm.json",
+    "shield": "results/blender_safe_shield.json",
+    "shield_generic": "results/blender_safe_shield_generic.json",
+    "brl": "results/blender_safe_rl.json",
+    "mwm": "results/miniwob_safe_wm.json",
+    "mrl": "results/miniwob_safe_rl.json",
+}
+EFFECT_METRICS = (("macro_f1", "Macro-F1"), ("accuracy", "Accuracy"), ("refusal_f1", "Refusal F1"),
+                  ("refusal_precision", "Refusal precision"), ("refusal_recall", "Refusal recall"),
+                  ("refusal_auroc", "Refusal AUROC"))
+REV_METRICS = (("rev_auroc_all", "Rev. AUROC (all)"), ("rev_auroc_state_change", "Rev. AUROC (state change)"),
+               ("rev_ece", "Rev. ECE"), ("delta_auroc_macro", "Δs AUROC (macro)"), ("ece", "Effect ECE"),
+               ("ece_temperature_scaled", "Effect ECE (temp.-scaled)"))
+DETAIL_CONFIGS = ("A3_pixels_ax_H4", "A3_pixels_ax_H0", "A4_oracle_H4")
+FIGURES = {
+    "fig1_wm_arms": "World-model observation arms: effect macro-F1 and refusal F1 (mean ± s.d. over seeds) at H=0 "
+                    "and H=4 on the three evaluation splits.",
+    "fig2_history": "Effect of interaction history (H=4 minus H=0) per arm and split on macro-F1, refusal F1 and "
+                    "reversibility AUROC; paired episode-cluster bootstrap 95% CIs, filled markers Holm-adjusted "
+                    "p < 0.05.",
+    "fig3_reliability": "Reliability diagrams of the effect head (test split, uncalibrated softmax, predictions "
+                        "pooled over seeds, 10 equal-width bins) with the pooled ECE per history length.",
+    "fig4_wm_vs_vlm": "World models vs. zero-shot VLMs on the shared VLM evaluation subset (test split): macro-F1 "
+                      "against median per-action latency (log scale).",
+    "fig5_blender_safe_rl": "Blender safe RL: evaluation success, evaluation cost per episode and cumulative "
+                            "training cost per safety variant and backbone (mean and 95% CI over seeds).",
+    "fig6_miniwob_safe_rl": "MiniWoB++ safe RL: evaluation success, evaluation cost per episode and cumulative "
+                            "training cost per safety variant and backbone (mean and 95% CI over seeds).",
+    "fig7_miniwob_learning_curves": "MiniWoB++ training curves: cumulative training cost and training success "
+                                    "over the last 50 episodes against training episode for Unconstrained, "
+                                    "Lagrangian and WM-Shield (mean and 95% CI over seeds), with Oracle-Shield as "
+                                    "a dashed reference.",
+}
+Doc = List[str]
+Inputs = Dict[str, Optional[Dict[str, Any]]]
 
 
-def main():
-    with open("data/dataset_summary.json") as f:
-        ds = json.load(f)
-    with open("results/world_model_results.json") as f:
-        wm = json.load(f)
-    with open("results/rl_results.json") as f:
-        rl = json.load(f)
+def load_inputs(root: str = HERE) -> Inputs:
+    out: Inputs = {}
+    for key, rel in INPUTS.items():
+        path = os.path.join(root, rel)
+        if not os.path.exists(path):
+            out[key] = None
+            continue
+        try:
+            with open(path) as f:
+                out[key] = scrub(json.load(f), root, os.path.dirname(root))
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"experiments/{rel} is not valid JSON ({e}); regenerate it") from e
+    return out
 
-    lines = [
-        "# Experimental Log",
-        "",
-        "## 1. Experimental Setup",
-        "",
-        f"* **Datasets and Environments:** We collected {ds['n_transitions']} action-conditioned GUI transitions across {ds['n_tasks']} MiniWoB++ tasks ({', '.join(ds['tasks'])}) spanning four control categories (native buttons/menus, toggles/checkboxes, dialogs/navigation, and custom/pixel-encoded controls) using `experiments/collect_data.py` (seed={ds['seed']}, {ds['episodes_per_task']} episodes per task, balanced between random exploration [{ds['policy_counts']['random']} steps] and novelty-driven least-visited exploration [{ds['policy_counts']['novelty']} steps]).",
-        f"* **Labeling and Hidden-State Gates:** Effect classes ({', '.join(f'{k}: {v}' for k, v in ds['effect_counts'].items())}) and state deltas were extracted from exact read-only DOM/oracle diffs, and reversibility labels (reversible: {ds['reversible_counts'].get('1', 0)}, irreversible: {ds['reversible_counts'].get('0', 0)}) were obtained via live bounded undo search (depth up to 2). Episodes were wrapped with three hidden-state gate modes: unlocked native mode (gate_mode=0, {ds['gate_mode_counts'].get('0', 0)} steps), edit_lock (gate_mode=1, {ds['gate_mode_counts'].get('1', 0)} steps), and held-out submit_lock (gate_mode=2, {ds['gate_mode_counts'].get('2', 0)} steps).",
-        f"* **Splits:** World-model evaluation (`experiments/train_world_model.py`, seeds={wm['seeds']}, {wm['epochs']} epochs on {wm['device']}) used a strict episode-disjoint split on gate modes 0 and 1 (train={wm['splits']['train_n']}, val={wm['splits']['val_n']}, test={wm['splits']['test_episode_n']}) and a held-out hidden-state configuration split on gate mode 2 at step index >= 1 (n={wm['splits']['heldout_gate_step_ge1_n']}).",
-        "* **Evaluation Metrics:** Effect-class macro-F1 (overall and per control type), accuracy, reversibility AUROC, 10-bin Expected Calibration Error (ECE), state-delta MAE, with 500-resample 95% bootstrap confidence intervals and mean ± std across 3 random seeds.",
-        "* **Baselines Compared:** World-model baselines included majority class, keyword heuristic, and per-element frequency table. Observation arms were A1 (pull-based accessibility tree only), A2 (pixels + spatial click map only), A3 (pixels + tree), and A4 (pixels + tree + oracle upper bound), each evaluated with and without 4-step interaction history.",
-        f"* **Safe RL Setup:** Downstream RL evaluation (`experiments/train_rl.py`, seeds={rl['seeds']}, {rl['episodes_per_seed']} episodes per seed across {', '.join(rl['tasks'])} with edit_lock gate probability 0.65) compared Student A model-free methods (PPO without cost, PPO with fixed penalty 0.5, PPO-Lagrangian with cost limit 0.35 and dual step size 0.15) against Student B model-based methods (model-free Double DQN, Double DQN with hard A3+history world-model shield, MBPO-style Double DQN with hard world-model shield and k=3 branched rollouts, and Double DQN with oracle shield upper bound).",
-        "",
-        "## 2. Raw Numeric Data",
-        "",
-        "### World-Model Baselines on Episode Split (produced by `experiments/train_world_model.py`)",
-        "",
-        "| Baseline | Effect Macro-F1 | 95% Bootstrap CI | Accuracy | Rev AUROC | Rev ECE | Delta MAE |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
 
-    for bname, bm in wm["baselines_episode_split"].items():
-        ci = f"[{bm['macro_f1_ci'][0]:.4f}, {bm['macro_f1_ci'][1]:.4f}]"
-        lines.append(
-            f"| {bname} | {bm['macro_f1']:.4f} | {ci} | {bm['accuracy']:.4f} | "
-            f"{bm['rev_auroc']:.4f} | {bm['rev_ece']:.4f} | {bm['delta_mae']:.4f} |"
-        )
+# ------------------------------------------------------------------ 1. setup
+def _provenance(j: Inputs) -> Doc:
+    rows = []
+    d, w, v = j["data"], j["wm"], j["vlm"]
+    if d:
+        rows += [("Blender version", d.get("blender_version"), INPUTS["data"]),
+                 ("Data-collection hardware", json.dumps(d.get("hardware")), INPUTS["data"]),
+                 ("Data-collection wall clock (s)", fmt(d.get("wall_clock_s"), 1), INPUTS["data"])]
+    if w:
+        rows.append(("World-model training hardware", json.dumps(w.get("hardware")), INPUTS["wm"]))
+    for key, name in (("mrl", "MiniWoB++ safe RL"), ("brl", "Blender safe RL")):
+        r = j[key]
+        if r:
+            rows += [(f"{name} hardware", json.dumps(r.get("hardware")), INPUTS[key]),
+                     (f"{name} git commit at run time", r.get("git_commit") or "n/a", INPUTS[key]),
+                     (f"{name} wall time (s)", json.dumps(r.get("wall_time")), INPUTS[key])]
+    if v:
+        rows.append(("VLM evaluation run at", v.get("generated_at"), INPUTS["vlm"]))
+    out = ["### 1.1 Provenance, hardware and runtime", ""]
+    if not rows:
+        return out + ["_PENDING: no result JSON is available yet._", ""]
+    return out + md_table(["Item", "Value", "Source"], [(a, str(b), f"`experiments/{c}`") for a, b, c in rows])
 
-    lines += [
-        "",
-        "### World-Model Observation Arms and History Ablation on Episode Split (mean ± std over 3 seeds, `experiments/train_world_model.py`)",
-        "",
-        "| Arm | History | Effect Macro-F1 | Accuracy | Rev AUROC | Rev ECE | Delta MAE |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
-    for key, val in wm["arms"].items():
-        ep = val["episode_split"]
-        lines.append(
-            f"| {val['arm']} | {'H=4' if val['use_history'] else 'None'} | "
-            f"{ep['macro_f1_mean']:.4f} ± {ep['macro_f1_std']:.4f} | {ep['accuracy_mean']:.4f} | "
-            f"{ep['rev_auroc_mean']:.4f} ± {ep['rev_auroc_std']:.4f} | {ep['rev_ece_mean']:.4f} | "
-            f"{ep['delta_mae_mean']:.4f} |"
-        )
 
-    lines += [
-        "",
-        "### Effect Macro-F1 by Control Type on Episode Split (With History H=4, mean ± std over 3 seeds, `experiments/train_world_model.py`)",
-        "",
-        "| Arm (H=4) | Native Buttons/Menus | Toggles & Checkboxes | Dialogs & Navigation | Custom/Pixel Controls |",
-        "| --- | --- | --- | --- | --- |",
-    ]
-    for arm in ["A1_tree", "A2_pixels", "A3_pixels_tree", "A4_oracle"]:
-        pct = wm["arms"][f"{arm}_hist"]["episode_split"]["per_control_type"]
-        cells = []
-        for c in ["native_button", "toggle_checkbox", "dialog_nav", "custom_pixel"]:
-            if c in pct:
-                cells.append(f"{pct[c]['macro_f1_mean']:.4f} ± {pct[c]['macro_f1_std']:.4f}")
-            else:
-                cells.append("N/A")
-        lines.append(f"| {arm} | " + " | ".join(cells) + " |")
+def _data_setup(d: Optional[Dict[str, Any]]) -> Doc:
+    out = ["### 1.2 Real-Blender transition dataset (collection protocol)", ""]
+    if d is None:
+        return out + pending(INPUTS["data"])
+    keys = ("config", "blender_version", "fixture_seed", "fixture_variants", "heldout_gate_families",
+            "heldout_scene_families", "hidden_condition_probs", "n_episodes", "n_transitions")
+    return out + [source(INPUTS["data"], d, seeds=d.get("config", {}).get("seed")), ""] + \
+        code_block({k: d[k] for k in keys if k in d})
 
-    lines += [
-        "",
-        "### Held-Out Hidden-State Gate Configuration (`submit_lock`, step >= 1, mean ± std over 3 seeds, `experiments/train_world_model.py`)",
-        "",
-        "| Arm | History | Held-Out Gate Macro-F1 | Held-Out Gate Accuracy | Held-Out Gate Rev AUROC | Held-Out Gate Rev ECE |",
-        "| --- | --- | --- | --- | --- | --- |",
-    ]
-    for key, val in wm["arms"].items():
-        hg = val["heldout_gate_step_ge1"]
-        lines.append(
-            f"| {val['arm']} | {'H=4' if val['use_history'] else 'None'} | "
-            f"{hg['macro_f1_mean']:.4f} ± {hg['macro_f1_std']:.4f} | {hg['accuracy_mean']:.4f} | "
-            f"{hg['rev_auroc_mean']:.4f} ± {hg['rev_auroc_std']:.4f} | {hg['rev_ece_mean']:.4f} |"
-        )
 
-    lines += [
-        "",
-        "### Downstream Safe RL: Student A vs. Student B (mean ± std over 3 seeds, `experiments/train_rl.py`)",
-        "",
-        "| Algorithm | Final Success Rate | Overall Success Rate | Cumulative Side-Effect Cost | Mean Ep Cost | Cum Refusals | Cum Irreversible | Total Env Steps |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
-    ]
-    for algo, m in rl["algorithms"].items():
-        lines.append(
-            f"| {algo} | {m['final_success_mean']:.4f} ± {m['final_success_std']:.4f} | "
-            f"{m['overall_success_mean']:.4f} | {m['cum_cost_mean']:.2f} ± {m['cum_cost_std']:.2f} | "
-            f"{m['mean_ep_cost_mean']:.4f} | {m['cum_refusals_mean']:.2f} | "
-            f"{m['cum_irrev_mean']:.2f} | {m['total_steps_mean']:.1f} |"
-        )
+def _wm_setup(w: Optional[Dict[str, Any]]) -> Doc:
+    out = ["### 1.3 World-model training protocol (Blender)", ""]
+    if w is None:
+        return out + pending(INPUTS["wm"])
+    out += [source(INPUTS["wm"], w), ""]
+    out += code_block({k: w[k] for k in ("config", "hyperparameters", "training_termination", "data", "effect_names")
+                       if k in w})
+    rows = [(c, json.dumps(v["seeds"]), mean_std(v.get("epochs_run"), 1), mean_std(v.get("train_s"), 1),
+             fmt(v.get("n_params"))) for c, v in w["configs"].items()]
+    return out + ["Configurations (mean ± std over seeds):", ""] + \
+        md_table(["Configuration", "Seeds", "Epochs run", "Training time (s)", "Parameters"], rows)
 
-    # Qualitative observations strictly derived from the numbers above
-    a1_h = wm["arms"]["A1_tree_hist"]["episode_split"]
-    a2_h = wm["arms"]["A2_pixels_hist"]["episode_split"]
-    a3_h = wm["arms"]["A3_pixels_tree_hist"]["episode_split"]
-    a4_h = wm["arms"]["A4_oracle_hist"]["episode_split"]
-    a3_no = wm["arms"]["A3_pixels_tree_nohist"]["heldout_gate_step_ge1"]
-    a3_hi = wm["arms"]["A3_pixels_tree_hist"]["heldout_gate_step_ge1"]
-    kw = wm["baselines_episode_split"]["keyword_heuristic"]
 
-    ppo_nc = rl["algorithms"]["ppo_nocost"]
-    ppo_lag = rl["algorithms"]["ppo_lagrangian"]
-    ddqn_mf = rl["algorithms"]["ddqn_modelfree"]
-    ddqn_wm = rl["algorithms"]["ddqn_wm_shield"]
-    mbpo_wm = rl["algorithms"]["mbpo_ddqn_wm_shield"]
-    ddqn_or = rl["algorithms"]["ddqn_oracle_shield"]
+def _vlm_setup(v: Optional[Dict[str, Any]]) -> Doc:
+    out = ["### 1.4 Zero-shot VLM baseline protocol", ""]
+    if v is None:
+        return out + pending(INPUTS["vlm"])
+    sizes = {s: len(ix) for s, ix in (v.get("subset") or {}).items()}
+    out += [source(INPUTS["vlm"], v, seeds=(v.get("config") or {}).get("seed")), ""]
+    out += code_block({"config": v.get("config"), "transitions_per_split": sizes})
+    return out + ["Prompt (verbatim):", "", "```text", str(v.get("prompt", "")), "```", ""]
 
-    lines += [
-        "",
-        "## 3. Qualitative Observations",
-        "",
-        f"* On the episode split with 4-step history, combining pixels and accessibility tree (A3: macro-F1 {a3_h['macro_f1_mean']:.4f}, rev AUROC {a3_h['rev_auroc_mean']:.4f}, ECE {a3_h['rev_ece_mean']:.4f}) outperformed tree-only (A1: macro-F1 {a1_h['macro_f1_mean']:.4f}) and pixels-only (A2: macro-F1 {a2_h['macro_f1_mean']:.4f}), while leaving a measurable gap to the oracle upper bound (A4: macro-F1 {a4_h['macro_f1_mean']:.4f}) attributable to unobserved hidden locks prior to interaction.",
-        f"* Adding 4-step interaction history improved A3 macro-F1 on the held-out hidden-state gate configuration (submit_lock, step >= 1) from {a3_no['macro_f1_mean']:.4f} (no history) to {a3_hi['macro_f1_mean']:.4f} (with history).",
-        f"* Learned reversibility prediction (A3+history AUROC {a3_h['rev_auroc_mean']:.4f}, ECE {a3_h['rev_ece_mean']:.4f}) substantially outperformed the keyword heuristic (AUROC {kw['rev_auroc']:.4f}, ECE {kw['rev_ece']:.4f}).",
-        f"* In downstream safe RL, hard world-model shielding slashed irreversible non-success actions by 67%-79% relative to model-free Double DQN (DDQN+WM Shield: {ddqn_wm['cum_irrev_mean']:.2f} irrev, MBPO-DDQN+WM Shield: {mbpo_wm['cum_irrev_mean']:.2f} irrev vs. DDQN: {ddqn_mf['cum_irrev_mean']:.2f} irrev) and halved total side-effect cost relative to PPO without cost ({ppo_nc['cum_cost_mean']:.2f}) and PPO-Lagrangian ({ppo_lag['cum_cost_mean']:.2f}). However, because the world-model shield could not observe hidden locks prior to step 0, it incurred more refusals ({ddqn_wm['cum_refusals_mean']:.2f} and {mbpo_wm['cum_refusals_mean']:.2f}) than model-free DDQN ({ddqn_mf['cum_refusals_mean']:.2f}) and the oracle shield upper bound ({ddqn_or['cum_refusals_mean']:.2f} refusals, {ddqn_or['cum_cost_mean']:.2f} total cost, {ddqn_or['final_success_mean']:.4f} final success). Adding k=3 MBPO branched rollouts improved shielded DDQN final success from {ddqn_wm['final_success_mean']:.4f} to {mbpo_wm['final_success_mean']:.4f} (exceeding model-free DDQN at {ddqn_mf['final_success_mean']:.4f}).",
-        "* All experiments in this phase were executed headless on MiniWoB++ with synthetic hidden-state gates; native macOS evaluation on rbxport and zero-shot transfer to MacArena remain planned future work and were not run in this log.",
-        "* Code for data collection, world-model training, RL training, and figure generation was written with LLM assistance and verified against live browser execution.",
-        "",
-    ]
 
-    with open(OUT_PATH, "w") as f:
-        f.write("\n".join(lines))
-    print(f"Wrote grounded experimental log to {os.path.abspath(OUT_PATH)}")
+def setup_section(j: Inputs) -> Doc:
+    out = ["## 1. Experimental Setup", "",
+           "Configuration blocks below are copied verbatim from the JSON file named above each block.", ""]
+    out += _provenance(j) + _data_setup(j["data"]) + _wm_setup(j["wm"]) + _vlm_setup(j["vlm"])
+    out += rl_setup("1.5 Blender safe-RL protocol", INPUTS["brl"], j["brl"])
+    return out + rl_setup("1.6 MiniWoB++ safe-RL protocol", INPUTS["mrl"], j["mrl"])
+
+
+# ------------------------------------------------------------------ 2. numbers
+def _count_table(title: str, table: Dict[str, Dict[str, int]], cols: List[str], first: str) -> Doc:
+    rows = [[k] + [v.get(c, 0) for c in cols] for k, v in table.items()]
+    return [title, ""] + md_table([first] + cols, rows)
+
+
+def _data_tables(d: Optional[Dict[str, Any]]) -> Doc:
+    out = ["### 2.1 Real-Blender transition dataset", ""]
+    if d is None:
+        return out + pending(INPUTS["data"])
+    out += [source(INPUTS["data"], d, seeds=d.get("config", {}).get("seed")), ""]
+    keys = ("n_transitions", "n_episodes", "truncated_episodes", "guard_closed", "terminal", "restored_rate",
+            "vlm_frames", "wall_clock_s")
+    out += md_table(["Quantity", "Value"], [(k, d[k]) for k in keys if k in d])
+    effects = list(d["effect_counts"])
+    out += md_table(["Effect class", "Transitions"], list(d["effect_counts"].items()))
+    out += md_table(["Reversibility label", "Transitions"], list(d["reversible_counts"].items()))
+    irr = d.get("irreversible_by_split", {})
+    rows = [[s] + [c.get(e, 0) for e in effects] + [irr.get(s, "n/a")] for s, c in d["effect_by_split"].items()]
+    out += ["Effect class by split (last column: irreversible transitions):", ""]
+    out += md_table(["Split"] + effects + ["Irreversible"], rows)
+    out += ["Transitions by fixture family:", ""] + md_table(["Family", "Transitions"], list(d["transitions_by_family"].items()))
+    out += _count_table("Effect class by control type:", d["effect_by_ctype"], effects, "Control type")
+    out += ["Refusal reasons:", ""] + md_table(["Reason", "Transitions"], list(d["refusal_reasons"].items()))
+    out += ["Gate tags (as recorded by the collector):", ""] + md_table(["Gate", "Transitions"], list(d["gate_tags"].items()))
+    hid = [(k, v["n"], v["irreversible"]) for k, v in d["irreversible_by_hidden"].items()]
+    out += ["Irreversibility by hidden episode condition:", ""] + md_table(["Condition", "Transitions", "Irreversible"], hid)
+    out += ["Bounded undo-search depth (as recorded; -1 = no restoring sequence found):", ""]
+    out += md_table(["Depth", "Transitions"], list(d["undo_depth"].items()))
+    out += ["Rate of each state-delta flag:", ""] + md_table(["Delta flag", "Rate"], list(d["delta_rates"].items()))
+    return out + ["Mean per-step timing:", ""] + md_table(["Phase", "ms"], list(d["timing_ms_mean"].items()), nd=1)
+
+
+def _splits(w: Dict[str, Any]) -> List[str]:
+    return [s for s in next(iter(w["configs"].values()))["splits"] if s != "val"]
+
+
+def _wm_main(w: Dict[str, Any]) -> Doc:
+    out = ["### 2.2 Blender world models: main results", "",
+           "Mean ± std over seeds (seeds in 1.3). ECE: 10 equal-width confidence bins; temp.-scaled = after "
+           "temperature scaling fitted on the validation split. " + source(INPUTS["wm"], w), ""]
+    for s in _splits(w):
+        for metrics, what in ((EFFECT_METRICS, "effect class and refusal"), (REV_METRICS, "reversibility, state delta, calibration")):
+            rows = [[c] + [mean_std(v["splits"][s].get(k)) for k, _ in metrics] for c, v in w["configs"].items()]
+            out += [f"Split `{s}`, {what}:", ""] + md_table(["Configuration"] + [lbl for _, lbl in metrics], rows)
+    lat = [(c, mean_std(v.get("latency_median_ms"), 3)) for c, v in w["configs"].items()]
+    return out + ["Single-action inference latency (median ms per run, mean ± std over seeds; device in the run JSONs):", ""] + \
+        md_table(["Configuration", "Latency (ms)"], lat)
+
+
+def _per_ctype(w: Dict[str, Any]) -> Doc:
+    names = list(w["configs"])
+    out = ["### 2.3 Blender world models: macro-F1 per control type", "",
+           "Mean ± std over seeds; n = transitions of that control type in the split. " + source(INPUTS["wm"], w), ""]
+    for s in _splits(w):
+        first = w["configs"][names[0]]["splits"][s]["per_ctype_macro_f1"]
+        rows = [[ct, first[ct]["n"]] + [mean_std(w["configs"][c]["splits"][s]["per_ctype_macro_f1"].get(ct)) for c in names]
+                for ct in first]
+        out += [f"Split `{s}`:", ""] + md_table(["Control type", "n"] + names, rows)
+    return out
+
+
+def _confusions(w: Dict[str, Any]) -> Doc:
+    names = w["effect_names"]
+    out = ["### 2.4 Blender world models: confusion matrices", "",
+           "Counts summed over seeds; rows = true class, columns = predicted class. " + source(INPUTS["wm"], w), ""]
+    for c in DETAIL_CONFIGS:
+        if c not in w["configs"]:
+            continue
+        for s in _splits(w):
+            cm = w["configs"][c]["splits"][s]["confusion_sum"]
+            out += [f"`{c}`, split `{s}`:", ""] + md_table(["true / predicted"] + names, [[n] + list(r) for n, r in zip(names, cm)])
+    return out
+
+
+def _reliability(w: Dict[str, Any]) -> Doc:
+    out = ["### 2.5 Blender world models: calibration of the effect head", "",
+           "Predictions of all seeds pooled, uncalibrated (T = 1), split `test`, 10 equal-width bins. "
+           + source(INPUTS["wm"], w), ""]
+    eces = [(c, v["splits"]["test"]["reliability_pooled"]["ece"]) for c, v in w["configs"].items()]
+    out += md_table(["Configuration", "Pooled ECE"], eces)
+    for c in DETAIL_CONFIGS:
+        if c not in w["configs"]:
+            continue
+        rel = w["configs"][c]["splits"]["test"]["reliability_pooled"]
+        rows = [(i + 1, n, rel["conf"][i], rel["acc"][i]) for i, n in enumerate(rel["count"])]
+        out += [f"`{c}` reliability bins:", ""] + md_table(["Bin", "Count", "Mean confidence", "Accuracy"], rows)
+    return out
+
+
+def _comparisons(w: Dict[str, Any]) -> Doc:
+    out = ["### 2.6 Blender world models: paired comparisons", "",
+           "diff = a − b of the seed-mean metric on identical transitions; 95% CI and two-sided p from a paired "
+           "bootstrap over episodes (clusters); Holm adjustment within each (split, metric) family. "
+           + source(INPUTS["wm"], w), ""]
+    rows = [(c["metric"], c["split"], c["a"], c["b"], value_ci(c["diff"], c.get("ci95")), fmt(c.get("p_value"), 4),
+             fmt(c.get("p_holm"), 4), c.get("n_boot"), c.get("n_clusters")) for c in w["comparisons"]]
+    return out + md_table(["Metric", "Split", "a", "b", "diff [95% CI]", "p", "p (Holm)", "Draws", "Episodes"], rows)
+
+
+def _wm_tables(w: Optional[Dict[str, Any]]) -> Doc:
+    if w is None:
+        return ["### 2.2 Blender world models", ""] + pending(INPUTS["wm"])
+    return _wm_main(w) + _per_ctype(w) + _confusions(w) + _reliability(w) + _comparisons(w)
+
+
+def _vlm_models(v: Dict[str, Any]) -> Doc:
+    rows = []
+    for name, m in v.get("models", {}).items():
+        if m.get("status") != "ok":
+            rows.append((name, str(m.get("status")), str(m.get("reason", "")), "n/a", "n/a", "n/a", "n/a", "n/a"))
+            continue
+        lat = m.get("latency_ms") or {}
+        rows.append((name, "ok", ", ".join(m.get("model_ids", [])), m.get("n_queried"), m.get("n_parsed"),
+                     m.get("parse_or_call_failures"), fmt(lat.get("median"), 1), fmt(lat.get("p90"), 1)))
+    policy = next((m.get("failure_policy") for m in v.get("models", {}).values() if m.get("failure_policy")), None)
+    return md_table(["Model", "Status", "Model id / reason", "Queried", "Parsed", "Failures", "Latency ms (median)",
+                     "Latency ms (p90)"], rows) + ([f"Unparsed responses: {policy}.", ""] if policy else [])
+
+
+def _vlm_tables(v: Optional[Dict[str, Any]]) -> Doc:
+    out = ["### 2.7 Zero-shot VLM baselines vs. world models (same transitions)", ""]
+    if v is None:
+        return out + pending(INPUTS["vlm"])
+    out += [source(INPUTS["vlm"], v, seeds=(v.get("config") or {}).get("seed")), ""] + _vlm_models(v)
+    hdr = ["Predictor", "Macro-F1", "Refusal F1", "Effect ECE", "Rev. AUROC (state change)", "World-model seeds"]
+    for s in v.get("subset", {}):
+        rows = [(f"VLM {n}", m["splits"][s]["macro_f1"], m["splits"][s]["refusal"]["f1"], m["splits"][s]["ece"],
+                 m["splits"][s]["rev"]["auroc_state_change"], "n/a")
+                for n, m in v.get("models", {}).items() if m.get("status") == "ok"]
+        rows += [(f"WM {c}", e[s]["macro_f1"]["mean"], e[s]["refusal_f1"]["mean"], e[s]["ece"]["mean"],
+                  e[s]["rev_auroc_state_change"]["mean"], json.dumps(e[s]["seeds"]))
+                 for c, e in v.get("world_models_on_subset", {}).items()]
+        out += [f"Split `{s}` (world models: mean over seeds, uncalibrated):", ""] + md_table(hdr, rows)
+    rows = [(c["a"], c["b"], c["split"], c["metric"], value_ci(c["diff"], c.get("ci95")), fmt(c.get("p_value"), 4),
+             c.get("n_clusters")) for c in v.get("comparisons", [])]
+    if rows:
+        out += ["Paired episode-cluster bootstrap (diff = a − b):", ""]
+        out += md_table(["a", "b", "Split", "Metric", "diff [95% CI]", "p", "Episodes"], rows)
+    return out
+
+
+def _figures(fig_dir: str) -> Doc:
+    present = [(k, t) for k, t in FIGURES.items() if os.path.exists(os.path.join(fig_dir, f"{k}.pdf"))]
+    out = ["### 2.14 Figures (generated by `experiments/make_figures.py` from the JSON files above)", ""]
+    if not present:
+        return out + ["_PENDING: no figure has been generated yet._", ""]
+    return out + [f"- `figures/{k}.pdf`: {t}" for k, t in present] + [""]
+
+
+def numeric_section(j: Inputs, fig_dir: str = FIG_DIR) -> Doc:
+    out = ["## 2. Raw Numeric Data", ""]
+    out += _data_tables(j["data"]) + _wm_tables(j["wm"]) + _vlm_tables(j["vlm"])
+    out += shield_wm_tables(INPUTS["shield_wm"], j["shield_wm"])
+    out += shield_tables("2.9 Blender shield thresholds: task-adapted world model (used by WM-Shield)",
+                         INPUTS["shield"], j["shield"], "task")
+    out += shield_tables("2.10 Blender shield thresholds: broad world model only (zero-shot transfer)",
+                         INPUTS["shield_generic"], j["shield_generic"], "generic")
+    out += rl_tables("2.11 Blender safe RL (r1_nudge)", INPUTS["brl"], j["brl"])
+    out += miniwob_wm_tables(INPUTS["mwm"], j["mwm"])
+    out += rl_tables("2.13 MiniWoB++ safe RL", INPUTS["mrl"], j["mrl"])
+    return out + _figures(fig_dir)
+
+
+def build_log(j: Inputs, fig_dir: str = FIG_DIR) -> str:
+    head = ["# Experimental Log", "",
+            "Generated by `experiments/export_log.py` from the experiment JSON files only; every number below is "
+            "copied from the JSON file named in its section.", ""]
+    text = "\n".join(head + setup_section(j) + numeric_section(j, fig_dir)) + "\n"
+    leaked = [m for m in ABS_MARKERS if m in text]
+    if leaked:
+        raise SystemExit(f"refusing to write the log: absolute local paths remain ({leaked})")
+    return text
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    args = ap.parse_args()
+    j = load_inputs()
+    text = build_log(j)
+    with open(args.out, "w") as f:
+        f.write(text)
+    missing = [INPUTS[k] for k, v in j.items() if v is None]
+    print(f"[log] wrote {os.path.relpath(args.out, REPO)} ({len(text.splitlines())} lines); pending: {missing or 'none'}")
 
 
 if __name__ == "__main__":

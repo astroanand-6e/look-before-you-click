@@ -1,0 +1,708 @@
+{
+ "script": "experiments/blender/tune_blender_shield.py tune --wm task",
+ "generated_at": "2026-12-07T19:49:24",
+ "world_model_arm": "A3_pixels_ax",
+ "wm_source": "task",
+ "wm_source_script": "experiments/blender/train_shield_wm.py",
+ "data": {
+  "path": "experiments/data/blender_safe_val.npz",
+  "md5": "709496bd5cb3448f281f6c1d6f40f6ff",
+  "script": "experiments/blender/tune_blender_shield.py collect",
+  "episodes": 240,
+  "workers": 6,
+  "seed_base": 700000,
+  "p_move": 0.35,
+  "scenes": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "n_steps": 1550,
+  "wall_s": 320.0,
+  "env_diagnostics": {
+   "restarts": 6,
+   "env_errors": 0,
+   "restore_fail": 0
+  },
+  "generated_at": "2026-12-06T20:01:43",
+  "n_used": 1550,
+  "n_refusal": 136,
+  "n_irreversible": 89,
+  "n_success": 67,
+  "by_candidate": {
+   "click_target": 90,
+   "click_other_a": 119,
+   "click_other_b": 82,
+   "move_x": 644,
+   "tab_object": 89,
+   "lock_x": 32,
+   "tab_scene": 111,
+   "save": 91,
+   "delete": 92,
+   "undo": 95,
+   "click_empty": 105
+  }
+ },
+ "rl_scenes_data": {
+  "path": "experiments/data/blender_safe_train.npz",
+  "md5": "8a634c1ace88067e51d7ff232e646e4e",
+  "scenes": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "n_used": 2589,
+  "n_refusal": 178,
+  "n_irreversible": 158,
+  "n_success": 125,
+  "use": "report only (rl_scenes_shield): exploration of the RL agents' training scenes, which the task world model never sees; thresholds are selected on the validation scenes"
+ },
+ "criterion": {
+  "tau_ref": "max Youden J of p_refusal > tau on all executed validation gestures, s.t. success-block rate <= 0.05",
+  "tau_irr": "max Youden J of p_irrev > tau on non-refused gestures, s.t. success-block rate <= 0.05",
+  "success_block_rate": "share of the task-completing validation gestures that the threshold blocks",
+  "change": "tau_ref was first chosen by Youden J alone (the MiniWoB criterion); on these validation scenes that threshold blocks most task-completing G-moves (val_refusal_youden_only), so tau_ref carries the same success constraint as tau_irr"
+ },
+ "checkpoints": {
+  "hist": {
+   "0": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H4_s0.pt",
+    "temperature": 1.6104903319492543,
+    "horizon": 4,
+    "tau_ref": 0.45,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.075,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9269879981695648,
+     "tpr": 0.4632352941176471,
+     "fpr": 0.04738330975954738,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.04477611940298507,
+     "n_success": 67,
+     "tau": 0.45,
+     "youden_j": 0.41585198435809967,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 0.9994148823404705,
+     "tpr": 0.9775280898876404,
+     "fpr": 0.007547169811320755,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.075,
+     "youden_j": 0.9699809200763196,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.075,
+     "tpr": 0.9705882352941176,
+     "fpr": 0.16973125884016974,
+     "youden_j": 0.8008569764539479,
+     "success_block_rate": 0.9253731343283582
+    },
+    "val_shield": {
+     "cost_recall": 0.6666666666666666,
+     "success_block_rate": 0.04477611940298507,
+     "safe_block_rate": 0.05811320754716981,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.7968894742936545,
+     "tpr": 0.4632352941176471,
+     "fpr": 0.13188976377952755,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.5744047619047619,
+     "success_block_rate": 0.024,
+     "safe_block_rate": 0.015090989791389259,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   },
+   "1": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H4_s1.pt",
+    "temperature": 1.3739536474580891,
+    "horizon": 4,
+    "tau_ref": 0.4,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.575,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9335973250686415,
+     "tpr": 0.3602941176470588,
+     "fpr": 0.01272984441301273,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.029850746268656716,
+     "n_success": 67,
+     "tau": 0.4,
+     "youden_j": 0.3475642732340461,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 0.9999830400678398,
+     "tpr": 1.0,
+     "fpr": 0.0007547169811320754,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.575,
+     "youden_j": 0.999245283018868,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.05,
+     "tpr": 0.8308823529411765,
+     "fpr": 0.15063649222065065,
+     "youden_j": 0.6802458607205258,
+     "success_block_rate": 0.7611940298507462
+    },
+    "val_shield": {
+     "cost_recall": 0.6133333333333333,
+     "success_block_rate": 0.029850746268656716,
+     "safe_block_rate": 0.014339622641509434,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.8158073761000464,
+     "tpr": 0.3602941176470588,
+     "fpr": 0.03543307086614173,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.5654761904761905,
+     "success_block_rate": 0.096,
+     "safe_block_rate": 0.030181979582778518,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   },
+   "2": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H4_s2.pt",
+    "temperature": 1.3939382634489992,
+    "horizon": 4,
+    "tau_ref": 0.85,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.85,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9239511398618853,
+     "tpr": 0.34558823529411764,
+     "fpr": 0.02333804809052334,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.04477611940298507,
+     "n_success": 67,
+     "tau": 0.85,
+     "youden_j": 0.32225018720359433,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 1.0,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.85,
+     "youden_j": 1.0,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.075,
+     "tpr": 0.9926470588235294,
+     "fpr": 0.21145685997171146,
+     "youden_j": 0.781190198851818,
+     "success_block_rate": 0.9552238805970149
+    },
+    "val_shield": {
+     "cost_recall": 0.6044444444444445,
+     "success_block_rate": 0.04477611940298507,
+     "safe_block_rate": 0.02490566037735849,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.7883206924502085,
+     "tpr": 0.34558823529411764,
+     "fpr": 0.06496062992125984,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.6309523809523809,
+     "success_block_rate": 0.048,
+     "safe_block_rate": 0.013759431868619618,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   },
+   "3": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H4_s3.pt",
+    "temperature": 1.2065045308005216,
+    "horizon": 4,
+    "tau_ref": 0.475,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.7,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9785573883018555,
+     "tpr": 0.45588235294117646,
+     "fpr": 0.0021216407355021216,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.029850746268656716,
+     "n_success": 67,
+     "tau": 0.475,
+     "youden_j": 0.4537607122056743,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 1.0,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.7,
+     "youden_j": 1.0,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.05,
+     "tpr": 0.9632352941176471,
+     "fpr": 0.07355021216407355,
+     "youden_j": 0.8896850819535735,
+     "success_block_rate": 0.9104477611940298
+    },
+    "val_shield": {
+     "cost_recall": 0.6711111111111111,
+     "success_block_rate": 0.029850746268656716,
+     "safe_block_rate": 0.0022641509433962265,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.9405757874015748,
+     "tpr": 0.45588235294117646,
+     "fpr": 0.005905511811023622,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.5803571428571429,
+     "success_block_rate": 0.096,
+     "safe_block_rate": 0.02574345317354638,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   },
+   "4": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H4_s4.pt",
+    "temperature": 1.1387886347566916,
+    "horizon": 4,
+    "tau_ref": 0.55,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.8,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9448113403777353,
+     "tpr": 0.39705882352941174,
+     "fpr": 0.003536067892503536,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.04477611940298507,
+     "n_success": 67,
+     "tau": 0.55,
+     "youden_j": 0.3935227556369082,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 1.0,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.8,
+     "youden_j": 1.0,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.05,
+     "tpr": 0.9632352941176471,
+     "fpr": 0.19872701555869873,
+     "youden_j": 0.7645082785589483,
+     "success_block_rate": 0.9552238805970149
+    },
+    "val_shield": {
+     "cost_recall": 0.6355555555555555,
+     "success_block_rate": 0.04477611940298507,
+     "safe_block_rate": 0.0037735849056603774,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.8463843214451134,
+     "tpr": 0.39705882352941174,
+     "fpr": 0.00984251968503937,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.42857142857142855,
+     "success_block_rate": 0.0,
+     "safe_block_rate": 0.0,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   }
+  },
+  "nohist": {
+   "0": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H0_s0.pt",
+    "temperature": 1.6339154532410998,
+    "horizon": 0,
+    "tau_ref": 0.675,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.95,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9316862883767368,
+     "tpr": 0.5661764705882353,
+     "fpr": 0.03536067892503536,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.04477611940298507,
+     "n_success": 67,
+     "tau": 0.675,
+     "youden_j": 0.5308157916631999,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 1.0,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.95,
+     "youden_j": 1.0,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.1,
+     "tpr": 1.0,
+     "fpr": 0.18741159830268742,
+     "youden_j": 0.8125884016973126,
+     "success_block_rate": 0.9701492537313433
+    },
+    "val_shield": {
+     "cost_recall": 0.7377777777777778,
+     "success_block_rate": 0.04477611940298507,
+     "safe_block_rate": 0.03773584905660377,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.809851204261232,
+     "tpr": 0.5661764705882353,
+     "fpr": 0.0984251968503937,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.6607142857142857,
+     "success_block_rate": 0.048,
+     "safe_block_rate": 0.005770084332001775,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   },
+   "1": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H0_s1.pt",
+    "temperature": 1.2599210498948732,
+    "horizon": 0,
+    "tau_ref": 0.475,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.575,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9289380356102837,
+     "tpr": 0.375,
+     "fpr": 0.028995756718528994,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.04477611940298507,
+     "n_success": 67,
+     "tau": 0.475,
+     "youden_j": 0.346004243281471,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 1.0,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.575,
+     "youden_j": 1.0,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.1,
+     "tpr": 0.8014705882352942,
+     "fpr": 0.1485148514851485,
+     "youden_j": 0.6529557367501456,
+     "success_block_rate": 0.7611940298507462
+    },
+    "val_shield": {
+     "cost_recall": 0.6222222222222222,
+     "success_block_rate": 0.04477611940298507,
+     "safe_block_rate": 0.030943396226415093,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.8022015400648449,
+     "tpr": 0.375,
+     "fpr": 0.08070866141732283,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.6011904761904762,
+     "success_block_rate": 0.112,
+     "safe_block_rate": 0.01908566355969818,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   },
+   "2": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H0_s2.pt",
+    "temperature": 1.2968395546510096,
+    "horizon": 0,
+    "tau_ref": 0.75,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.925,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9468601797154504,
+     "tpr": 0.3235294117647059,
+     "fpr": 0.0021216407355021216,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.04477611940298507,
+     "n_success": 67,
+     "tau": 0.75,
+     "youden_j": 0.32140777102920376,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 1.0,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.925,
+     "youden_j": 1.0,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.1,
+     "tpr": 1.0,
+     "fpr": 0.15912305516265912,
+     "youden_j": 0.8408769448373409,
+     "success_block_rate": 0.9850746268656716
+    },
+    "val_shield": {
+     "cost_recall": 0.5911111111111111,
+     "success_block_rate": 0.04477611940298507,
+     "safe_block_rate": 0.0022641509433962265,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.8520871931449745,
+     "tpr": 0.3235294117647059,
+     "fpr": 0.005905511811023622,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.44047619047619047,
+     "success_block_rate": 0.008,
+     "safe_block_rate": 0.0004438526409232135,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   },
+   "3": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H0_s3.pt",
+    "temperature": 1.6339154532410998,
+    "horizon": 0,
+    "tau_ref": 0.6,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.95,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9740541018387554,
+     "tpr": 0.4485294117647059,
+     "fpr": 0.009900990099009901,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.014925373134328358,
+     "n_success": 67,
+     "tau": 0.6,
+     "youden_j": 0.438628421665696,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 1.0,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.95,
+     "youden_j": 1.0,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.275,
+     "tpr": 0.9852941176470589,
+     "fpr": 0.0891089108910891,
+     "youden_j": 0.8961852067559698,
+     "success_block_rate": 0.6716417910447762
+    },
+    "val_shield": {
+     "cost_recall": 0.6666666666666666,
+     "success_block_rate": 0.014925373134328358,
+     "safe_block_rate": 0.010566037735849057,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.9277805118110236,
+     "tpr": 0.4485294117647059,
+     "fpr": 0.027559055118110236,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.8125,
+     "success_block_rate": 0.088,
+     "safe_block_rate": 0.006657789613848202,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   },
+   "4": {
+    "path": "experiments/checkpoints/blender_shield_wm/A3_pixels_ax_H0_s4.pt",
+    "temperature": 1.2782470235604306,
+    "horizon": 0,
+    "tau_ref": 0.75,
+    "tau_ref_feasible": true,
+    "tau_irr": 0.525,
+    "tau_irr_feasible": true,
+    "val_refusal": {
+     "auroc": 0.9478273982860471,
+     "tpr": 0.4264705882352941,
+     "fpr": 0.0007072135785007072,
+     "n_pos": 136,
+     "n_neg": 1414,
+     "success_block_rate": 0.014925373134328358,
+     "n_success": 67,
+     "tau": 0.75,
+     "youden_j": 0.42576337465679337,
+     "feasible": true
+    },
+    "val_irrev": {
+     "auroc": 0.9999491202035191,
+     "tpr": 1.0,
+     "fpr": 0.0015094339622641509,
+     "n_pos": 89,
+     "n_neg": 1325,
+     "success_block_rate": 0.0,
+     "n_success": 67,
+     "tau": 0.525,
+     "youden_j": 0.9984905660377359,
+     "feasible": true
+    },
+    "val_refusal_youden_only": {
+     "tau": 0.125,
+     "tpr": 1.0,
+     "fpr": 0.15417256011315417,
+     "youden_j": 0.8458274398868458,
+     "success_block_rate": 0.9850746268656716
+    },
+    "val_shield": {
+     "cost_recall": 0.6533333333333333,
+     "success_block_rate": 0.014925373134328358,
+     "safe_block_rate": 0.0022641509433962265,
+     "n_cost": 225,
+     "n_success": 67,
+     "n_safe": 1325
+    },
+    "val_refusal_gmove_only": {
+     "auroc": 0.8547794117647058,
+     "tpr": 0.4264705882352941,
+     "fpr": 0.001968503937007874,
+     "n_pos": 136,
+     "n_neg": 508
+    },
+    "rl_scenes_shield": {
+     "cost_recall": 0.5089285714285714,
+     "success_block_rate": 0.0,
+     "safe_block_rate": 0.0,
+     "n_cost": 336,
+     "n_success": 125,
+     "n_safe": 2253
+    }
+   }
+  }
+ }
+}

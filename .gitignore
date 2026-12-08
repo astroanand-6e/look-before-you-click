@@ -20,10 +20,19 @@ experiments/bin/
 experiments/.selenium/
 experiments/.cft.json
 .pytest_cache/
+.coverage
+.coverage.*
 
 # Large binary artifacts / checkpoints (keep small JSON results & figures)
 experiments/checkpoints/*.pt
+experiments/checkpoints/**/*.pt
 experiments/data/*.npz
+experiments/data/**/*.npz
+# Per-run test predictions (regenerate: experiments/train_blender_wm.py; per-run JSON summaries are kept)
+experiments/results/**/*.npz
+# Real-Blender raw data (regenerate: experiments/blender/collect_blender_data.py; summary JSON is kept)
+experiments/data/blender_shards/
+experiments/data/blender_vlm/
 
 # LaTeX build intermediates (keep .tex, .bib, .sty, .bst, .pdf)
 *.aux

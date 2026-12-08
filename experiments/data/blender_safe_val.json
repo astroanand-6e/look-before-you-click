@@ -1,0 +1,21 @@
+{
+ "script": "experiments/blender/tune_blender_shield.py collect",
+ "episodes": 240,
+ "workers": 6,
+ "seed_base": 700000,
+ "p_move": 0.35,
+ "scenes": [
+  16,
+  17,
+  18,
+  19
+ ],
+ "n_steps": 1550,
+ "wall_s": 320.0,
+ "env_diagnostics": {
+  "restarts": 6,
+  "env_errors": 0,
+  "restore_fail": 0
+ },
+ "generated_at": "2026-12-06T20:01:43"
+}

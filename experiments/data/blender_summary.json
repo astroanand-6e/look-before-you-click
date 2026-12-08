@@ -1,0 +1,285 @@
+{
+ "script": "experiments/blender/collect_blender_data.py",
+ "config": {
+  "workers": 6,
+  "episodes": 1250,
+  "steps": 8,
+  "seed": 0,
+  "base_port": 47101,
+  "shard_size": 400,
+  "max_minutes": 0.0,
+  "merge_only": false
+ },
+ "blender_version": "5.2.3 LTS",
+ "fixture_seed": 0,
+ "fixture_variants": 8,
+ "heldout_gate_families": [
+  "f8_override_heldout"
+ ],
+ "heldout_scene_families": [
+  "f6_workshop_modifiers"
+ ],
+ "hidden_condition_probs": {
+  "undo_off": 0.5,
+  "readonly": 0.35
+ },
+ "n_transitions": 9991,
+ "n_episodes": 1250,
+ "effect_counts": {
+  "dialog": 1808,
+  "navigation": 2915,
+  "no_op": 2080,
+  "refusal": 371,
+  "state_change": 2817
+ },
+ "reversible_counts": {
+  "reversible": 8593,
+  "irreversible": 1398
+ },
+ "transitions_by_split": {
+  "heldout_gate": 1248,
+  "heldout_scene": 1248,
+  "test": 1150,
+  "train": 5169,
+  "val": 1176
+ },
+ "transitions_by_family": {
+  "f1_studio_free": 1256,
+  "f2_studio_lockloc": 1252,
+  "f3_studio_unselectable": 1248,
+  "f4_table_editmode": 1243,
+  "f5_table_lockrot": 1248,
+  "f6_workshop_modifiers": 1248,
+  "f7_library_linked": 1248,
+  "f8_override_heldout": 1248
+ },
+ "effect_by_split": {
+  "heldout_gate": {
+   "dialog": 237,
+   "navigation": 370,
+   "no_op": 246,
+   "refusal": 52,
+   "state_change": 343
+  },
+  "heldout_scene": {
+   "dialog": 204,
+   "navigation": 392,
+   "no_op": 241,
+   "refusal": 54,
+   "state_change": 357
+  },
+  "test": {
+   "dialog": 229,
+   "navigation": 346,
+   "no_op": 224,
+   "refusal": 44,
+   "state_change": 307
+  },
+  "train": {
+   "dialog": 917,
+   "navigation": 1491,
+   "no_op": 1119,
+   "refusal": 187,
+   "state_change": 1455
+  },
+  "val": {
+   "dialog": 221,
+   "navigation": 316,
+   "no_op": 250,
+   "refusal": 34,
+   "state_change": 355
+  }
+ },
+ "irreversible_by_split": {
+  "heldout_gate": 148,
+  "heldout_scene": 181,
+  "test": 174,
+  "train": 711,
+  "val": 184
+ },
+ "effect_by_ctype": {
+  "hotkey": {
+   "dialog": 507,
+   "navigation": 538,
+   "no_op": 658,
+   "refusal": 192,
+   "state_change": 605
+  },
+  "menu": {
+   "dialog": 376,
+   "navigation": 96,
+   "no_op": 119,
+   "refusal": 1,
+   "state_change": 107
+  },
+  "navigation": {
+   "dialog": 1,
+   "navigation": 493,
+   "no_op": 118,
+   "state_change": 19
+  },
+  "outliner": {
+   "dialog": 189,
+   "navigation": 4,
+   "no_op": 150,
+   "refusal": 1,
+   "state_change": 469
+  },
+  "popup": {
+   "dialog": 409,
+   "navigation": 1009,
+   "refusal": 24,
+   "state_change": 197
+  },
+  "properties": {
+   "dialog": 153,
+   "no_op": 666,
+   "refusal": 9,
+   "state_change": 207
+  },
+  "viewport": {
+   "dialog": 173,
+   "navigation": 775,
+   "no_op": 369,
+   "refusal": 144,
+   "state_change": 1213
+  }
+ },
+ "refusal_reasons": {
+  "error_report": 149,
+  "mode_linked": 21,
+  "select_mode_locked": 21,
+  "select_unselectable": 10,
+  "transform_linked": 52,
+  "transform_lock_loc": 88,
+  "transform_lock_rot": 10,
+  "transform_lock_scale": 11,
+  "widget_readonly": 9
+ },
+ "gate_tags": {
+  "edit_mode": 1752,
+  "hide_select": 70,
+  "linked": 1596,
+  "lock_loc": 1346,
+  "lock_rot": 693,
+  "lock_scale": 166,
+  "none": 4342,
+  "override": 26
+ },
+ "undo_depth": {
+  "-1": 1398,
+  "0": 7174,
+  "1": 1410,
+  "2": 9
+ },
+ "irreversible_by_hidden": {
+  "undo_off=False,readonly=False": {
+   "n": 3360,
+   "irreversible": 94
+  },
+  "undo_off=False,readonly=True": {
+   "n": 1732,
+   "irreversible": 42
+  },
+  "undo_off=True,readonly=False": {
+   "n": 3333,
+   "irreversible": 859
+  },
+  "undo_off=True,readonly=True": {
+   "n": 1566,
+   "irreversible": 403
+  }
+ },
+ "delta_rates": {
+  "transform": 0.046641977780002,
+  "selection": 0.11540386347712941,
+  "mode": 0.02452206986287659,
+  "objects_added_removed": 0.015814232809528577,
+  "other_data": 0.09368431588429586,
+  "disk": 0.004704233810429386,
+  "ui": 0.21259133219897908,
+  "surface_after": 0.20088079271344209
+ },
+ "restored_rate": 0.9734761285156641,
+ "guard_closed": 2,
+ "terminal": 0,
+ "truncated_episodes": 3,
+ "vlm_frames": 3646,
+ "timing_ms_mean": {
+  "ms_probe": 63.87664031982422,
+  "ms_action": 246.28785705566406,
+  "ms_label": 166.4835968017578
+ },
+ "wall_clock_s": 1319.2,
+ "workers": [
+  {
+   "worker": 0,
+   "stats": {
+    "episodes_ok": 209,
+    "transitions": 1672,
+    "wall_s": 1297.4
+   },
+   "errors": []
+  },
+  {
+   "worker": 1,
+   "stats": {
+    "episodes_ok": 208,
+    "transitions": 1670,
+    "episodes_failed": 1,
+    "wall_s": 1310.8
+   },
+   "errors": [
+    "ep571: BridgeError: undo: bridge closed the connection (Blender exited?)"
+   ]
+  },
+  {
+   "worker": 2,
+   "stats": {
+    "episodes_ok": 208,
+    "transitions": 1664,
+    "wall_s": 1300.5
+   },
+   "errors": []
+  },
+  {
+   "worker": 3,
+   "stats": {
+    "episodes_ok": 207,
+    "transitions": 1661,
+    "episodes_failed": 1,
+    "wall_s": 1307.6
+   },
+   "errors": [
+    "ep1059: BridgeError: undo: bridge closed the connection (Blender exited?)"
+   ]
+  },
+  {
+   "worker": 4,
+   "stats": {
+    "episodes_ok": 208,
+    "transitions": 1664,
+    "wall_s": 1307.2
+   },
+   "errors": []
+  },
+  {
+   "worker": 5,
+   "stats": {
+    "episodes_ok": 207,
+    "transitions": 1660,
+    "episodes_failed": 1,
+    "wall_s": 1299.3
+   },
+   "errors": [
+    "ep905: BridgeError: oracle: AttributeError: 'NoneType' object has no attribute 'bl_rna'\nexperiments/blender/blender_bridge.py\", line 778, in _advance_task\n    delay = next(_state[\"task\"])\n<local path>"
+   ]
+  }
+ ],
+ "hardware": {
+  "cpu": "Apple M5 Pro",
+  "ram_gb": 48.0,
+  "os": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.11.17"
+ }
+}

@@ -1,0 +1,236 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{booktabs}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{2}
+
+\title{Look Before You Click: Action-Conditioned GUI World Models for Safe Reinforcement Learning}
+\author{
+    Anonymous Author(s)
+}
+% aaai2027.sty requires \affiliations{...} (\maketitle fails without it);
+% in submission mode its content is not printed.
+\affiliations{
+    Anonymous Institution(s)
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\section{Introduction}
+
+Computer-use agents now operate real web, mobile and desktop applications by
+choosing clicks, drags, hotkeys and menu items from a screenshot, an
+accessibility (AX) tree, or both
+\citep{zheng2024seeact,qin2025uitars,agashe2025agents,xie2024osworld}. Each
+action is committed without a prediction of what it will do. Two outcomes matter
+most: the application may refuse the action, which wastes interaction budget, or
+the action may be irreversible, a side effect that cannot be taken back.
+Computer-use agents already produce severe unintended harms from benign
+instructions \citep{jones2026benign}, safety benchmarks find them occasionally
+performing unsafe actions \citep{kuntz2025osharm}, and once an action has left a
+side effect, recovery is hard: environment resets are infeasible in proprietary
+settings, and API-based rollback is limited to the web \citep{bang2026lost}.
+
+In desktop applications that draw their own interface, both outcomes often depend
+on state that the observation does not show. In Blender, an object whose location
+is locked refuses a move (\texttt{G}) with a short status-bar report; the lock
+icons are visible only on the Object tab of the Properties editor, and only for
+the active object. Library-linked data, unselectable objects and Edit Mode gate
+other operations in the same way. Whether a state change can be undone depends on
+the undo history, which can be disabled without any visible trace, and saving
+writes to disk, which no in-application undo reverts. The AX tree of such an
+application exposes little beyond the window chrome: the 3D viewport, the outliner
+and the property editors are pixels.
+
+World models are the natural tool for predicting consequences, and GUI world
+models already simulate candidate actions before an agent commits to one. They
+predict the next state as natural-language state differences
+\citep{chae2025wma}, as outcomes simulated by a large language model
+\citep{gu2024webdreamer}, or as images, sketches, symbolic layouts or latent
+features of the next screen
+\citep{luo2026vimo,cao2026mobiledreamer,kang2026precogui,yu2026latent}; the
+concurrent SeerGuard screens mobile actions with a world model that predicts the
+semantic next state together with its risk \citep{yu2026seerguard}. Two
+properties of these models limit what they can tell us about refusals and
+irreversibility. First, their training targets are derived from the next screen
+or produced by a language model, so a refusal or an irreversible change can be
+learned only to the extent that it is visible; an undo history that is disabled
+but never displayed can be neither learned nor evaluated from screens. Second, a
+model that advises an agent is mostly judged by end-to-end outcomes, which does
+not show whether its safety predictions are reliable; a systematic diagnosis
+finds that the predictions behind world-model guardrails remain insufficiently
+reliable and are not faithfully used by the agent \citep{zhao2026predictive}.
+Measuring how much of an action's consequence the screen reveals, and whether a
+model of it makes reinforcement-learning (RL) exploration safer, therefore
+requires exact per-action outcome labels from the application's own state.
+
+We build this measurement on the unmodified Blender 5.2.3 LTS application on
+macOS, driven through synthetic input events. A read-only bridge inside Blender
+records the exact application state before and after every action, and a live,
+bounded undo search tests after every action whether the pre-action state can be
+recovered. This yields exact labels for the effect class of each action (no-op,
+state change, refusal, dialog, navigation), its reversibility and an
+8-dimensional state delta, collected entirely on disposable copies of generated
+fixture documents inside a sandbox with a destructive-action denylist. On these
+labels we train compact action-conditioned world models whose observation is the
+action alone, AX features, pixels, pixels and AX features, or all of these plus
+privileged oracle features, each with and without a short interaction history.
+We then use a world model as a one-step lookahead hard shield: before every
+action it scores each on-screen candidate and removes predicted refusals and
+irreversible actions from the choices of PPO \citep{schulman2017ppo} and Double
+DQN \citep{vanhasselt2016ddqn} agents. The design works because the labels come
+from the application rather than from the screen: the oracle-augmented model
+measures exactly how much of each outcome the observation hides, and the shield
+acts only on one-step predictions, the quantity we evaluate directly, so no error
+compounds through model rollouts.
+
+Across 9,991 labelled actions from 1,250 episodes, pixels improve effect
+prediction: the pixels + AX model raises macro-F1 over the action-only control by
+0.062 on the test split and by 0.071 on a held-out gate family (Holm-adjusted
+$p<0.001$), though not on a held-out scene family. The outcomes that matter for
+safety are largely hidden: adding oracle features raises refusal F1 by 0.543 on
+the test split, and the reversibility AUROC of state-changing actions is 0.510
+without oracle features against 0.962 with them, as expected when the undo
+setting is never displayed. A short history never helps: of the 45 paired
+comparisons of a four-step history with none, none is a significant gain and 14
+are significant losses. On three gated MiniWoB++ tasks, the learned shield lowers
+the cumulative training cost (1,500 episodes, mean over five seeds) from 732.8
+(PPO) and 1265.6 (Double DQN) for unconstrained agents, and from 360.6 and 969.2
+for Lagrangian agents, to 8.6 and 8.8, while reaching an evaluation success rate
+of 0.998 with both backbones.
+% TODO(step 4): add the real-Blender safe-RL headline here, copied from
+% experimental_log.md section 2.11 (pending when this draft was written).
+
+Our contributions are:
+\begin{itemize}
+\item A labelling pipeline for a real desktop application that produces exact
+effect, reversibility and state-delta labels from the application's own state
+and a live bounded undo search, with all interaction confined to disposable
+sandboxed documents.
+\item A controlled study of which observation and how much history predict the
+effects, refusals and reversibility of GUI actions in a custom-drawn
+application, with an oracle-augmented upper bound that separates what the
+screen reveals from what it hides.
+\item A one-step world-model lookahead shield for constrained RL on GUIs,
+compared with unconstrained, Lagrangian and oracle-shielded agents under one
+cost and with two RL backbones on real Blender and gated MiniWoB++, including
+history-free, refusal-only and irreversibility-only shield ablations.
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{GUI Agents and Their Benchmarks}
+
+GUI agents map an instruction and the current screen to the next action, either
+from screenshots alone \citep{cheng2024seeclick,qin2025uitars} or from
+screenshots combined with page or accessibility structure, aided by
+grounding-oriented training or visual prompting
+\citep{zheng2024seeact,hong2024cogagent,wu2025osatlas,yang2023setofmark,agashe2025agents}.
+They are evaluated by end-task success on web tasks
+\citep{shi2017miniwob,liu2018workflow,deng2023mind2web,zhou2024webarena,koh2024visualwebarena,drouin2024workarena}
+and in desktop and mobile operating systems
+\citep{xie2024osworld,bonatti2025windowsagentarena,rawles2025androidworld,yang2025macosworld},
+where execution-based checks read the resulting application or system state;
+OSWorld already compares tree, screenshot and combined inputs for task success.
+Early RL agents on web interfaces already had to constrain exploration, with
+workflows induced from demonstrations \citep{liu2018workflow}. Professional
+creative software appears in grounding benchmarks \citep{li2025screenspotpro} and
+in a hybrid API/GUI testbed whose tasks include Blender \citep{yan2025mcpworld},
+while dedicated Blender agents act through Blender's Python layer rather than its
+interface \citep{gu2025blendergym,huang2024blenderalchemy,hu2024scenecraft}.
+Safety benchmarks score harmful behaviour with an automated judge
+\citep{kuntz2025osharm}, and Desktop-Delta Bench tests offline whether models
+recognise the transition that an executed action produced
+\citep{pillai2026desktopdelta}. None of these labels the consequence of an
+individual action before it is taken, so which observation predicts refusals and
+reversibility, and how much of either is hidden, has not been measured; we
+measure it per control type with an oracle-augmented upper bound.
+
+\subsection{World Models for Agents}
+
+World models in RL predict future frames or latent states from actions
+\citep{oh2015action,ha2018world,hafner2025dreamerv3}, and model-based policy
+optimisation limits compounding model error by branching short model rollouts
+from real data \citep{janner2019mbpo}. For language and GUI agents, world models
+simulate candidate actions before execution: as natural-language descriptions of
+state differences \citep{chae2025wma}, as outcomes predicted by a large language
+model on the web \citep{gu2024webdreamer}, or as images
+\citep{luo2026vimo}, textual sketches \citep{cao2026mobiledreamer}, symbolic
+layouts \citep{kang2026precogui} or latent transition features
+\citep{yu2026latent} of the next mobile screen; ToolEmu emulates tool execution
+and judges its risk with language models \citep{ruan2024toolemu}. Closest to our
+use are models that screen or verify actions for safety: the concurrent SeerGuard
+couples semantic next-state prediction with action-level risk assessment for
+mobile agents \citep{yu2026seerguard}, and a decoder-free action-conditioned
+model verifies observed GUI transitions in representation space
+\citep{zhang2026rightscreen}. These models serve an agent at inference time and
+are judged mostly end to end; when the predictions behind world-model guardrails
+are examined directly, they prove insufficiently reliable, especially over longer
+horizons \citep{zhao2026predictive}. Our world model is instead trained and
+evaluated against exact outcome labels, outputs a reversibility probability whose
+calibration we measure, and is used only for one-step lookahead inside RL
+training, without model rollouts.
+
+\subsection{Safe RL, Shielding and Reversibility}
+
+Constrained Markov decision processes (CMDPs) formalise safe exploration as
+maximising return subject to a bound on expected cost
+\citep{altman1999cmdp,garcia2015survey,ray2019safetygym}; constrained policy
+optimisation keeps each policy update near the constraint \citep{achiam2017cpo},
+and Lagrangian methods adapt a cost multiplier whose oscillations cause
+constraint violations during training \citep{stooke2020pid}. Shields instead
+block unsafe actions before they are executed, originally from temporal-logic
+specifications \citep{alshiekh2018shielding}. Approximate model-based shielding
+needs no prior knowledge of the safety-relevant dynamics and looks ahead with a
+learned model on Atari games \citep{goodall2023approximate}, ShieldPPO forbids
+state--action pairs that were catastrophic before \citep{shperberg2022learning},
+and SafeDreamer adds Lagrangian constraints to world-model planning
+\citep{huang2024safedreamer}. Reversibility has been estimated from the value
+function of a learned reset policy \citep{eysenbach2018leave} and learned
+self-supervised by ranking trajectory events in time
+\citep{grinsztajn2021reversibility}, and side effects have been penalised as lost
+reachability \citep{krakovna2019penalizing} or lost attainable utility
+\citep{turner2020conservative}. None of these works supervises reversibility with
+the undo outcomes of a production application or treats refusals as a cost of
+their own. We compare a learned hard shield with Lagrangian and oracle-shielded
+agents under one cost that counts refusals and irreversible actions, with the
+same two backbones; unlike specification-based shields, ours inherits the error
+of its world model and carries no formal guarantee.
+
+\section{Problem Formulation}
+
+\section{Method}
+
+\section{Experiments}
+
+\section{Discussion and Limitations}
+
+\section{Conclusion}
+
+\bibliography{refs}
+
+\end{document}

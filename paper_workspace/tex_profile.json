@@ -5,18 +5,18 @@
     "booktabs",
     "natbib",
     "hyperref",
+    "fontenc",
     "times",
     "lmodern"
   ],
   "missing": [
     "cleveref",
-    "nicefrac",
-    "fontenc"
+    "nicefrac"
   ],
   "use_cleveref": false,
   "use_nicefrac": false,
   "use_microtype": true,
-  "use_t1_fontenc": false,
+  "use_t1_fontenc": true,
   "tex_binary": "pdflatex",
-  "checked_at": "2026-12-06T15:30:50.255779"
+  "checked_at": "2026-12-07T19:44:44.820089"
 }

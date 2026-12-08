@@ -1,0 +1,26 @@
+{
+  "total_papers": 55,
+  "indices_checked": [
+    "crossref",
+    "openalex"
+  ],
+  "indices_unavailable": [],
+  "summary": {
+    "high": 53,
+    "medium": 1,
+    "low": 1,
+    "conflict": 0
+  },
+  "retracted_count": 0,
+  "flagged": [
+    {
+      "bibtex_key": "ray2019safetygym",
+      "title": "Benchmarking Safe Exploration in Deep Reinforcement Learning",
+      "confidence": "low",
+      "retracted": false,
+      "notes": [
+        "not found in crossref, openalex — possible phantom citation"
+      ]
+    }
+  ]
+}

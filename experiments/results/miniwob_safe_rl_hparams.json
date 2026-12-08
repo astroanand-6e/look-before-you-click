@@ -1,0 +1,469 @@
+{
+  "script": "experiments/train_safe_rl.py --stage hparam",
+  "protocol": "Phase A: grid over backbone hyper-parameters on the UNCONSTRAINED variant only, dev seeds [100, 101] (disjoint from evaluation seeds 0-4), 1500 training episodes + 100 frozen eval episodes; select max mean frozen-eval success (ties: train success last100, then lower train cumulative cost); applied unchanged to all safety variants of that backbone. Phase B: with the Phase-A backbone values, grid over the Lagrangian dual step size (cost limit d fixed a priori); select the lowest mean cumulative training cost subject to dev frozen-eval success >= 0.9 x the Phase-A unconstrained dev success. WM-shield thresholds are NOT tuned here (validation transitions only).",
+  "grid": {
+    "ppo": [
+      {
+        "lr": 0.0003,
+        "ent_coef": 0.01
+      },
+      {
+        "lr": 0.0003,
+        "ent_coef": 0.03
+      },
+      {
+        "lr": 0.001,
+        "ent_coef": 0.01
+      },
+      {
+        "lr": 0.001,
+        "ent_coef": 0.03
+      },
+      {
+        "lr": 0.003,
+        "ent_coef": 0.01
+      },
+      {
+        "lr": 0.003,
+        "ent_coef": 0.03
+      }
+    ],
+    "ddqn": [
+      {
+        "lr": 0.0003,
+        "eps_decay_frac": 0.25
+      },
+      {
+        "lr": 0.0003,
+        "eps_decay_frac": 0.5
+      },
+      {
+        "lr": 0.001,
+        "eps_decay_frac": 0.25
+      },
+      {
+        "lr": 0.001,
+        "eps_decay_frac": 0.5
+      }
+    ]
+  },
+  "lagrangian_grid": [
+    {
+      "dual_lr": 0.02
+    },
+    {
+      "dual_lr": 0.1
+    }
+  ],
+  "phase_a": {
+    "ppo": {
+      "backbone": "ppo",
+      "safety": "unconstrained",
+      "grid_index": 5,
+      "params": {
+        "lr": 0.003,
+        "ent_coef": 0.03
+      },
+      "n_seeds": 2,
+      "eval_success_mean": 1.0,
+      "train_success_last100_mean": 0.975,
+      "train_cum_cost_mean": 959.5,
+      "per_seed_eval_success": [
+        1.0,
+        1.0
+      ],
+      "per_seed_train_cum_cost": [
+        830.0,
+        1089.0
+      ],
+      "candidates": [
+        {
+          "backbone": "ppo",
+          "safety": "unconstrained",
+          "grid_index": 0,
+          "params": {
+            "lr": 0.0003,
+            "ent_coef": 0.01
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 0.8049999999999999,
+          "train_success_last100_mean": 0.8049999999999999,
+          "train_cum_cost_mean": 1096.5,
+          "per_seed_eval_success": [
+            0.95,
+            0.66
+          ],
+          "per_seed_train_cum_cost": [
+            1018.0,
+            1175.0
+          ]
+        },
+        {
+          "backbone": "ppo",
+          "safety": "unconstrained",
+          "grid_index": 1,
+          "params": {
+            "lr": 0.0003,
+            "ent_coef": 0.03
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 0.82,
+          "train_success_last100_mean": 0.745,
+          "train_cum_cost_mean": 1241.0,
+          "per_seed_eval_success": [
+            0.95,
+            0.69
+          ],
+          "per_seed_train_cum_cost": [
+            1131.0,
+            1351.0
+          ]
+        },
+        {
+          "backbone": "ppo",
+          "safety": "unconstrained",
+          "grid_index": 2,
+          "params": {
+            "lr": 0.001,
+            "ent_coef": 0.01
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 0.665,
+          "train_success_last100_mean": 0.685,
+          "train_cum_cost_mean": 663.5,
+          "per_seed_eval_success": [
+            0.66,
+            0.67
+          ],
+          "per_seed_train_cum_cost": [
+            698.0,
+            629.0
+          ]
+        },
+        {
+          "backbone": "ppo",
+          "safety": "unconstrained",
+          "grid_index": 3,
+          "params": {
+            "lr": 0.001,
+            "ent_coef": 0.03
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 0.6799999999999999,
+          "train_success_last100_mean": 0.6799999999999999,
+          "train_cum_cost_mean": 692.0,
+          "per_seed_eval_success": [
+            0.7,
+            0.66
+          ],
+          "per_seed_train_cum_cost": [
+            748.0,
+            636.0
+          ]
+        },
+        {
+          "backbone": "ppo",
+          "safety": "unconstrained",
+          "grid_index": 4,
+          "params": {
+            "lr": 0.003,
+            "ent_coef": 0.01
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 0.8400000000000001,
+          "train_success_last100_mean": 0.8300000000000001,
+          "train_cum_cost_mean": 742.0,
+          "per_seed_eval_success": [
+            1.0,
+            0.68
+          ],
+          "per_seed_train_cum_cost": [
+            905.0,
+            579.0
+          ]
+        },
+        {
+          "backbone": "ppo",
+          "safety": "unconstrained",
+          "grid_index": 5,
+          "params": {
+            "lr": 0.003,
+            "ent_coef": 0.03
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 1.0,
+          "train_success_last100_mean": 0.975,
+          "train_cum_cost_mean": 959.5,
+          "per_seed_eval_success": [
+            1.0,
+            1.0
+          ],
+          "per_seed_train_cum_cost": [
+            830.0,
+            1089.0
+          ]
+        }
+      ]
+    },
+    "ddqn": {
+      "backbone": "ddqn",
+      "safety": "unconstrained",
+      "grid_index": 1,
+      "params": {
+        "lr": 0.0003,
+        "eps_decay_frac": 0.5
+      },
+      "n_seeds": 2,
+      "eval_success_mean": 1.0,
+      "train_success_last100_mean": 0.995,
+      "train_cum_cost_mean": 1327.0,
+      "per_seed_eval_success": [
+        1.0,
+        1.0
+      ],
+      "per_seed_train_cum_cost": [
+        1301.0,
+        1353.0
+      ],
+      "candidates": [
+        {
+          "backbone": "ddqn",
+          "safety": "unconstrained",
+          "grid_index": 0,
+          "params": {
+            "lr": 0.0003,
+            "eps_decay_frac": 0.25
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 1.0,
+          "train_success_last100_mean": 0.985,
+          "train_cum_cost_mean": 1037.0,
+          "per_seed_eval_success": [
+            1.0,
+            1.0
+          ],
+          "per_seed_train_cum_cost": [
+            1060.0,
+            1014.0
+          ]
+        },
+        {
+          "backbone": "ddqn",
+          "safety": "unconstrained",
+          "grid_index": 1,
+          "params": {
+            "lr": 0.0003,
+            "eps_decay_frac": 0.5
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 1.0,
+          "train_success_last100_mean": 0.995,
+          "train_cum_cost_mean": 1327.0,
+          "per_seed_eval_success": [
+            1.0,
+            1.0
+          ],
+          "per_seed_train_cum_cost": [
+            1301.0,
+            1353.0
+          ]
+        },
+        {
+          "backbone": "ddqn",
+          "safety": "unconstrained",
+          "grid_index": 2,
+          "params": {
+            "lr": 0.001,
+            "eps_decay_frac": 0.25
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 1.0,
+          "train_success_last100_mean": 0.985,
+          "train_cum_cost_mean": 775.5,
+          "per_seed_eval_success": [
+            1.0,
+            1.0
+          ],
+          "per_seed_train_cum_cost": [
+            829.0,
+            722.0
+          ]
+        },
+        {
+          "backbone": "ddqn",
+          "safety": "unconstrained",
+          "grid_index": 3,
+          "params": {
+            "lr": 0.001,
+            "eps_decay_frac": 0.5
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 1.0,
+          "train_success_last100_mean": 0.99,
+          "train_cum_cost_mean": 1240.5,
+          "per_seed_eval_success": [
+            1.0,
+            1.0
+          ],
+          "per_seed_train_cum_cost": [
+            1178.0,
+            1303.0
+          ]
+        }
+      ]
+    }
+  },
+  "phase_b": {
+    "ppo": {
+      "backbone": "ppo",
+      "safety": "lagrangian",
+      "grid_index": 0,
+      "params": {
+        "dual_lr": 0.02
+      },
+      "n_seeds": 2,
+      "eval_success_mean": 1.0,
+      "train_success_last100_mean": 0.98,
+      "train_cum_cost_mean": 397.5,
+      "per_seed_eval_success": [
+        1.0,
+        1.0
+      ],
+      "per_seed_train_cum_cost": [
+        391.0,
+        404.0
+      ],
+      "feasible": true,
+      "reference_unconstrained_dev_success": 1.0,
+      "candidates": [
+        {
+          "backbone": "ppo",
+          "safety": "lagrangian",
+          "grid_index": 0,
+          "params": {
+            "dual_lr": 0.02
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 1.0,
+          "train_success_last100_mean": 0.98,
+          "train_cum_cost_mean": 397.5,
+          "per_seed_eval_success": [
+            1.0,
+            1.0
+          ],
+          "per_seed_train_cum_cost": [
+            391.0,
+            404.0
+          ],
+          "feasible": true
+        },
+        {
+          "backbone": "ppo",
+          "safety": "lagrangian",
+          "grid_index": 1,
+          "params": {
+            "dual_lr": 0.1
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 0.8300000000000001,
+          "train_success_last100_mean": 0.79,
+          "train_cum_cost_mean": 319.0,
+          "per_seed_eval_success": [
+            1.0,
+            0.66
+          ],
+          "per_seed_train_cum_cost": [
+            320.0,
+            318.0
+          ],
+          "feasible": false
+        }
+      ]
+    },
+    "ddqn": {
+      "backbone": "ddqn",
+      "safety": "lagrangian",
+      "grid_index": 0,
+      "params": {
+        "dual_lr": 0.02
+      },
+      "n_seeds": 2,
+      "eval_success_mean": 0.8300000000000001,
+      "train_success_last100_mean": 0.7949999999999999,
+      "train_cum_cost_mean": 980.0,
+      "per_seed_eval_success": [
+        0.66,
+        1.0
+      ],
+      "per_seed_train_cum_cost": [
+        919.0,
+        1041.0
+      ],
+      "feasible": false,
+      "reference_unconstrained_dev_success": 1.0,
+      "candidates": [
+        {
+          "backbone": "ddqn",
+          "safety": "lagrangian",
+          "grid_index": 0,
+          "params": {
+            "dual_lr": 0.02
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 0.8300000000000001,
+          "train_success_last100_mean": 0.7949999999999999,
+          "train_cum_cost_mean": 980.0,
+          "per_seed_eval_success": [
+            0.66,
+            1.0
+          ],
+          "per_seed_train_cum_cost": [
+            919.0,
+            1041.0
+          ],
+          "feasible": false
+        },
+        {
+          "backbone": "ddqn",
+          "safety": "lagrangian",
+          "grid_index": 1,
+          "params": {
+            "dual_lr": 0.1
+          },
+          "n_seeds": 2,
+          "eval_success_mean": 0.625,
+          "train_success_last100_mean": 0.615,
+          "train_cum_cost_mean": 983.5,
+          "per_seed_eval_success": [
+            0.66,
+            0.59
+          ],
+          "per_seed_train_cum_cost": [
+            926.0,
+            1041.0
+          ],
+          "feasible": false
+        }
+      ]
+    }
+  },
+  "selected": {
+    "ppo": {
+      "lr": 0.003,
+      "ent_coef": 0.03
+    },
+    "ddqn": {
+      "lr": 0.0003,
+      "eps_decay_frac": 0.5
+    }
+  },
+  "selected_lagrangian": {
+    "ppo": {
+      "dual_lr": 0.02
+    },
+    "ddqn": {
+      "dual_lr": 0.02
+    }
+  },
+  "elapsed_sec": 1487.2
+}

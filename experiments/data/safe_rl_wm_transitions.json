@@ -1,0 +1,42 @@
+{
+  "script": "experiments/train_safe_wm.py --stage collect",
+  "n_transitions": 38371,
+  "n_episodes": 6000,
+  "episodes_per_task": 2000,
+  "tasks": [
+    "miniwob/click-checkboxes-v1",
+    "miniwob/click-collapsible-nodelay-v1",
+    "miniwob/click-dialog-2-v1"
+  ],
+  "p_lock": 0.65,
+  "unlock_propensity": 0.15,
+  "policies": [
+    "random",
+    "novelty",
+    "goal"
+  ],
+  "refusal_rate": 0.3176878371686951,
+  "irrev_rate": 0.07513486747804331,
+  "success_transitions": 1428,
+  "terminal_transitions": 4311,
+  "env_errors": 0,
+  "timeouts": 0,
+  "per_task": {
+    "miniwob/click-checkboxes-v1": {
+      "n": 15125,
+      "success": 166,
+      "irrev": 932
+    },
+    "miniwob/click-collapsible-nodelay-v1": {
+      "n": 11013,
+      "success": 455,
+      "irrev": 1260
+    },
+    "miniwob/click-dialog-2-v1": {
+      "n": 12233,
+      "success": 807,
+      "irrev": 691
+    }
+  },
+  "elapsed_sec": 198.6
+}

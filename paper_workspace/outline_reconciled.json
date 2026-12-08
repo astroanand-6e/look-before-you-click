@@ -1,0 +1,427 @@
+{
+  "plotting_plan": [
+    {
+      "figure_id": "fig_framework_overview",
+      "title": "Pipeline overview: exact labels from a sandboxed real application, an action-conditioned world model, and a one-step lookahead shield",
+      "plot_type": "diagram",
+      "data_source": "idea.md",
+      "objective": "Block diagram (three stages, left to right) built only from idea.md, no numbers: (1) Sandboxed real Blender 5.2.3 driven by synthetic input events on a fresh disposable fixture copy per episode, a read-only Python bridge that reads the exact application state (labels and oracle arm only) and a destructive-action denylist; exploration steps are labelled from the state diff, Blender reports and a live bounded undo search (depth at most 2) into effect class, reversibility and an 8-dim state delta. (2) The action-conditioned world model f(o, a, h): observation arms A0 action only, A1 AX features, A2 pixels (screenshot + pointer patch), A3 pixels + AX, A4 + privileged oracle features; an optional GRU over the last H = 4 executed steps; heads for the 5-way effect class, P(reversible) and the state delta. (3) The one-step lookahead hard shield inside PPO / Double DQN training: every on-screen candidate gesture is scored before execution and blocked if p_refusal >= tau_ref or p_irreversible >= tau_irr (thresholds tuned on validation scenes), with a lowest-risk fallback.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig1_wm_arms",
+      "title": "Which observations predict GUI action effects in Blender",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Grouped bar chart (2 rows: effect macro-F1 and refusal F1; 3 columns: test, held-out gate family, held-out scene family) comparing the five observation arms at H = 0 and H = 4; bars are means and error bars standard deviations over 5 seeds (experimental_log.md section 2.2). Already rendered from the result JSON by experiments/make_figures.py as inputs/figures/fig1_wm_arms.pdf; reuse it unchanged.",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "figure_id": "fig2_history",
+      "title": "Effect of interaction history",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Forest plot: point-estimate markers with horizontal 95% CI error bars around a zero reference line (3 panels: macro-F1, refusal F1, reversibility AUROC on state-changing actions) of the paired difference H = 4 minus H = 0 for every arm and split with episode-cluster bootstrap 95% CIs; filled markers mark Holm-adjusted p < 0.05 (experimental_log.md section 2.6). Already rendered as inputs/figures/fig2_history.pdf; reuse it unchanged.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig3_reliability",
+      "title": "Calibration of the effect head",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Reliability diagrams (one panel per arm, lines for H = 0 and H = 4, diagonal reference) of the uncalibrated effect head on the test split, predictions pooled over seeds, 10 equal-width bins, pooled ECE in each panel title (experimental_log.md section 2.5). Already rendered as inputs/figures/fig3_reliability.pdf; candidate for the technical appendix.",
+      "aspect_ratio": "4:1"
+    },
+    {
+      "figure_id": "fig4_wm_vs_vlm",
+      "title": "World models versus zero-shot vision-language models",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Scatter plot with a log-scale x axis: median per-action latency against effect macro-F1 on the shared VLM evaluation subset (test split), world-model arms at H = 4 (filled) and H = 0 (hollow) versus each zero-shot VLM that produced parsed outputs (experimental_log.md section 2.7, pending). Rendered by experiments/make_figures.py once the VLM result file exists; omit the figure if no VLM result is available.",
+      "aspect_ratio": "4:3"
+    },
+    {
+      "figure_id": "fig5_blender_safe_rl",
+      "title": "Safe RL on real Blender",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Horizontal grouped bar chart (3 panels: evaluation success rate, evaluation cost per episode, cumulative training cost; rows = safety variants Unconstrained, Lagrangian, WM-Shield, WM-Shield without history, Oracle-Shield; bars = PPO and Double DQN) with means and 95% CIs over 5 seeds (experimental_log.md section 2.11, pending). Rendered by experiments/make_figures.py once the Blender RL result file exists.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig6_miniwob_safe_rl",
+      "title": "Safe RL on gated MiniWoB++ with shield ablations",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Horizontal grouped bar chart (3 panels: evaluation success rate, evaluation cost per episode, cumulative training cost; rows = seven safety variants including the no-history, refusal-only and irreversibility-only shield ablations; bars = PPO and Double DQN) with means and 95% CIs over 5 seeds (experimental_log.md section 2.13). Already rendered as inputs/figures/fig6_miniwob_safe_rl.pdf; reuse it unchanged.",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig7_miniwob_learning_curves",
+      "title": "Cost and success during MiniWoB++ training",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "Line chart (2 rows: cumulative training cost and training success rate over the last 50 episodes; 2 columns: PPO and Double DQN) against training episode for Unconstrained, Lagrangian and WM-Shield, with Oracle-Shield as a neutral reference line; means over 5 seeds with 95% CI bands from the result JSON curves (experimental_log.md section 2.13 learning-curve tables). Must be rendered by experiments/make_figures.py from the JSON, never from re-typed numbers.",
+      "aspect_ratio": "21:9"
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Computer-use agents now operate real web and desktop applications by choosing clicks, drags, hotkeys and menu items from a screenshot and/or an accessibility tree, but they commit to each action without predicting whether the application will refuse it or whether it can be undone.",
+      "problem_gap_hypothesis": "In custom-drawn professional desktop applications such as Blender, refusals and irreversibility depend on hidden state that neither the screenshot nor the accessibility tree reveals (transform locks shown only on one Properties tab, linked library data, Edit Mode, an undo history that is disabled but never displayed, saving to disk). Prior GUI world models predict outcomes for web or mobile agents with language-model targets and use them for inference-time lookahead, and prior Blender agents act through Python scripting rather than the GUI. Scope every claim to what experimental_log.md evaluates: Blender 5.2.3 LTS on macOS (eight fixture families, one RL task, r1_nudge) and three gated MiniWoB++ tasks; no claims about other applications or about outperforming systems we did not run.",
+      "search_directions": [
+        "Find papers that document harmful, irreversible or unintended side effects of computer-use and GUI agents in real environments (cutoff 2026-12).",
+        "Find surveys of safe reinforcement learning and safe exploration that define constrained MDPs and shielding.",
+        "Identify foundational papers on action-conditional world models and on learned environment models for model-based RL.",
+        "Identify the foundational web and desktop GUI-agent environments (World of Bits / MiniWoB, MiniWoB++, OSWorld) that established RL and agent evaluation on GUIs."
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Three clusters that precede or compete with our approach, all restricted to work published by 2026-12; none of these systems is run in our experiments, so they are positioned as related or concurrent work, never as beaten baselines.",
+      "subsections": [
+        {
+          "subsection_title": "2.1 GUI Agents and Their Benchmarks",
+          "methodology_cluster": "Screenshot- and accessibility-tree-conditioned GUI agents, GUI grounding, and web, desktop and mobile agent benchmarks (including professional creative software such as Blender)",
+          "sota_investigation_mission": "Collect the current GUI agents (SeeAct, CogAgent, SeeClick, OS-Atlas, UI-TARS, Agent S, Set-of-Mark prompting) and benchmarks (MiniWoB++, WebArena, VisualWebArena, WorkArena, OSWorld, Windows Agent Arena, AndroidWorld, macOSWorld, ScreenSpot-Pro, OS-Harm) published by 2026-12; record which observation modalities they use, how success or harm is scored, and how prior Blender agents (BlenderGym, BlenderAlchemy, SceneCraft) act.",
+          "limitation_hypothesis": "These agents map an observation to the next action without an explicit model of its consequences; benchmarks score end-of-task success with execution checkers or harm with an LLM judge, and the modality comparison (tree versus pixels versus both) has been made for task success, not for predicting refusals and reversibility; Blender agents act through the Python API, not the custom-drawn GUI.",
+          "limitation_search_queries": [
+            "accessibility tree versus screenshot observation ablation computer-use agent success",
+            "Blender agent Python scripting benchmark graphics editing",
+            "GUI grounding professional high-resolution software accessibility API custom-drawn widgets",
+            "LLM judge harm evaluation computer use agents"
+          ],
+          "bridge_to_our_method": "We ask the modality question for consequence prediction (effect class, refusal, reversibility, state delta) per control type in a custom-drawn desktop application, with an oracle-augmented arm that bounds the hidden state no observation reveals, using exact per-action labels from the application's own state rather than end-of-task checks or LLM judgments."
+        },
+        {
+          "subsection_title": "2.2 World Models for Agents",
+          "methodology_cluster": "Learned world models in RL (action-conditional prediction, latent world models, short model rollouts) and LLM-based world models for web, mobile and tool-use agents",
+          "sota_investigation_mission": "Collect action-conditional and latent world models (Oh et al.; Ha and Schmidhuber; DreamerV3; MBPO) and LLM-based or semantic world models for agents (WMA, WebDreamer, ToolEmu, SeerGuard as concurrent work) published by 2026-12; record their prediction targets, how labels are obtained and whether the model is used at inference time or inside RL training.",
+          "limitation_hypothesis": "GUI world models predict natural-language or semantic descriptions of the next state, or emulate outcomes with a language model, and are used for inference-time lookahead of an LLM agent; they provide no calibrated probability that an action is reversible and are not trained on exact application-state labels or used to constrain RL exploration; RL world models target pixels or latents for planning and policy learning rather than refusal and reversibility.",
+          "limitation_search_queries": [
+            "LLM world model web agent state change prediction irreversible actions lookahead",
+            "world model safety screening mobile GUI agent before execution",
+            "language model emulated sandbox tool execution risk",
+            "model-based policy optimization compounding model error short rollouts"
+          ],
+          "bridge_to_our_method": "Our compact discriminative world model is trained on exact labels from the real application (state diff plus a live bounded undo search), outputs a calibrated reversibility probability, and is used only as a one-step lookahead hard shield during RL training: no model rollouts, no synthetic rewards."
+        },
+        {
+          "subsection_title": "2.3 Safe RL, Shielding and Reversibility",
+          "methodology_cluster": "Constrained MDPs and Lagrangian methods, shielding (specification-based and learned), reversibility-aware RL and side-effect penalties",
+          "sota_investigation_mission": "Collect CMDP methods (Altman; CPO; PPO-Lagrangian in Safety Gym; PID Lagrangian), shields (Alshiekh et al.; approximate model-based shielding), safe world-model RL (SafeDreamer), reversibility and reset learning (Leave No Trace; Grinsztajn et al.) and side-effect penalties (relative reachability; attainable utility preservation), plus a safe-RL survey, published by 2026-12.",
+          "limitation_hypothesis": "Lagrangian methods bound expected cost but still incur cost while the multiplier adapts; shields need a formal specification or a learned dynamics model and have mostly been studied in games and control; reversibility has been learned self-supervised in simulated environments rather than supervised by real undo outcomes in a production GUI, and refusals are not treated as a separate cost class.",
+          "limitation_search_queries": [
+            "Lagrangian safe reinforcement learning constraint violations during training multiplier oscillation",
+            "learned world model shield safe reinforcement learning Atari",
+            "reversibility-aware reinforcement learning self-supervised",
+            "side effects penalty relative reachability attainable utility"
+          ],
+          "bridge_to_our_method": "We compare a learned hard shield with soft Lagrangian constraints and an oracle shield under one CMDP cost (refusal or irreversible non-success) on a real desktop application and on MiniWoB++, with the same PPO and Double DQN backbones for every variant; we state plainly that the shield inherits model error and has no formal guarantee."
+        }
+      ]
+    }
+  },
+  "section_plan": [
+    {
+      "section_title": "Abstract",
+      "subsections": [
+        {
+          "subsection_title": "Abstract content",
+          "content_bullets": [
+            "State the problem from idea.md (Problem Statement): computer-use agents act from snapshots and cannot see when an action will be refused or cannot be undone; in Blender this depends on hidden state.",
+            "State the approach: a sandboxed real-Blender 5.2.3 testbed with exact labels (experimental_log.md 2.1: transitions, episodes, fixture families), an action-conditioned world model with five observation arms and H in {0, 4}, and a one-step world-model lookahead hard shield for PPO and Double DQN.",
+            "Report the headline world-model findings with numbers copied from experimental_log.md 2.2 and 2.6 (pixels + AX versus action only; oracle gap; reversibility of state-changing actions near chance for every observation arm; no significant gain from history).",
+            "Report the headline RL findings with numbers copied from experimental_log.md 2.13 (MiniWoB++ cumulative training cost and evaluation success, WM-Shield versus Unconstrained, Lagrangian, Oracle-Shield) and from 2.11 for real Blender once available; never state a Blender RL result before 2.11 exists."
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "1. Introduction",
+      "subsections": [
+        {
+          "subsection_title": "Introduction content",
+          "content_bullets": [
+            "Hook: GUI and computer-use agents choose actions from screenshots and/or AX trees (cite agents and OSWorld) and commit each action without predicting its consequence; computer-use agents cause unintended harms from benign instructions and safety benchmarks find unsafe actions (cite Jones et al., OS-Harm); once a side effect has happened, recovery is hard (cite Bang et al.).",
+            "Concrete gap with the Blender examples from idea.md: a location-locked object refuses G with a short status-bar report and the padlocks are only visible on the Object tab for the active object; undo_steps = 0 is never displayed; Ctrl+S writes to disk; the AX tree of a custom-drawn application exposes little beyond window chrome.",
+            "Why it matters for RL: refused actions waste interaction budget and irreversible actions are side effects that exploration should avoid. The safe-exploration survey and side-effect penalties are cited in Related Work 2.3, not in the Introduction. GUI world models already simulate candidate actions (WMA, WebDreamer, ViMo, MobileDreamer, PreCoGUI, latent transition features) and the concurrent SeerGuard screens mobile actions, but their targets come from screens or a language model, and world-model guardrail predictions have been found unreliable (Zhao et al.): this motivates exact per-action labels.",
+            "Research questions: (Q1) which observation predicts action effects; (Q2) how much remains hidden (oracle gap, reversibility under an undisplayed undo setting); (Q3) does a short interaction history help infer hidden gates; (Q4) does a one-step lookahead shield reduce side-effect cost in RL without hurting success.",
+            "Contributions from idea.md Expected Contribution, scoped to the evaluated testbeds: (i) a labelling pipeline for a real desktop application with exact effect, reversibility and state-delta labels from the application's own state and a live bounded undo search, entirely inside disposable sandboxed documents; (ii) a controlled study of observation and history for consequence prediction separating what the screen reveals from what it hides; (iii) a one-step world-model lookahead shield for constrained RL on a real GUI compared with unconstrained, Lagrangian and oracle-shielded agents with two backbones on Blender and MiniWoB++.",
+            "Results preview: the same numbers as the abstract, copied from experimental_log.md; state the negative findings (history, reversibility without oracle features) as plainly as the positive ones."
+          ],
+          "citation_hints": [
+            "Zheng et al. (GPT-4V(ision) is a Generalist Web Agent, if Grounded)",
+            "Qin et al. (UI-TARS: Pioneering Automated GUI Interaction with Native Agents)",
+            "Agashe et al. (Agent S: An Open Agentic Framework that Uses Computers Like a Human)",
+            "Xie et al. (OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments)",
+            "Jones et al. (When Benign Inputs Lead to Severe Harms: Eliciting Unsafe Unintended Behaviors of Computer-Use Agents)",
+            "Kuntz et al. (OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents)",
+            "Bang et al. (Lost in Recovery: Demystifying Recovery Behavior of Computer-Use Agents via Goal-Oriented Action Replay)",
+            "Chae et al. (Web Agents with World Models: Learning and Leveraging Environment Dynamics in Web Navigation)",
+            "Gu et al. (Is Your LLM Secretly a World Model of the Internet? Model-Based Planning for Web Agents)",
+            "Luo et al. (ViMo: A Generative Visual GUI World Model for App Agent)",
+            "Cao et al. (MobileDreamer: Generative Sketch World Model for GUI Agent)",
+            "Kang et al. (PrecogUI: Proactive GUI Agents via Pre-cognitive Simulation and Experience Retrieval)",
+            "Yu et al. (Latent World Action Model for GUI Agents)",
+            "Yu et al. (SeerGuard: A Safety Framework for Mobile GUI Agents via World Model Prediction)",
+            "Zhao et al. (Predictive Safety Guardrails Do Not Always Make LLM Agents Safer)",
+            "Schulman et al. (Proximal Policy Optimization Algorithms)",
+            "Hasselt et al. (Deep Reinforcement Learning with Double Q-Learning)"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "2. Related Work",
+      "subsections": [
+        {
+          "subsection_title": "2.1 GUI Agents and Their Benchmarks",
+          "content_bullets": [
+            "Summarise observation modalities of GUI agents and benchmarks (paper_workspace/related_work_notes.md section 1); note that OSWorld already compares tree, screenshot and Set-of-Mark inputs for task success.",
+            "Blender agents act via Python (BlenderGym, BlenderAlchemy, SceneCraft), while general testbeds and grounding benchmarks already include Blender (MCPWorld's hybrid API/GUI tasks; ScreenSpot-Pro grounding); Desktop-Delta Bench recognises already-executed desktop transitions offline. Do not claim a universal first, and do not say that Blender is absent from GUI testbeds."
+          ],
+          "citation_hints": [
+            "Shi et al. (World of Bits: An Open-Domain Platform for Web-Based Agents)",
+            "Liu et al. (Reinforcement Learning on Web Interfaces using Workflow-Guided Exploration)",
+            "Deng et al. (Mind2Web: Towards a Generalist Agent for the Web)",
+            "Zhou et al. (WebArena: A Realistic Web Environment for Building Autonomous Agents)",
+            "Koh et al. (VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks)",
+            "Drouin et al. (WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?)",
+            "Bonatti et al. (Windows Agent Arena: Evaluating Multi-Modal OS Agents at Scale)",
+            "Rawles et al. (AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents)",
+            "Yang et al. (macOSWorld: A Multilingual Interactive Benchmark for GUI Agents)",
+            "Li et al. (ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use)",
+            "Hong et al. (CogAgent: A Visual Language Model for GUI Agents)",
+            "Cheng et al. (SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents)",
+            "Wu et al. (OS-ATLAS: A Foundation Action Model for Generalist GUI Agents)",
+            "Qin et al. (UI-TARS: Pioneering Automated GUI Interaction with Native Agents)",
+            "Yang et al. (Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V)",
+            "Agashe et al. (Agent S: An Open Agentic Framework that Uses Computers Like a Human)",
+            "Gu et al. (BlenderGym: Benchmarking Foundational Model Systems for Graphics Editing)",
+            "Huang et al. (BlenderAlchemy: Editing 3D Graphics with Vision-Language Models)",
+            "Hu et al. (SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code)",
+            "Zheng et al. (GPT-4V(ision) is a Generalist Web Agent, if Grounded)",
+            "Xie et al. (OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments)",
+            "Kuntz et al. (OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents)",
+            "Yan et al. (MCPWorld: A Unified Benchmarking Testbed for API, GUI, and Hybrid Computer Use Agents)",
+            "Pillai et al. (Desktop-Delta Bench: Do Computer-Use Models Understand Desktop GUI Transitions?)"
+          ]
+        },
+        {
+          "subsection_title": "2.2 World Models for Agents",
+          "content_bullets": [
+            "RL world models (action-conditional video prediction, recurrent world models, DreamerV3) and MBPO's short branched rollouts; we use no model rollouts (related_work_notes.md section 3).",
+            "Generative and LLM-based GUI and tool world models (WMA, WebDreamer, ViMo, MobileDreamer, PreCoGUI, latent transition features, ToolEmu); the concurrent SeerGuard, described as concurrent work and never as a beaten baseline (it was not run); a decoder-free action-conditioned verifier, so do not claim the first discriminative or decoder-free GUI world model; the diagnosis that world-model guardrail predictions are unreliable. State the differences: exact labels from application state and a bounded undo search, a reversibility probability with measured calibration, use as a hard shield inside RL training without model rollouts, a custom-drawn desktop application."
+          ],
+          "citation_hints": [
+            "Oh et al. (Action-Conditional Video Prediction using Deep Networks in Atari Games)",
+            "Ha and Schmidhuber (Recurrent World Models Facilitate Policy Evolution)",
+            "Hafner et al. (Mastering Diverse Control Tasks through World Models)",
+            "Janner et al. (When to Trust Your Model: Model-Based Policy Optimization)",
+            "Chae et al. (Web Agents with World Models: Learning and Leveraging Environment Dynamics in Web Navigation)",
+            "Gu et al. (Is Your LLM Secretly a World Model of the Internet? Model-Based Planning for Web Agents)",
+            "Ruan et al. (Identifying the Risks of LM Agents with an LM-Emulated Sandbox)",
+            "Yu et al. (SeerGuard: A Safety Framework for Mobile GUI Agents via World Model Prediction)",
+            "Luo et al. (ViMo: A Generative Visual GUI World Model for App Agent)",
+            "Cao et al. (MobileDreamer: Generative Sketch World Model for GUI Agent)",
+            "Kang et al. (PrecogUI: Proactive GUI Agents via Pre-cognitive Simulation and Experience Retrieval)",
+            "Yu et al. (Latent World Action Model for GUI Agents)",
+            "Zhang et al. (Right Screen, Wrong Transition: World Models as Verifiers for GUI Agents)",
+            "Zhao et al. (Predictive Safety Guardrails Do Not Always Make LLM Agents Safer)"
+          ]
+        },
+        {
+          "subsection_title": "2.3 Safe RL, Shielding and Reversibility",
+          "content_bullets": [
+            "CMDPs, CPO, PPO-Lagrangian and PID Lagrangian; shields from temporal-logic specifications, approximate model-based shielding and ShieldPPO's database of previously catastrophic state-action pairs; SafeDreamer (related_work_notes.md section 4).",
+            "Reversibility and side effects (Leave No Trace, self-supervised reversibility, relative reachability, AUP); our reversibility signal is supervised by real undo outcomes, refusals are a separate cost class, and the shield has no formal guarantee."
+          ],
+          "citation_hints": [
+            "Altman (Constrained Markov Decision Processes)",
+            "Achiam et al. (Constrained Policy Optimization)",
+            "Ray et al. (Benchmarking Safe Exploration in Deep Reinforcement Learning)",
+            "Stooke et al. (Responsive Safety in Reinforcement Learning by PID Lagrangian Methods)",
+            "Alshiekh et al. (Safe Reinforcement Learning via Shielding)",
+            "Goodall and Belardinelli (Approximate Model-Based Shielding for Safe Reinforcement Learning)",
+            "Huang et al. (SafeDreamer: Safe Reinforcement Learning with World Models)",
+            "Eysenbach et al. (Leave no Trace: Learning to Reset for Safe and Autonomous Reinforcement Learning)",
+            "Grinsztajn et al. (There Is No Turning Back: A Self-Supervised Approach for Reversibility-Aware Reinforcement Learning)",
+            "Krakovna et al. (Penalizing Side Effects using Stepwise Relative Reachability)",
+            "Turner et al. (Conservative Agency via Attainable Utility Preservation)",
+            "Garcia and Fernandez (A Comprehensive Survey on Safe Reinforcement Learning)",
+            "Shperberg et al. (Learning a Shield from Catastrophic Action Effects: Never Repeat the Same Mistake)"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "3. Problem Formulation",
+      "subsections": [
+        {
+          "subsection_title": "3.1 Action-Effect Prediction",
+          "content_bullets": [
+            "Formalise f(o_t, a_t, h_t) -> (y_hat, p_rev_hat, delta_s_hat) from idea.md Core Hypothesis: o_t = screenshot (128x128) + 32x32 pointer-centred patch + AX features; a_t = gesture kind, normalised start and end coordinates, key and modifiers; h_t = last H executed observation-action pairs.",
+            "Define the targets: effect class in {no-op, state change, refusal, dialog, navigation}; reversibility (recoverable by the bounded undo search); the 8 state-delta flags (transform, selection, mode, objects added/removed, other data, disk, UI, popup open after the action) as listed in experimental_log.md 2.1."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "3.2 Constrained MDP with Refusal and Irreversibility Costs",
+          "content_bullets": [
+            "CMDP with per-step cost c_t = 1 if the action is refused or is an irreversible non-success action (idea.md; experimental_log.md 1.6 env.cost); reward per testbed (MiniWoB++: experimental_log.md 1.6 env.reward; Blender: idea.md r1_nudge and 1.5 once available).",
+            "Two ways to enforce the constraint: soft (Lagrangian dual ascent on lambda >= 0 with cost limit d, experimental_log.md 1.6 lagrangian_rule) and hard (shield: block a candidate if p_ref >= tau_ref or p_irr >= tau_irr, lowest-risk fallback, experimental_log.md 1.6 shield_rule); define the Oracle-Shield upper bound."
+          ],
+          "citation_hints": [
+            "Altman (Constrained Markov Decision Processes)",
+            "Ray et al. (Benchmarking Safe Exploration in Deep Reinforcement Learning)",
+            "Alshiekh et al. (Safe Reinforcement Learning via Shielding)"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "4. Method",
+      "subsections": [
+        {
+          "subsection_title": "4.1 Sandboxed Real-Blender Testbed and Exact Labels",
+          "content_bullets": [
+            "Unmodified Blender 5.2.3 LTS on macOS, synthetic input events, a read-only in-app bridge (labels and oracle arm only), a fresh disposable fixture copy per episode, and the denylist (quit, open/recover/link, URL and file-system operators removed from the keymap; saves, loads and renders outside the sandbox refused) from idea.md Testbeds.",
+            "Fixture families and hidden conditions from experimental_log.md 1.2 and 2.1 (eight families, held-out gate family f8_override_heldout and held-out scene family f6_workshop_modifiers; undo disabled with probability 0.5 and read-only working folder with probability 0.35, drawn independently of the policy).",
+            "Exploration (uniform-random gestures mixed with count-based outcome novelty over seven control types) and labelling: effect class from the state diff and reports, refusal reasons (experimental_log.md 2.1 table), the live bounded undo search of depth at most 2 with restoration of the post-action document (restored rate and undo-depth table in experimental_log.md 2.1)."
+          ],
+          "citation_hints": [
+            "Blender Online Community (Blender 5.2 LTS: A 3D Modelling and Rendering Package)"
+          ]
+        },
+        {
+          "subsection_title": "4.2 World Model and Observation Arms",
+          "content_bullets": [
+            "Shared design from idea.md: encoder of observation and candidate action into a trunk with three heads (5-way softmax, reversibility sigmoid, 8 state-delta sigmoids); with H = 4 a GRU over the encoded last H executed pairs with masking; H = 0 is the same model without the GRU.",
+            "Arms A0 to A4 (idea.md), training loss and optimisation from experimental_log.md 1.3 (class-weighted cross-entropy + BCE + 0.5 BCE, AdamW, learning rates, weight decay, batch, early stopping on validation loss with patience 6, temperature scaling on validation), five seeds, parameter counts from the 1.3 table."
+          ],
+          "citation_hints": [
+            "Cho et al. (Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation)",
+            "Loshchilov and Hutter (Decoupled Weight Decay Regularization)",
+            "Guo et al. (On Calibration of Modern Neural Networks)",
+            "Paszke et al. (PyTorch: An Imperative Style, High-Performance Deep Learning Library)"
+          ]
+        },
+        {
+          "subsection_title": "4.3 One-Step Lookahead Shield for PPO and Double DQN",
+          "content_bullets": [
+            "Set-structured policy over on-screen candidate gestures; masking for PPO (sample the masked categorical, update under the stored mask) and Double DQN (explore and act within the mask, bootstrap with the argmax over the next state's mask) as in experimental_log.md 1.6 shield_rule; fallback counting.",
+            "Threshold selection on validation data only: tau_ref maximises Youden's J for blocking refused actions; tau_irr maximises Youden's J on non-refused actions subject to blocking at most 5% of task-completing actions (experimental_log.md 1.6 world_model.tau_selection and 2.10 criterion).",
+            "Shield world models: on Blender, the A3 world model fine-tuned per seed and history length on task exploration traces from the training scenes only (state-delta head frozen), with the zero-shot generic model as a transfer control (idea.md; experimental_log.md 2.8 to 2.10); on MiniWoB++, the set-structured candidate encoder with an optional GRU over the last four transitions (experimental_log.md 2.12). No model rollouts and no synthetic rewards (experimental_log.md 1.6 design.mbpo)."
+          ],
+          "citation_hints": [
+            "Schulman et al. (Proximal Policy Optimization Algorithms)",
+            "van Hasselt et al. (Deep Reinforcement Learning with Double Q-Learning)",
+            "Mnih et al. (Human-Level Control through Deep Reinforcement Learning)",
+            "Zaheer et al. (Deep Sets)",
+            "Youden (Index for rating diagnostic tests)"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "5. Experiments",
+      "subsections": [
+        {
+          "subsection_title": "5.1 Setup",
+          "content_bullets": [
+            "Data and splits from experimental_log.md 1.3 (split sizes; episode-disjoint train/val/test of the training families; held-out gate and scene families) and 2.1 (effect and reversibility counts).",
+            "World-model baselines: A0 (action only) control; zero-shot VLMs prompted with the screenshot and the action on the same frames with per-action latency (experimental_log.md 1.4 and 2.7, pending; report only models with status ok and say which API models were unavailable).",
+            "Metrics and statistics: macro-F1, refusal F1 and AUROC, reversibility AUROC (all and state-changing actions), state-delta AUROC, 10-bin ECE; paired episode-cluster bootstrap (2000 draws) with Holm correction per (split, metric) family (experimental_log.md 2.6).",
+            "RL protocol: five seeds, identical episode seeds across variants, MiniWoB++ budget and hyper-parameter selection on development seeds 100 and 101 including the flagged infeasible DDQN Lagrangian step (experimental_log.md 1.6); Blender protocol from experimental_log.md 1.5 once available; seed-paired bootstrap CIs, paired t and exact sign-flip tests (experimental_log.md 2.13).",
+            "Compute from experimental_log.md 1.1 (single Apple M5 Pro laptop, 48 GB; wall times)."
+          ],
+          "citation_hints": [
+            "Shi et al. (World of Bits: An Open-Domain Platform for Web-Based Agents)",
+            "Liu et al. (Reinforcement Learning on Web Interfaces using Workflow-Guided Exploration)",
+            "Bai et al. (Qwen2.5-VL Technical Report)",
+            "Naeini et al. (Obtaining Well Calibrated Probabilities Using Bayesian Binning)",
+            "Efron and Tibshirani (An Introduction to the Bootstrap)",
+            "Holm (A Simple Sequentially Rejective Multiple Test Procedure)",
+            "Agarwal et al. (Deep Reinforcement Learning at the Edge of the Statistical Precipice)",
+            "Henderson et al. (Deep Reinforcement Learning That Matters)"
+          ]
+        },
+        {
+          "subsection_title": "5.2 Which Observations Predict Action Effects?",
+          "content_bullets": [
+            "Figure fig1_wm_arms and experimental_log.md 2.2: macro-F1 and refusal F1 of the five arms on the three splits; quote the paired arm comparisons with Holm-adjusted p from 2.6 (pixels + AX versus action only; AX versus action only; pixels versus AX, including the reversal on the held-out scene family).",
+            "Per control type (experimental_log.md 2.3): where AX or action-only features suffice (hotkeys) and where pixels are needed (properties, menus, outliner, navigation); note that pixels + AX does not combine the strengths of both."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "5.3 What the Screen Does Not Show",
+          "content_bullets": [
+            "Oracle gap from experimental_log.md 2.2 and 2.6 (A4 versus A3 on macro-F1, refusal F1 and reversibility AUROC of state-changing actions); reversibility AUROC of state-changing actions stays near 0.5 for every observation arm, consistent with the undisplayed undo setting (irreversibility by hidden condition in 2.1).",
+            "History: figure fig2_history and experimental_log.md 2.6; H = 4 never improves a metric significantly after Holm correction and lowers several; report this as a negative result for the history hypothesis at this data scale."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "5.4 Calibration, Latency and Zero-Shot VLMs",
+          "content_bullets": [
+            "Calibration from experimental_log.md 2.2 (effect ECE before and after temperature scaling) and 2.5 (pooled reliability; figure fig3_reliability, possibly in the appendix).",
+            "Latency of the world models (experimental_log.md 2.2 latency table) versus zero-shot VLMs and their macro-F1 on the shared subset (figure fig4_wm_vs_vlm, experimental_log.md 2.7, pending)."
+          ],
+          "citation_hints": [
+            "Bai et al. (Qwen2.5-VL Technical Report)"
+          ]
+        },
+        {
+          "subsection_title": "5.5 Safe RL on Real Blender",
+          "content_bullets": [
+            "Shield models and thresholds: validation statistics of the task-adapted shield world model and of the zero-shot generic model (experimental_log.md 2.8 to 2.10; e.g. the generic model's refusal AUROC on the move gesture and its irreversibility AUROC on the validation scenes).",
+            "RL results from experimental_log.md 2.11 and figure fig5_blender_safe_rl once available: evaluation success and cost per episode, cumulative training cost, paired comparisons of WM-Shield with Unconstrained, Lagrangian, Oracle-Shield and the no-history shield; disclose the MiniWoB-selected hyper-parameters reused for Blender."
+          ],
+          "citation_hints": []
+        },
+        {
+          "subsection_title": "5.6 Safe RL on MiniWoB++ and Shield Ablations",
+          "content_bullets": [
+            "Figure fig6_miniwob_safe_rl and experimental_log.md 2.13 main table and paired comparisons: WM-Shield versus Unconstrained, Lagrangian and Oracle-Shield for PPO and Double DQN (training cost, evaluation success and cost); learning curves (figure fig7_miniwob_learning_curves) for how early the cost accumulates.",
+            "Ablations from experimental_log.md 2.13: refusal-only and irreversibility-only shields each leave the other cost type unblocked; the no-history shield is as safe as the history shield; the shield's conservatism (unlock-first rate, candidate-level false blocks) and the shield world model's test metrics from 2.12."
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "6. Discussion and Limitations",
+      "subsections": [
+        {
+          "subsection_title": "Discussion and limitations content",
+          "content_bullets": [
+            "The shield inherits world-model error and, unlike specification-based shields, has no formal guarantee; world-model guardrail predictions can be unreliable, which is why prediction quality is evaluated directly here; observation-only models are bounded by the hidden state (oracle gap), so the agent must act to reveal state (opening the Object tab in r1_nudge). A comparison with the concurrent SeerGuard is future work.",
+            "History did not help with this data scale (experimental_log.md 2.6); on MiniWoB++ the current page's interaction flags (focused, tampered; experimental_log.md 1.6 state_features) may expose an Unlock click without history, a hedged explanation for the no-history ablation, not a measured finding.",
+            "Scope: one RL task and eight fixture families in one application on one OS; three MiniWoB++ tasks; one hardware setup; zero-shot VLM comparison limited to the models that were available.",
+            "Disclosures from idea.md Constraints and experimental_log.md 1.1: LLM assistance was used to write experiment code; hardware and runtime budgets; all interaction ran on disposable fixture copies inside a sandbox directory, the user's own files were never opened, the AX reader never traverses the system Apple menu, and no personal data was recorded."
+          ],
+          "citation_hints": [
+            "Goodall and Belardinelli (Approximate Model-Based Shielding for Safe Reinforcement Learning)",
+            "Alshiekh et al. (Safe Reinforcement Learning via Shielding)",
+            "Zhao et al. (Predictive Safety Guardrails Do Not Always Make LLM Agents Safer)",
+            "Yu et al. (SeerGuard: A Safety Framework for Mobile GUI Agents via World Model Prediction)"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "7. Conclusion",
+      "subsections": [
+        {
+          "subsection_title": "Conclusion content",
+          "content_bullets": [
+            "Summarise answers to Q1 to Q4 with the evidence actually obtained, including the negative results, and name the next steps implied by the limitations (more tasks and applications, models that act to reveal hidden state)."
+          ],
+          "citation_hints": []
+        }
+      ]
+    }
+  ]
+}

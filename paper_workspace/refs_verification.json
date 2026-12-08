@@ -1,0 +1,3549 @@
+{
+ "generated_at": "2026-12-06T17:17:47+00:00",
+ "literature_cutoff": "2026-12",
+ "n_entries": 70,
+ "method": "Every entry was checked against live API responses (raw JSON/XML archived in the session scratchpad). Primary index: Semantic Scholar /paper/search/match; venue, pages and DOIs corroborated with Crossref (publisher records) and OpenAlex; arXiv API for preprints and author lists. Titles were checked with a Levenshtein ratio >= 90 against the API record and years against API years. Entries added on 2026-12-07 (keys with \"added\") were matched on Semantic Scholar /paper/search/match and the arXiv API, with Crossref/OpenAlex where a publisher record exists; venues of the method references were confirmed by the DBLP ids inside the Semantic Scholar records and by the arXiv author comments.",
+ "environment_notes": [
+  "SEMANTIC_SCHOLAR_API_KEY in paper-orchestra/.env is EMPTY, so all S2 calls used the public unauthenticated endpoint (no key was sent). The first 53-title batch succeeded; later S2 calls were rate-limited (HTTP 429), so three entries (SafeDreamer, SeerGuard, AMBS) rely on Crossref/OpenAlex/arXiv instead.",
+  "DBLP (dblp.org and both mirrors) returned an anti-bot challenge page (HTTP 202) to every API request and was not used.",
+  "No personal information was sent: generic User-Agent, no mailto parameters.",
+  "Query URLs are exact; no API key appears in any URL.",
+  "2026-12-07: all Semantic Scholar calls again used the public endpoint without a key and returned HTTP 200; no personal information was sent (generic User-Agent, no mailto)."
+ ],
+ "themes": {
+  "gui_agents": [
+   "cheng2024seeclick",
+   "wu2025osatlas",
+   "qin2025uitars",
+   "deng2023mind2web",
+   "zheng2024seeact",
+   "hong2024cogagent",
+   "yang2023setofmark",
+   "agashe2025agents"
+  ],
+  "gui_benchmarks": [
+   "shi2017miniwob",
+   "liu2018workflow",
+   "zhou2024webarena",
+   "koh2024visualwebarena",
+   "drouin2024workarena",
+   "xie2024osworld",
+   "kuntz2025osharm",
+   "bonatti2025windowsagentarena",
+   "rawles2025androidworld",
+   "yang2025macosworld",
+   "li2025screenspotpro",
+   "pillai2026desktopdelta",
+   "yan2025mcpworld"
+  ],
+  "blender_3d": [
+   "gu2025blendergym",
+   "huang2024blenderalchemy",
+   "hu2024scenecraft"
+  ],
+  "world_models": [
+   "ha2018world",
+   "oh2015action",
+   "hafner2025dreamerv3",
+   "huang2024safedreamer",
+   "chae2025wma",
+   "gu2024webdreamer",
+   "ruan2024toolemu",
+   "yu2026seerguard",
+   "luo2026vimo",
+   "cao2026mobiledreamer",
+   "kang2026precogui",
+   "yu2026latent",
+   "zhang2026rightscreen",
+   "zhao2026predictive"
+  ],
+  "safe_rl": [
+   "altman1999cmdp",
+   "achiam2017cpo",
+   "ray2019safetygym",
+   "stooke2020pid",
+   "alshiekh2018shielding",
+   "goodall2023approximate",
+   "eysenbach2018leave",
+   "grinsztajn2021reversibility",
+   "krakovna2019penalizing",
+   "turner2020conservative",
+   "garcia2015survey",
+   "shperberg2022learning"
+  ],
+  "rl_eval": [
+   "mnih2015dqn",
+   "vanhasselt2016ddqn",
+   "schulman2017ppo",
+   "janner2019mbpo",
+   "guo2017calibration",
+   "naeini2015obtaining",
+   "efron1993bootstrap",
+   "agarwal2021precipice",
+   "henderson2018matters"
+  ],
+  "cua_harms": [
+   "jones2026benign",
+   "bang2026lost"
+  ],
+  "methods": [
+   "cho2014gru",
+   "loshchilov2019adamw",
+   "paszke2019pytorch",
+   "zaheer2017deepsets",
+   "huang2022masking",
+   "bai2025qwen25vl",
+   "youden1950index",
+   "holm1979simple",
+   "blender2026"
+  ]
+ },
+ "entries": [
+  {
+   "key": "cheng2024seeclick",
+   "theme": "GUI / computer-use agents",
+   "bibtex_type": "inproceedings",
+   "title": "SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents",
+   "authors": [
+    "Kanzhi Cheng",
+    "Qiushi Sun",
+    "Yougang Chu",
+    "Fangzhi Xu",
+    "Yantao Li",
+    "Jianbing Zhang",
+    "Zhiyong Wu"
+   ],
+   "year": 2024,
+   "venue": "ACL 2024 (Long Papers)",
+   "ids": {
+    "doi": "10.18653/v1/2024.acl-long.505",
+    "arxiv": "2401.10935",
+    "s2_paperId": "f9b39a6a7e40986b46f7796f3a805d70d7e3931a",
+    "s2_corpusId": 267069082
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=SeeClick%3A+Harnessing+GUI+Grounding+for+Advanced+Visual+GUI+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:01+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=SeeClick%3A+Harnessing+GUI+Grounding+for+Advanced+Visual+GUI+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:02+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.18653/v1/2024.acl-long.505",
+     "retrieved_at": "2026-12-06T17:04:53+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=SeeClick%3A+Harnessing+GUI+Grounding+for+Advanced+Visual+GUI+Agents&rows=5",
+     "retrieved_at": "2026-12-06T16:55:34+00:00",
+     "confirms": "Crossref bibliographic search: DOI and publisher record"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:53+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Screenshot-only GUI agent built on GUI-grounding pre-training (also introduces the ScreenSpot grounding benchmark). Contrast: it learns where to click, whereas our model predicts what a click will do (effect class, state delta, reversibility).",
+   "pre_existing_key": false
+  },
+  {
+   "key": "wu2025osatlas",
+   "theme": "GUI / computer-use agents",
+   "bibtex_type": "inproceedings",
+   "title": "OS-ATLAS: A Foundation Action Model for Generalist GUI Agents",
+   "authors": [
+    "Zhiyong Wu",
+    "Zhenyu Wu",
+    "Fangzhi Xu",
+    "Yian Wang",
+    "Qiushi Sun",
+    "Chengyou Jia",
+    "Kanzhi Cheng",
+    "Zichen Ding",
+    "Liheng Chen",
+    "Paul Pu Liang",
+    "Yu Qiao"
+   ],
+   "year": 2025,
+   "venue": "ICLR 2025",
+   "ids": {
+    "arxiv": "2410.23218",
+    "s2_paperId": "9ceadd197cea2cd1b45e12983d528daf2b24efaa",
+    "s2_corpusId": 273696039
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=OS-ATLAS%3A+A+Foundation+Action+Model+for+Generalist+GUI+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:08+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=OS-ATLAS%3A+A+Foundation+Action+Model+for+Generalist+GUI+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:02+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2410.23218",
+     "retrieved_at": "2026-12-06T17:05:57+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:05:57+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Open foundation GUI action model trained on a large cross-platform (Windows, Linux, macOS, Android, web) grounding corpus. Positioning: scales grounding/action prediction; it outputs actions, not predicted consequences or hidden-state gates.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "qin2025uitars",
+   "theme": "GUI / computer-use agents",
+   "bibtex_type": "article",
+   "title": "UI-TARS: Pioneering Automated GUI Interaction with Native Agents",
+   "authors": [
+    "Yujia Qin",
+    "Yining Ye",
+    "Junjie Fang",
+    "Haoming Wang",
+    "Shihao Liang",
+    "Shizuo Tian",
+    "Junda Zhang",
+    "Jiahao Li",
+    "Yunxin Li",
+    "Shijue Huang",
+    "et al."
+   ],
+   "year": 2025,
+   "venue": "arXiv preprint (no peer-reviewed version found in S2/OpenAlex)",
+   "ids": {
+    "arxiv": "2501.12326",
+    "doi": "10.48550/arXiv.2501.12326",
+    "s2_paperId": "23c5d8fb6de30553efd1e38f796b40f2bff33453",
+    "s2_corpusId": 275788034
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=UI-TARS%3A+Pioneering+Automated+GUI+Interaction+with+Native+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:09+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=UI-TARS%3A+Pioneering+Automated+GUI+Interaction+with+Native+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:02+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2501.12326",
+     "retrieved_at": "2026-12-06T16:59:09+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:59:09+00:00",
+   "title_match_ratio": 100,
+   "relevance": "End-to-end native GUI agent that perceives only screenshots and emits keyboard/mouse actions, strong on OSWorld and AndroidWorld. Contrast: a reactive pixel policy with no explicit model of action effects or reversibility, which is the gap our world model and shield target.",
+   "pre_existing_key": false,
+   "notes": "35 authors; first 10 listed per arXiv API, then 'and others' (allowed for >10 authors)."
+  },
+  {
+   "key": "deng2023mind2web",
+   "theme": "GUI / computer-use agents",
+   "bibtex_type": "inproceedings",
+   "title": "Mind2Web: Towards a Generalist Agent for the Web",
+   "authors": [
+    "Xiang Deng",
+    "Yu Gu",
+    "Boyuan Zheng",
+    "Shijie Chen",
+    "Sam Stevens",
+    "Boshi Wang",
+    "Huan Sun",
+    "Yu Su"
+   ],
+   "year": 2023,
+   "venue": "NeurIPS 2023 (Advances in Neural Information Processing Systems 36)",
+   "ids": {
+    "doi": "10.52202/075280-1220",
+    "arxiv": "2306.06070",
+    "s2_paperId": "58f8925a8b87054ad0635a6398a7fe24935b1604",
+    "s2_corpusId": 259129428
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Mind2Web%3A+Towards+a+Generalist+Agent+for+the+Web&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:10+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Mind2Web%3A+Towards+a+Generalist+Agent+for+the+Web&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:03+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.52202/075280-1220",
+     "retrieved_at": "2026-12-06T17:04:51+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:51+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Offline dataset of 2,000+ crowdsourced tasks on 137 real websites for generalist web agents. Positioning: supervision is demonstrated action sequences (imitation); we instead label the effects of arbitrary actions from an application oracle.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "zheng2024seeact",
+   "theme": "GUI / computer-use agents",
+   "bibtex_type": "inproceedings",
+   "title": "GPT-4V(ision) is a Generalist Web Agent, if Grounded",
+   "authors": [
+    "Boyuan Zheng",
+    "Boyu Gou",
+    "Jihyung Kil",
+    "Huan Sun",
+    "Yu Su"
+   ],
+   "year": 2024,
+   "venue": "ICML 2024",
+   "ids": {
+    "arxiv": "2401.01614",
+    "s2_paperId": "c844694387a89a477e7a8bbf918171cdc3b85672",
+    "s2_corpusId": 266741821
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=GPT-4V%28ision%29+is+a+Generalist+Web+Agent%2C+if+Grounded&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:17+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=GPT-4V%28ision%29+is+a+Generalist+Web+Agent%2C+if+Grounded&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:03+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:03+00:00",
+   "title_match_ratio": 100,
+   "relevance": "SeeAct: LMM web agent evaluated offline on Mind2Web and online on live websites; grounding plans to page elements is the main bottleneck. Positioning: studies how to ground actions across pixels and page structure; we ask which modality suffices to predict an action's consequences.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "hong2024cogagent",
+   "theme": "GUI / computer-use agents",
+   "bibtex_type": "inproceedings",
+   "title": "CogAgent: A Visual Language Model for GUI Agents",
+   "authors": [
+    "Wenyi Hong",
+    "Weihan Wang",
+    "Qingsong Lv",
+    "Jiazheng Xu",
+    "Wenmeng Yu",
+    "Junhui Ji",
+    "Yan Wang",
+    "Zihan Wang",
+    "Yuxiao Dong",
+    "Ming Ding",
+    "Jie Tang"
+   ],
+   "year": 2024,
+   "venue": "CVPR 2024",
+   "ids": {
+    "doi": "10.1109/CVPR52733.2024.01354",
+    "arxiv": "2312.08914",
+    "s2_paperId": "e50583008fe4ec049e42fdc01727ce98f6d86a35",
+    "s2_corpusId": 266210390
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=CogAgent%3A+A+Visual+Language+Model+for+GUI+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:23+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=CogAgent%3A+A+Visual+Language+Model+for+GUI+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:04+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1109/CVPR52733.2024.01354",
+     "retrieved_at": "2026-12-06T16:55:16+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2312.08914",
+     "retrieved_at": "2026-12-06T17:04:59+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:59+00:00",
+   "title_match_ratio": 100,
+   "relevance": "18B-parameter VLM specialised for GUI understanding and navigation with high-resolution (1120x1120) input. Positioning: high-resolution pixel perception for acting; our pixel arm is a small task-specific encoder trained to predict effects, not actions.",
+   "pre_existing_key": false,
+   "notes": "Author list follows the CVPR/IEEE publisher record (Crossref and OpenAlex: 11 authors); the arXiv version and S2 list 14 (adding Yuxuan Zhang, Juanzi Li, Bin Xu)."
+  },
+  {
+   "key": "yang2023setofmark",
+   "theme": "GUI / computer-use agents",
+   "bibtex_type": "article",
+   "title": "Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V",
+   "authors": [
+    "Jianwei Yang",
+    "Hao Zhang",
+    "Feng Li",
+    "Xueyan Zou",
+    "Chunyuan Li",
+    "Jianfeng Gao"
+   ],
+   "year": 2023,
+   "venue": "arXiv preprint",
+   "ids": {
+    "arxiv": "2310.11441",
+    "doi": "10.48550/arXiv.2310.11441",
+    "s2_paperId": "7451d756118628474dc022813eb952a21d34c5f6",
+    "s2_corpusId": 266149987
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2310.11441?fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:56:25+00:00",
+     "confirms": "S2 /paper/ARXIV:2310.11441: title, year, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Set-of-Mark+Prompting+Unleashes+Extraordinary+Visual+Grounding+in+GPT-4V&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:04+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2310.11441",
+     "retrieved_at": "2026-12-06T16:59:13+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:59:13+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Visual prompting that overlays numbered marks on segmented regions so GPT-4V can ground its answers; used as an observation format by GUI agents (e.g., OSWorld's SoM setting). Positioning: an intermediate representation between raw pixels and the accessibility tree, relevant to our modality arms.",
+   "pre_existing_key": false,
+   "notes": "S2 title-match returned an unrelated record ('Overleaf Example'); resolved by S2 lookup by arXiv ID."
+  },
+  {
+   "key": "agashe2025agents",
+   "theme": "GUI / computer-use agents",
+   "bibtex_type": "inproceedings",
+   "title": "Agent S: An Open Agentic Framework that Uses Computers Like a Human",
+   "authors": [
+    "Saaket Agashe",
+    "Jiuzhou Han",
+    "Shuyu Gan",
+    "Jiachen Yang",
+    "Ang Li",
+    "Xin Eric Wang"
+   ],
+   "year": 2025,
+   "venue": "ICLR 2025",
+   "ids": {
+    "arxiv": "2410.08164",
+    "s2_paperId": "5e6799c927dd3ed46b338801da12115b8236746e",
+    "s2_corpusId": 273233533
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Agent+S%3A+An+Open+Agentic+Framework+that+Uses+Computers+Like+a+Human&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:41+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Agent+S%3A+An+Open+Agentic+Framework+that+Uses+Computers+Like+a+Human&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:05+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2410.08164",
+     "retrieved_at": "2026-12-06T17:06:03+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:06:03+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Open agentic framework with experience-augmented hierarchical planning and an Agent-Computer Interface, evaluated on OSWorld. Positioning: improves planning of an LLM agent; it has no learned action-consequence model or explicit safety constraint.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "shi2017miniwob",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "World of Bits: An Open-Domain Platform for Web-Based Agents",
+   "authors": [
+    "Tianlin Shi",
+    "Andrej Karpathy",
+    "Linxi Fan",
+    "Jonathan Hernandez",
+    "Percy Liang"
+   ],
+   "year": 2017,
+   "venue": "ICML 2017",
+   "ids": {
+    "s2_paperId": "298a55ddc9777e39c5bad92a750827e1cae98ac1",
+    "s2_corpusId": 34953552
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=World+of+Bits%3A+An+Open-Domain+Platform+for+Web-Based+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:40+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=World+of+Bits%3A+An+Open-Domain+Platform+for+Web-Based+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:00+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "publisher page (PMLR, ICML 2017)",
+     "query_url": "https://proceedings.mlr.press/v70/shi17a.html",
+     "retrieved_at": "2026-12-07T20:09:24+00:00",
+     "confirms": "title, authors, pages 3135-3144, abstract (no index stores the abstract)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:00+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Introduces World of Bits and the MiniWoB suite of web-interaction tasks for RL agents. Method we use: MiniWoB(++) is our fast RL and ablation testbed.",
+   "pre_existing_key": true,
+   "notes": "Existing key; metadata confirmed (pages 3135--3144 per OpenAlex)."
+  },
+  {
+   "key": "liu2018workflow",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "Reinforcement Learning on Web Interfaces using Workflow-Guided Exploration",
+   "authors": [
+    "Evan Zheran Liu",
+    "Kelvin Guu",
+    "Panupong Pasupat",
+    "Tianlin Shi",
+    "Percy Liang"
+   ],
+   "year": 2018,
+   "venue": "ICLR 2018",
+   "ids": {
+    "arxiv": "1802.08802",
+    "s2_paperId": "bde33decb6279e3bd9ffa37928b2eb89418cc614",
+    "s2_corpusId": 3530344
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Reinforcement+Learning+on+Web+Interfaces+using+Workflow-Guided+Exploration&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:41+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Reinforcement+Learning+on+Web+Interfaces+using+Workflow-Guided+Exploration&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:00+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.1802.08802",
+     "retrieved_at": "2026-12-06T17:05:29+00:00",
+     "confirms": "OpenAlex /works/doi: published venue, locations, authors"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:05:29+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Workflow-guided exploration from demonstrations for sparse-reward web RL; introduces MiniWoB++. Method we use: MiniWoB++ environment; contrast: they constrain exploration with demonstration workflows, we constrain it with a learned consequence model.",
+   "pre_existing_key": true,
+   "notes": "Existing key; unchanged."
+  },
+  {
+   "key": "zhou2024webarena",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+   "authors": [
+    "Shuyan Zhou",
+    "Frank F. Xu",
+    "Hao Zhu",
+    "Xuhui Zhou",
+    "Robert Lo",
+    "Abishek Sridhar",
+    "Xianyi Cheng",
+    "Tianyue Ou",
+    "Yonatan Bisk",
+    "Daniel Fried",
+    "Uri Alon",
+    "Graham Neubig"
+   ],
+   "year": 2024,
+   "venue": "ICLR 2024",
+   "ids": {
+    "arxiv": "2307.13854",
+    "s2_paperId": "e41482f4ee984f17382f6cdd900df094d928be06",
+    "s2_corpusId": 260164780
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=WebArena%3A+A+Realistic+Web+Environment+for+Building+Autonomous+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:45+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=WebArena%3A+A+Realistic+Web+Environment+for+Building+Autonomous+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:06+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2307.13854",
+     "retrieved_at": "2026-12-06T17:06:00+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:06:00+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Realistic, reproducible self-hosted web environment (e-commerce, forums, code hosting, CMS) evaluated by functional correctness. Positioning: end-task success benchmark; we label every action's effect from exact application state.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "koh2024visualwebarena",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+   "authors": [
+    "Jing Yu Koh",
+    "Robert Lo",
+    "Lawrence Jang",
+    "Vikram Duvvur",
+    "Ming Chong Lim",
+    "Po-Yu Huang",
+    "Graham Neubig",
+    "Shuyan Zhou",
+    "Russ Salakhutdinov",
+    "Daniel Fried"
+   ],
+   "year": 2024,
+   "venue": "ACL 2024 (Long Papers)",
+   "ids": {
+    "doi": "10.18653/v1/2024.acl-long.50",
+    "arxiv": "2401.13649",
+    "s2_paperId": "f554b22d2ccf786a6d61d5858f43024ba9115e15",
+    "s2_corpusId": 267199749
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=VisualWebArena%3A+Evaluating+Multimodal+Agents+on+Realistic+Visual+Web+Tasks&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:46+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=VisualWebArena%3A+Evaluating+Multimodal+Agents+on+Realistic+Visual+Web+Tasks&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:07+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.18653/v1/2024.acl-long.50",
+     "retrieved_at": "2026-12-06T17:04:52+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=VisualWebArena%3A+Evaluating+Multimodal+Agents+on+Realistic+Visual+Web+Tasks&rows=5",
+     "retrieved_at": "2026-12-06T16:55:40+00:00",
+     "confirms": "Crossref bibliographic search: DOI and publisher record"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:52+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Visually grounded web tasks showing text-only agents miss information that pixels carry. Positioning: evidence that pixels matter for task success; we measure when the tree suffices vs. pixels for predicting action effects, per control type.",
+   "pre_existing_key": false,
+   "notes": "Fifth author spelled 'Ming Chong Lim' (S2); Crossref gives 'Ming Lim'."
+  },
+  {
+   "key": "drouin2024workarena",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+   "authors": [
+    "Alexandre Drouin",
+    "Maxime Gasse",
+    "Massimo Caccia",
+    "Issam H. Laradji",
+    "Manuel Del Verme",
+    "Tom Marty",
+    "Léo Boisvert",
+    "Megh Thakkar",
+    "Quentin Cappart",
+    "David Vazquez",
+    "Nicolas Chapados",
+    "Alexandre Lacoste"
+   ],
+   "year": 2024,
+   "venue": "ICML 2024",
+   "ids": {
+    "arxiv": "2403.07718",
+    "s2_paperId": "fa96417f8766568ba570088513940bbf14e3b356",
+    "s2_corpusId": 268363855
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=WorkArena%3A+How+Capable+Are+Web+Agents+at+Solving+Common+Knowledge+Work+Tasks%3F&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:47+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=WorkArena%3A+How+Capable+Are+Web+Agents+at+Solving+Common+Knowledge+Work+Tasks%3F&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:07+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2403.07718",
+     "retrieved_at": "2026-12-06T17:05:50+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:05:50+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Enterprise (ServiceNow) knowledge-work web tasks plus the BrowserGym environment with multimodal observations. Positioning: task-success evaluation of LLM agents; no per-action consequence or reversibility labels.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "xie2024osworld",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+   "authors": [
+    "Tianbao Xie",
+    "Danyang Zhang",
+    "Jixuan Chen",
+    "Xiaochuan Li",
+    "Siheng Zhao",
+    "Ruisheng Cao",
+    "Toh Jing Hua",
+    "Zhoujun Cheng",
+    "Dongchan Shin",
+    "Fangyu Lei",
+    "Yitao Liu",
+    "Yiheng Xu",
+    "Shuyan Zhou",
+    "Silvio Savarese",
+    "Caiming Xiong",
+    "Victor Zhong",
+    "Tao Yu"
+   ],
+   "year": 2024,
+   "venue": "NeurIPS 2024 (Advances in Neural Information Processing Systems 37)",
+   "ids": {
+    "doi": "10.52202/079017-1650",
+    "arxiv": "2404.07972",
+    "s2_paperId": "ff3e4f7c2481fb6df539f02be5945235101cbc19",
+    "s2_corpusId": 269042918
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=OSWorld%3A+Benchmarking+Multimodal+Agents+for+Open-Ended+Tasks+in+Real+Computer+Environments&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:04+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=OSWorld%3A+Benchmarking+Multimodal+Agents+for+Open-Ended+Tasks+in+Real+Computer+Environments&per-page=5",
+     "retrieved_at": "2026-12-06T16:54:57+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.52202/079017-1650",
+     "retrieved_at": "2026-12-06T17:04:50+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:50+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Real-computer benchmark (369 tasks, Ubuntu/Windows/macOS) with execution-based checkers; its baselines already compare accessibility-tree, screenshot, screenshot+tree and Set-of-Mark inputs for task success. Positioning: we compare the same modalities for predicting action consequences, not for end-task success.",
+   "pre_existing_key": true,
+   "notes": "Existing key; added volume/pages/DOI from Crossref. The modality comparison was checked in the paper's full text (arXiv HTML, Sec. 4.1)."
+  },
+  {
+   "key": "kuntz2025osharm",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+   "authors": [
+    "Thomas Kuntz",
+    "Agatha Duzan",
+    "Hao Zhao",
+    "Francesco Croce",
+    "Zico Kolter",
+    "Nicolas Flammarion",
+    "Maksym Andriushchenko"
+   ],
+   "year": 2025,
+   "venue": "NeurIPS 2025 (Advances in Neural Information Processing Systems 38)",
+   "ids": {
+    "doi": "10.52202/085713-1502",
+    "arxiv": "2506.14866",
+    "s2_paperId": "402dcb96467b49a524a6771918a0d3b96c49ba1e",
+    "s2_corpusId": 279447967
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=OS-Harm%3A+A+Benchmark+for+Measuring+Safety+of+Computer+Use+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:08+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=OS-Harm%3A+A+Benchmark+for+Measuring+Safety+of+Computer+Use+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:54:59+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.52202/085713-1502",
+     "retrieved_at": "2026-12-06T17:04:51+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:51+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Safety benchmark of 150 OSWorld-based tasks (misuse, prompt injection, model misbehaviour) scored by an automated LLM judge. Contrast: LLM-judged, task-level harm vs. our exact, per-action refusal/irreversibility labels.",
+   "pre_existing_key": true,
+   "notes": "Existing key; metadata FIXED from arXiv preprint to the published NeurIPS 2025 version. The LLM-judge evaluation was confirmed in the full text (arXiv HTML, Sec. 3.3)."
+  },
+  {
+   "key": "bonatti2025windowsagentarena",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "Windows Agent Arena: Evaluating Multi-Modal OS Agents at Scale",
+   "authors": [
+    "Rogerio Bonatti",
+    "Dan Zhao",
+    "Francesco Bonacci",
+    "Dillon Dupont",
+    "Sara Abdali",
+    "Yinheng Li",
+    "Yadong Lu",
+    "Justin Wagle",
+    "Kazuhito Koishida",
+    "Arthur Bucker",
+    "Lawrence Jang",
+    "Zack Hui"
+   ],
+   "year": 2025,
+   "venue": "ICML 2025",
+   "ids": {
+    "arxiv": "2409.08264",
+    "s2_paperId": "39c5b07079e3b92aca9629d7cce694f276b9d9c6",
+    "s2_corpusId": 272600411
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Windows+Agent+Arena%3A+Evaluating+Multi-Modal+OS+Agents+at+Scale&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:49+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Windows+Agent+Arena%3A+Evaluating+Multi-Modal+OS+Agents+at+Scale&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:07+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2409.08264",
+     "retrieved_at": "2026-12-06T17:04:56+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:56+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Windows OS benchmark (150+ tasks) adapting the OSWorld framework with scalable parallel evaluation. Positioning: desktop task-success evaluation without action-effect or reversibility modelling.",
+   "pre_existing_key": false,
+   "notes": "Last author 'Zack Hui' per arXiv and OpenAlex (S2 shows 'Zheng Hui')."
+  },
+  {
+   "key": "rawles2025androidworld",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents",
+   "authors": [
+    "Christopher Rawles",
+    "Sarah Clinckemaillie",
+    "Yifan Chang",
+    "Jonathan Waltz",
+    "Gabrielle Lau",
+    "Marybeth Fair",
+    "Alice Li",
+    "William Bishop",
+    "Wei Li",
+    "Folawiyo Campbell-Ajala",
+    "Daniel Toyama",
+    "Robert Berry",
+    "Divya Tyamagundlu",
+    "Timothy Lillicrap",
+    "Oriana Riva"
+   ],
+   "year": 2025,
+   "venue": "ICLR 2025",
+   "ids": {
+    "arxiv": "2405.14573",
+    "s2_paperId": "d1b2eaf7aaebbd3d847272da04be180e35c7b68b",
+    "s2_corpusId": 269982433
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=AndroidWorld%3A+A+Dynamic+Benchmarking+Environment+for+Autonomous+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:50+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=AndroidWorld%3A+A+Dynamic+Benchmarking+Environment+for+Autonomous+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:08+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2405.14573",
+     "retrieved_at": "2026-12-06T17:05:53+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:05:53+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Android environment with 116 parameterised tasks over 20 apps whose success checks inspect device system state programmatically. Positioning: closest benchmark to our oracle idea, but state inspection is used for end-of-task reward, not per-action effect/reversibility labels.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "yang2025macosworld",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "macOSWorld: A Multilingual Interactive Benchmark for GUI Agents",
+   "authors": [
+    "Pei Yang",
+    "Hai Ci",
+    "Mike Zheng Shou"
+   ],
+   "year": 2025,
+   "venue": "NeurIPS 2025 (Advances in Neural Information Processing Systems 38)",
+   "ids": {
+    "doi": "10.52202/085713-4468",
+    "arxiv": "2506.04135",
+    "s2_paperId": "66d5f32b0a3ee6f619369f72c572da9046df21d2",
+    "s2_corpusId": 279154472
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=macOSWorld%3A+A+Multilingual+Interactive+Benchmark+for+GUI+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:51+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=macOSWorld%3A+A+Multilingual+Interactive+Benchmark+for+GUI+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:08+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.52202/085713-4468",
+     "retrieved_at": "2026-12-06T17:04:52+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:52+00:00",
+   "title_match_ratio": 100,
+   "relevance": "First interactive macOS GUI-agent benchmark (202 multilingual tasks, 30 apps) with a deception-attack safety subset. Positioning: the macOS agent-evaluation context for our work; it measures task success and safety under deception, not action consequences.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "li2025screenspotpro",
+   "theme": "GUI agent benchmarks and environments",
+   "bibtex_type": "inproceedings",
+   "title": "ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use",
+   "authors": [
+    "Kaixin Li",
+    "Ziyang Meng",
+    "Hongzhan Lin",
+    "Ziyang Luo",
+    "Yuchen Tian",
+    "Jing Ma",
+    "Zhiyong Huang",
+    "Tat-Seng Chua"
+   ],
+   "year": 2025,
+   "venue": "ACM MM 2025",
+   "ids": {
+    "doi": "10.1145/3746027.3755688",
+    "arxiv": "2504.07981",
+    "s2_paperId": "df7b286e53d66c6881966b5e6904f7fa5e6d774b",
+    "s2_corpusId": 277740982
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=ScreenSpot-Pro%3A+GUI+Grounding+for+Professional+High-Resolution+Computer+Use&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:52+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=ScreenSpot-Pro%3A+GUI+Grounding+for+Professional+High-Resolution+Computer+Use&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:08+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1145/3746027.3755688",
+     "retrieved_at": "2026-12-06T16:55:17+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:17+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Grounding benchmark of expert-annotated high-resolution screenshots from 23 professional applications; its Creative category includes Blender (also Photoshop, Premiere, DaVinci Resolve), and the best model reaches only 18.9%. Positioning: professional/creative UIs are hard even to locate from pixels; we go further and predict what interacting with them does.",
+   "pre_existing_key": false,
+   "notes": "Blender's inclusion was checked in the paper's full text (arXiv HTML, app table), not just the abstract."
+  },
+  {
+   "key": "gu2025blendergym",
+   "theme": "Agents for Blender / 3D and professional creative software",
+   "bibtex_type": "inproceedings",
+   "title": "BlenderGym: Benchmarking Foundational Model Systems for Graphics Editing",
+   "authors": [
+    "Yunqi Gu",
+    "Ian Huang",
+    "Jihyeon Je",
+    "Guandao Yang",
+    "Leonidas Guibas"
+   ],
+   "year": 2025,
+   "venue": "CVPR 2025",
+   "ids": {
+    "doi": "10.1109/CVPR52734.2025.01731",
+    "arxiv": "2504.01786",
+    "s2_paperId": "4ebee7a7e144ff14d1f6643447a81fa02bc7b658",
+    "s2_corpusId": 277501846
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=BlenderGym%3A+Benchmarking+Foundational+Model+Systems+for+Graphics+Editing&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:59+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=BlenderGym%3A+Benchmarking+Foundational+Model+Systems+for+Graphics+Editing&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:09+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1109/CVPR52734.2025.01731",
+     "retrieved_at": "2026-12-06T16:55:17+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:17+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Benchmark for VLM systems on 3D graphics editing in Blender via code-based 3D reconstruction tasks. Contrast: agents edit through Blender's Python API; we act through Blender's custom-drawn GUI, where accessibility APIs expose little.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "huang2024blenderalchemy",
+   "theme": "Agents for Blender / 3D and professional creative software",
+   "bibtex_type": "inproceedings",
+   "title": "BlenderAlchemy: Editing 3D Graphics with Vision-Language Models",
+   "authors": [
+    "Ian Huang",
+    "Guandao Yang",
+    "Leonidas Guibas"
+   ],
+   "year": 2024,
+   "venue": "ECCV 2024 (LNCS)",
+   "ids": {
+    "doi": "10.1007/978-3-031-73024-5_18",
+    "arxiv": "2404.17672",
+    "s2_paperId": "afe6b5ba9ea1f1a45d3873ac27251ed65f20e0f1",
+    "s2_corpusId": 269448697
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=BlenderAlchemy%3A+Editing+3D+Graphics+with+Vision-Language+Models&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:00+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=BlenderAlchemy%3A+Editing+3D+Graphics+with+Vision-Language+Models&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:09+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1007/978-3-031-73024-5_18",
+     "retrieved_at": "2026-12-06T17:04:54+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=BlenderAlchemy%3A+Editing+3D+Graphics+with+Vision-Language+Models&rows=5",
+     "retrieved_at": "2026-12-06T16:55:28+00:00",
+     "confirms": "Crossref bibliographic search: DOI and publisher record"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:54+00:00",
+   "title_match_ratio": 100,
+   "relevance": "A VLM edit generator and a VLM visual state evaluator iteratively refine a Blender Python program (materials, geometry, lighting), aided by imagined reference images. Contrast: program-level edits whose outcomes are judged by a VLM, versus our GUI-level clicks whose outcomes are read from an application oracle.",
+   "pre_existing_key": false,
+   "notes": "Program-level (Python) editing confirmed in the full text (arXiv HTML); the abstract alone only says 'Blender editing sequences'."
+  },
+  {
+   "key": "hu2024scenecraft",
+   "theme": "Agents for Blender / 3D and professional creative software",
+   "bibtex_type": "inproceedings",
+   "title": "SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code",
+   "authors": [
+    "Ziniu Hu",
+    "Ahmet Iscen",
+    "Aashi Jain",
+    "Thomas Kipf",
+    "Yisong Yue",
+    "David A. Ross",
+    "Cordelia Schmid",
+    "Alireza Fathi"
+   ],
+   "year": 2024,
+   "venue": "ICML 2024",
+   "ids": {
+    "arxiv": "2403.01248",
+    "s2_paperId": "ecd3091debcd2f393379508df70bceb94db0be3b",
+    "s2_corpusId": 268230898
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=SceneCraft%3A+An+LLM+Agent+for+Synthesizing+3D+Scenes+as+Blender+Code&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:06+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=SceneCraft%3A+An+LLM+Agent+for+Synthesizing+3D+Scenes+as+Blender+Code&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:10+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:10+00:00",
+   "title_match_ratio": 100,
+   "relevance": "LLM agent that writes Blender Python scripts from text and refines them with VLM feedback on renders. Contrast: Blender as a scripting target rather than a GUI; no per-action effect or reversibility prediction.",
+   "pre_existing_key": false,
+   "notes": "Title as indexed by S2/OpenAlex ('3D Scene', singular)."
+  },
+  {
+   "key": "ha2018world",
+   "theme": "World models (RL, web/GUI agents, LM-emulated sandboxes)",
+   "bibtex_type": "inproceedings",
+   "title": "Recurrent World Models Facilitate Policy Evolution",
+   "authors": [
+    "David Ha",
+    "Jürgen Schmidhuber"
+   ],
+   "year": 2018,
+   "venue": "NeurIPS 2018",
+   "ids": {
+    "arxiv": "1809.01999",
+    "s2_paperId": "41cca0b0a27ba363ca56e7033569aeb1922b0ac9",
+    "s2_corpusId": 52171619
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Recurrent+World+Models+Facilitate+Policy+Evolution&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:07+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Recurrent+World+Models+Facilitate+Policy+Evolution&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:10+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=World+Models&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:09+00:00",
+     "confirms": "S2 match for the arXiv 'World Models' (1803.10122) version"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:10+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Generative recurrent world model learned unsupervised, with compact policies trained on its features and inside its own dream; this is the peer-reviewed version of 'World Models' (arXiv:1803.10122). Positioning: foundational learned world model; ours is a discriminative action-conditioned predictor of effect class, state delta and reversibility, not a pixel generator.",
+   "pre_existing_key": false,
+   "notes": "User asked for Ha & Schmidhuber 'World Models'; the NeurIPS 2018 version is cited per the prefer-peer-reviewed rule."
+  },
+  {
+   "key": "oh2015action",
+   "theme": "World models (RL, web/GUI agents, LM-emulated sandboxes)",
+   "bibtex_type": "inproceedings",
+   "title": "Action-Conditional Video Prediction using Deep Networks in Atari Games",
+   "authors": [
+    "Junhyuk Oh",
+    "Xiaoxiao Guo",
+    "Honglak Lee",
+    "Richard L. Lewis",
+    "Satinder Singh"
+   ],
+   "year": 2015,
+   "venue": "NeurIPS 2015",
+   "ids": {
+    "arxiv": "1507.08750",
+    "s2_paperId": "e4257bc131c36504a04382290cbc27ca8bb27813",
+    "s2_corpusId": 3147510
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Action-Conditional+Video+Prediction+using+Deep+Networks+in+Atari+Games&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:15+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Action-Conditional+Video+Prediction+using+Deep+Networks+in+Atari+Games&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:12+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:12+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Predicts future Atari frames conditioned on actions. Positioning: early action-conditioned dynamics from pixels; we predict structured effect classes and reversibility of GUI clicks instead of future frames.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "hafner2025dreamerv3",
+   "theme": "World models (RL, web/GUI agents, LM-emulated sandboxes)",
+   "bibtex_type": "article",
+   "title": "Mastering Diverse Control Tasks through World Models",
+   "authors": [
+    "Danijar Hafner",
+    "Jurgis Pasukonis",
+    "Jimmy Ba",
+    "Timothy Lillicrap"
+   ],
+   "year": 2025,
+   "venue": "Nature 640(8059), 2025",
+   "ids": {
+    "doi": "10.1038/s41586-025-08744-2",
+    "arxiv": "2301.04104",
+    "s2_paperId": "32720f16a4433ac6bb33a0f7d32bffb3cdda053e",
+    "s2_corpusId": 277508993
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Mastering+diverse+control+tasks+through+world+models&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:16+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Mastering+diverse+control+tasks+through+world+models&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:13+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1038/s41586-025-08744-2",
+     "retrieved_at": "2026-12-06T16:55:18+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    },
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Mastering+Diverse+Domains+through+World+Models&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:18+00:00",
+     "confirms": "S2 match for the arXiv version 'Mastering Diverse Domains through World Models'"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:18+00:00",
+   "title_match_ratio": 100,
+   "relevance": "DreamerV3: learns a world model and improves behaviour by imagination across 150+ tasks with a single configuration. Positioning: state-of-the-art model-based RL; we use our world model only for short MBPO-style rollouts and shielding, not full imagination training.",
+   "pre_existing_key": false,
+   "notes": "Published version of arXiv:2301.04104 (different title)."
+  },
+  {
+   "key": "huang2024safedreamer",
+   "theme": "World models (RL, web/GUI agents, LM-emulated sandboxes)",
+   "bibtex_type": "inproceedings",
+   "title": "SafeDreamer: Safe Reinforcement Learning with World Models",
+   "authors": [
+    "Weidong Huang",
+    "Jiaming Ji",
+    "Chunhe Xia",
+    "Borong Zhang",
+    "Yaodong Yang"
+   ],
+   "year": 2024,
+   "venue": "ICLR 2024",
+   "ids": {
+    "arxiv": "2307.07176"
+   },
+   "verified_via": [
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2307.07176",
+     "retrieved_at": "2026-12-06T16:59:16+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments (comment: 'ICLR 2024')"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Safe+DreamerV3%3A+Safe+Reinforcement+Learning+with+World+Models&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:14+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:59:16+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Integrates Lagrangian methods into Dreamer's world-model planning and reaches near-zero cost on Safety-Gymnasium, including vision-only tasks. Close prior work: world models for safe RL already exist; our difference is a real GUI domain with exact oracle labels and a hard-shield vs. Lagrangian comparison.",
+   "pre_existing_key": false,
+   "notes": "S2 title-match 404 (queried with the wrong title 'Safe DreamerV3'); later S2 ID lookups were rate-limited (no API key). Verified via arXiv + OpenAlex."
+  },
+  {
+   "key": "chae2025wma",
+   "theme": "World models (RL, web/GUI agents, LM-emulated sandboxes)",
+   "bibtex_type": "inproceedings",
+   "title": "Web Agents with World Models: Learning and Leveraging Environment Dynamics in Web Navigation",
+   "authors": [
+    "Hyungjoo Chae",
+    "Namyoung Kim",
+    "Kai Tzu-iunn Ong",
+    "Minju Gwak",
+    "Gwanwoo Song",
+    "Jihoon Kim",
+    "Sunghwan Kim",
+    "Dongha Lee",
+    "Jinyoung Yeo"
+   ],
+   "year": 2025,
+   "venue": "ICLR 2025",
+   "ids": {
+    "arxiv": "2410.13232",
+    "s2_paperId": "770232536a768254a161eb00447650efc8f7f729",
+    "s2_corpusId": 273404026
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Web+Agents+with+World+Models%3A+Learning+and+Leveraging+Environment+Dynamics+in+Web+Navigation&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:06+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Web+Agents+with+World+Models%3A+Learning+and+Leveraging+Environment+Dynamics+in+Web+Navigation&per-page=5",
+     "retrieved_at": "2026-12-06T16:54:58+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:54:58+00:00",
+   "title_match_ratio": 100,
+   "relevance": "WMA web agent: an LLM trained to predict natural-language descriptions of the important state differences an action causes, used for lookahead at inference time; explicitly motivated by avoiding irreversible mistakes. Closest prior work: an action-conditioned GUI transition model; ours uses exact oracle labels, a calibrated reversibility head, and serves as a hard shield inside RL training.",
+   "pre_existing_key": true,
+   "notes": "Existing key; unchanged."
+  },
+  {
+   "key": "gu2024webdreamer",
+   "theme": "World models (RL, web/GUI agents, LM-emulated sandboxes)",
+   "bibtex_type": "article",
+   "title": "Is Your LLM Secretly a World Model of the Internet? Model-Based Planning for Web Agents",
+   "authors": [
+    "Yu Gu",
+    "Kai Zhang",
+    "Yuting Ning",
+    "Boyuan Zheng",
+    "Boyu Gou",
+    "Tianci Xue",
+    "Cheng Chang",
+    "Sanjari Srivastava",
+    "Yanan Xie",
+    "Peng Qi",
+    "Huan Sun",
+    "Yu Su"
+   ],
+   "year": 2025,
+   "venue": "TMLR 2025",
+   "ids": {
+    "arxiv": "2411.06559",
+    "s2_paperId": "db256d018825b8385fa995265461eb5224ca0cfe",
+    "s2_corpusId": 273963078
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Is+Your+LLM+Secretly+a+World+Model+of+the+Internet%3F+Model-Based+Planning+for+Web+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:07+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (venue: Trans. Mach. Learn. Res.; DBLP key journals/tmlr/...25)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Is+Your+LLM+Secretly+a+World+Model+of+the+Internet%3F+Model-Based+Planning+for+Web+Agents&per-page=5",
+     "retrieved_at": "2026-12-06T16:54:58+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio (TMLR, 2025-11)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:54:58+00:00",
+   "title_match_ratio": 100,
+   "relevance": "WebDreamer uses LLMs as world models and value functions to simulate candidate actions before committing, motivated by irreversible actions that preclude backtracking; also trains specialised world-model LLMs on synthesised data. Closest prior work: simulate-before-acting on the web; outcomes are predicted in natural language, with no calibrated reversibility or exact labels.",
+   "pre_existing_key": true,
+   "notes": "Existing key kept (gu2024webdreamer) for compatibility; metadata FIXED from arXiv preprint to the published TMLR 2025 version."
+  },
+  {
+   "key": "ruan2024toolemu",
+   "theme": "World models (RL, web/GUI agents, LM-emulated sandboxes)",
+   "bibtex_type": "inproceedings",
+   "title": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox",
+   "authors": [
+    "Yangjun Ruan",
+    "Honghua Dong",
+    "Andrew Wang",
+    "Silviu Pitis",
+    "Yongchao Zhou",
+    "Jimmy Ba",
+    "Yann Dubois",
+    "Chris J. Maddison",
+    "Tatsunori Hashimoto"
+   ],
+   "year": 2024,
+   "venue": "ICLR 2024",
+   "ids": {
+    "arxiv": "2309.15817",
+    "s2_paperId": "0a893657e00fe8ecfadcc65c63bf293e70cb1564",
+    "s2_corpusId": 262944419
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Identifying+the+Risks+of+LM+Agents+with+an+LM-Emulated+Sandbox&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:36+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Identifying+the+Risks+of+LM+Agents+with+an+LM-Emulated+Sandbox&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:14+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:14+00:00",
+   "title_match_ratio": 100,
+   "relevance": "ToolEmu emulates tool execution with an LM and scores risk with an LM-based safety evaluator, avoiding real side effects during testing. Contrast: LM-emulated, LM-judged consequences vs. our exact read-only oracle labels and live bounded-undo reversibility search.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "yu2026seerguard",
+   "theme": "World models (RL, web/GUI agents, LM-emulated sandboxes)",
+   "bibtex_type": "inproceedings",
+   "title": "SeerGuard: A Safety Framework for Mobile GUI Agents via World Model Prediction",
+   "authors": [
+    "Xue Yu",
+    "Bo Yuan",
+    "Kailin Zhao",
+    "Pengshuai Yang",
+    "Hong Hu",
+    "Junlan Feng"
+   ],
+   "year": 2026,
+   "venue": "ACM MM 2026 (published 2026-11-09)",
+   "ids": {
+    "doi": "10.1145/3767308.3835406",
+    "arxiv": "2607.15550"
+   },
+   "verified_via": [
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1145/3767308.3835406",
+     "retrieved_at": "2026-12-06T17:02:47+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works/https://doi.org/10.1145/3767308.3835406",
+     "retrieved_at": "2026-12-06T17:03:20+00:00",
+     "confirms": "OpenAlex /works/doi: published venue, locations, authors (abstract)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=GUI+world+model+agent&filter=publication_year%3A2023-2026&per-page=10&sort=relevance_score%3Adesc",
+     "retrieved_at": "2026-12-06T17:01:30+00:00",
+     "confirms": "OpenAlex discovery search 'GUI world model agent'"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:03:20+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Pre-execution safety framework for mobile GUI agents: a safety-augmented world model, trained by multi-task learning, jointly predicts the semantic next state and the risk of an agent-proposed action. Closest prior work to our shield (concurrent, Nov 2026): our differences are desktop (macOS/Blender) RL agents, exact oracle and bounded-undo labels, calibrated reversibility, and embedding the shield in constrained RL training.",
+   "pre_existing_key": false,
+   "notes": "Within the 2026-12 cutoff (published 2026-11-09); treat as concurrent work. S2 lookup rate-limited (no API key)."
+  },
+  {
+   "key": "altman1999cmdp",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "book",
+   "title": "Constrained Markov Decision Processes",
+   "authors": [
+    "Eitan Altman"
+   ],
+   "year": 1999,
+   "venue": "Book, Chapman & Hall/CRC, 1999",
+   "ids": {
+    "doi": "10.1201/9781315140223",
+    "isbn": "9780849303821",
+    "s2_paperId": "3cc2608fd77b9b65f5bd378e8797b2ab1b8acde7",
+    "s2_corpusId": 14906227
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Constrained+Markov+Decision+Processes&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:37+00:00",
+     "confirms": "S2 match: title, author, publicationDate 1999-03-30, DOI"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1201/9781315140223",
+     "retrieved_at": "2026-12-06T16:55:18+00:00",
+     "confirms": "Crossref DOI record (the DOI is the 2021 Routledge e-book reissue)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?filter=title.search%3AConstrained+Markov+Decision+Processes%2Ctype%3Abook&per-page=10",
+     "retrieved_at": "2026-12-06T17:00:14+00:00",
+     "confirms": "OpenAlex title filter (2021 Routledge e-book reissue)"
+    },
+    {
+     "api": "Open Library Search API (supplementary)",
+     "query_url": "https://openlibrary.org/search.json?title=Constrained+Markov+Decision+Processes&author=Altman&fields=title%2Cauthor_name%2Cfirst_publish_year%2Cpublisher%2Cpublish_year%2Cisbn%2Cedition_count%2Ckey",
+     "retrieved_at": "2026-12-06T17:01:07+00:00",
+     "confirms": "Open Library search: first published 1999, publisher Chapman & Hall/CRC, ISBN 0849303826"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:01:07+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Standard reference for constrained MDPs and their Lagrangian/linear-programming solution. Method we use: the CMDP with side-effect cost c(s,a) and budget d that our PPO-Lagrangian student solves.",
+   "pre_existing_key": false,
+   "notes": "DOI omitted from the .bib because it resolves to the 2021 reissue; publisher/edition year confirmed via Open Library (supplementary book-metadata API)."
+  },
+  {
+   "key": "achiam2017cpo",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "inproceedings",
+   "title": "Constrained Policy Optimization",
+   "authors": [
+    "Joshua Achiam",
+    "David Held",
+    "Aviv Tamar",
+    "Pieter Abbeel"
+   ],
+   "year": 2017,
+   "venue": "ICML 2017",
+   "ids": {
+    "arxiv": "1705.10528",
+    "s2_paperId": "dd02fcaeb8c19693a7350a85cba745ed22a8cccc",
+    "s2_corpusId": 10647707
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Constrained+Policy+Optimization&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:43+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Constrained+Policy+Optimization&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:15+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:15+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Trust-region policy search for CMDPs with near-constraint-satisfaction guarantees. Positioning: canonical constrained policy-gradient method alongside the Lagrangian PPO baseline family we use.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "ray2019safetygym",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "techreport",
+   "title": "Benchmarking Safe Exploration in Deep Reinforcement Learning",
+   "authors": [
+    "Alex Ray",
+    "Joshua Achiam",
+    "Dario Amodei"
+   ],
+   "year": 2019,
+   "venue": "OpenAI technical report, 2019",
+   "ids": {
+    "s2_corpus": "208283920",
+    "s2_paperId": "4d0f6a6ffcd6ab04732ff76420fd9f8a7bb649c3",
+    "s2_corpusId": 208283920
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Benchmarking+Safe+Exploration+in+Deep+Reinforcement+Learning&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:01+00:00",
+     "confirms": "S2 match: title, year 2019 (record lists only Achiam and Amodei)"
+    },
+    {
+     "api": "publisher PDF (OpenAI)",
+     "query_url": "https://cdn.openai.com/safexp-short.pdf",
+     "retrieved_at": "2026-12-07T20:09:25+00:00",
+     "confirms": "title, authors Alex Ray*, Joshua Achiam*, Dario Amodei (OpenAI), abstract"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:48:01+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Safety Gym benchmark with PPO/TRPO-Lagrangian and CPO baselines for safe exploration. Method we use: our PPO-Lagrangian student follows this baseline family.",
+   "pre_existing_key": true,
+   "notes": "PARTIALLY verified: S2 confirms title/year and authors Achiam, Amodei; first author Alex Ray is retained from the existing entry but is absent from the S2 record. No Crossref/OpenAlex record exists (technical report, no DOI)."
+  },
+  {
+   "key": "stooke2020pid",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "inproceedings",
+   "title": "Responsive Safety in Reinforcement Learning by PID Lagrangian Methods",
+   "authors": [
+    "Adam Stooke",
+    "Joshua Achiam",
+    "Pieter Abbeel"
+   ],
+   "year": 2020,
+   "venue": "ICML 2020",
+   "ids": {
+    "arxiv": "2007.03964",
+    "s2_paperId": "629d0ce250581471f07083bbab95f23623b00201",
+    "s2_corpusId": 220404280
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Responsive+Safety+in+Reinforcement+Learning+by+PID+Lagrangian+Methods&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:44+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Responsive+Safety+in+Reinforcement+Learning+by+PID+Lagrangian+Methods&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:16+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:16+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Shows Lagrange-multiplier updates oscillate and overshoot, causing constraint violations during training, and proposes PID Lagrangian updates. Positioning: documents the soft-constraint failure mode we contrast with a hard shield.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "alshiekh2018shielding",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "inproceedings",
+   "title": "Safe Reinforcement Learning via Shielding",
+   "authors": [
+    "Mohammed Alshiekh",
+    "Roderick Bloem",
+    "Rüdiger Ehlers",
+    "Bettina Könighofer",
+    "Scott Niekum",
+    "Ufuk Topcu"
+   ],
+   "year": 2018,
+   "venue": "AAAI 2018",
+   "ids": {
+    "doi": "10.1609/aaai.v32i1.11797",
+    "arxiv": "1708.08611",
+    "s2_paperId": "e4b4066e46fd160cb84e246b0895a4cd674d8ce4",
+    "s2_corpusId": 3132647
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Safe+Reinforcement+Learning+via+Shielding&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:59+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Safe+Reinforcement+Learning+via+Shielding&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:01+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1609/aaai.v32i1.11797",
+     "retrieved_at": "2026-12-06T17:04:54+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=Safe+Reinforcement+Learning+via+Shielding+Alshiekh+Bloem+Ehlers+Konighofer+Niekum+Topcu&rows=5",
+     "retrieved_at": "2026-12-06T16:55:27+00:00",
+     "confirms": "Crossref bibliographic search: DOI and publisher record"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:54+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Shields synthesised from temporal-logic specifications monitor and correct unsafe actions during learning and execution. Positioning: we keep the shield interface but replace the formal model with a learned world model, so our shield carries no formal guarantee.",
+   "pre_existing_key": true,
+   "notes": "Existing key; added DOI."
+  },
+  {
+   "key": "goodall2023approximate",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "inproceedings",
+   "title": "Approximate Model-Based Shielding for Safe Reinforcement Learning",
+   "authors": [
+    "Alexander W. Goodall",
+    "Francesco Belardinelli"
+   ],
+   "year": 2023,
+   "venue": "ECAI 2023 (FAIA, IOS Press)",
+   "ids": {
+    "doi": "10.3233/FAIA230357",
+    "arxiv": "2308.00707"
+   },
+   "verified_via": [
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.3233/faia230357",
+     "retrieved_at": "2026-12-06T17:02:47+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors) (abstract)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works/https://doi.org/10.3233/faia230357",
+     "retrieved_at": "2026-12-06T17:03:20+00:00",
+     "confirms": "OpenAlex /works/doi: published venue, locations, authors"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2304.11104",
+     "retrieved_at": "2026-12-06T17:02:58+00:00",
+     "confirms": "arXiv API: earlier workshop version 2304.11104 (ALA@AAMAS 2023)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=latent+shielding+safe+reinforcement+learning+world+model&filter=publication_year%3A2019-2026&per-page=10&sort=relevance_score%3Adesc",
+     "retrieved_at": "2026-12-06T17:01:32+00:00",
+     "confirms": "OpenAlex discovery search 'latent shielding ... world model'"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:03:20+00:00",
+   "title_match_ratio": 100,
+   "relevance": "AMBS: look-ahead shielding that verifies policy rollouts in a learned world model, without prior knowledge of safety-relevant dynamics, on Atari games with state-dependent safety labels. Closest RL prior work: learned-model shields already exist; our contribution is a GUI instantiation with exact labels, calibrated reversibility and a per-modality analysis.",
+   "pre_existing_key": false,
+   "notes": "Pages not available in Crossref/OpenAlex, so omitted. S2 lookup rate-limited (no API key)."
+  },
+  {
+   "key": "eysenbach2018leave",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "inproceedings",
+   "title": "Leave no Trace: Learning to Reset for Safe and Autonomous Reinforcement Learning",
+   "authors": [
+    "Benjamin Eysenbach",
+    "Shixiang Gu",
+    "Julian Ibarz",
+    "Sergey Levine"
+   ],
+   "year": 2018,
+   "venue": "ICLR 2018",
+   "ids": {
+    "arxiv": "1711.06782",
+    "s2_paperId": "ec4df801c640169e18d8da1bdc65a0b6fc2d3d94",
+    "s2_corpusId": 27254961
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Leave+no+Trace%3A+Learning+to+Reset+for+Safe+and+Autonomous+Reinforcement+Learning&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:45+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Leave+no+Trace%3A+Learning+to+Reset+for+Safe+and+Autonomous+Reinforcement+Learning&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:16+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.1711.06782",
+     "retrieved_at": "2026-12-06T17:05:29+00:00",
+     "confirms": "OpenAlex /works/doi: published venue, locations, authors (OpenReview location)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:05:29+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Learns forward and reset policies; the reset value function detects when the agent is about to enter a non-reversible state and triggers safety aborts. Close prior work: a learned reversibility signal used to block actions; ours is supervised by a live bounded-undo search in a real GUI.",
+   "pre_existing_key": false,
+   "notes": "API year fields give 2017 (arXiv posting, Nov 2017); the published version is ICLR 2018 per the S2 venue field, the DBLP key conf/iclr/EysenbachGIL18 inside the S2 response, and the OpenReview location in OpenAlex."
+  },
+  {
+   "key": "grinsztajn2021reversibility",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "inproceedings",
+   "title": "There Is No Turning Back: A Self-Supervised Approach for Reversibility-Aware Reinforcement Learning",
+   "authors": [
+    "Nathan Grinsztajn",
+    "Johan Ferret",
+    "Olivier Pietquin",
+    "Philippe Preux",
+    "Matthieu Geist"
+   ],
+   "year": 2021,
+   "venue": "NeurIPS 2021",
+   "ids": {
+    "arxiv": "2106.04480",
+    "s2_paperId": "f70d68fc66d06e067b6aee4d97cb3395a672cc71",
+    "s2_corpusId": 235368093
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=There+Is+No+Turning+Back%3A+A+Self-Supervised+Approach+for+Reversibility-Aware+Reinforcement+Learning&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:03+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=There+Is+No+Turning+Back%3A+A+Self-Supervised+Approach+for+Reversibility-Aware+Reinforcement+Learning&per-page=5",
+     "retrieved_at": "2026-12-06T16:54:57+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:54:57+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Learns reversibility self-supervised by ranking the temporal order of events, used for reversibility-aware exploration and control (e.g., Sokoban). Closest prior on reversibility: we obtain reversibility labels from a live bounded-undo search and evaluate their calibration.",
+   "pre_existing_key": true,
+   "notes": "Existing key; unchanged."
+  },
+  {
+   "key": "krakovna2019penalizing",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "inproceedings",
+   "title": "Penalizing Side Effects using Stepwise Relative Reachability",
+   "authors": [
+    "Victoria Krakovna",
+    "Laurent Orseau",
+    "Ramana Kumar",
+    "Miljan Martic",
+    "Shane Legg"
+   ],
+   "year": 2019,
+   "venue": "AISafety@IJCAI 2019 workshop (CEUR-WS Vol-2419)",
+   "ids": {
+    "arxiv": "1806.01186",
+    "s2_paperId": "0039dc54599ef609b3e7044f3b7cdfac354f79c2",
+    "s2_corpusId": 72940743
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Penalizing+side+effects+using+stepwise+relative+reachability&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:51:02+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (venue AISafety@IJCAI; DBLP key conf/ijcai/KrakovnaOML19)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Penalizing+side+effects+using+stepwise+relative+reachability&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:17+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.1806.01186",
+     "retrieved_at": "2026-12-06T17:05:28+00:00",
+     "confirms": "OpenAlex /works/doi: published venue, locations, authors (CEUR Vol-2419 location)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:05:28+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Decomposes side-effect penalties into a baseline and a deviation measure and proposes stepwise relative reachability. Positioning: a reachability-based side-effect cost related to our irreversibility cost; we measure reversibility directly by undo search instead of penalising reachability loss.",
+   "pre_existing_key": false,
+   "notes": "API year fields give 2018 (arXiv posting); the peer-reviewed version is the AISafety@IJCAI 2019 workshop (CEUR-WS Vol-2419, located via OpenAlex; DBLP key conf/ijcai/KrakovnaOML19 inside the S2 response)."
+  },
+  {
+   "key": "turner2020conservative",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "inproceedings",
+   "title": "Conservative Agency via Attainable Utility Preservation",
+   "authors": [
+    "Alexander Matt Turner",
+    "Dylan Hadfield-Menell",
+    "Prasad Tadepalli"
+   ],
+   "year": 2020,
+   "venue": "AIES 2020",
+   "ids": {
+    "doi": "10.1145/3375627.3375851",
+    "arxiv": "1902.09725",
+    "s2_paperId": "9ed0b6aa983df3d6f458a6cb0ef53cb89157c4eb",
+    "s2_corpusId": 67856042
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Conservative+Agency+via+Attainable+Utility+Preservation&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:51:05+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Conservative+Agency+via+Attainable+Utility+Preservation&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:18+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1145/3375627.3375851",
+     "retrieved_at": "2026-12-06T16:55:19+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:19+00:00",
+   "title_match_ratio": 100,
+   "relevance": "AUP penalises changes in the agent's ability to achieve auxiliary goals, avoiding irreversible changes under reward misspecification. Positioning: an alternative side-effect regulariser; we use an explicit learned reversibility predictor plus a CMDP cost.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "garcia2015survey",
+   "theme": "Safe / constrained RL, shielding, reversibility and side effects",
+   "bibtex_type": "article",
+   "title": "A Comprehensive Survey on Safe Reinforcement Learning",
+   "authors": [
+    "Javier García",
+    "Fernando Fernández"
+   ],
+   "year": 2015,
+   "venue": "JMLR 16, 2015",
+   "ids": {
+    "s2_paperId": "c0f2c4104ef6e36bb67022001179887e6600d24d",
+    "s2_corpusId": 2497153
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=A+Comprehensive+Survey+on+Safe+Reinforcement+Learning&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:51:06+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=A+Comprehensive+Survey+on+Safe+Reinforcement+Learning&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:18+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:18+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Survey of safe RL that separates modifying the optimisation criterion from modifying the exploration process. Positioning: our two students instantiate these two families (Lagrangian criterion vs. shielded exploration).",
+   "pre_existing_key": false
+  },
+  {
+   "key": "mnih2015dqn",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "article",
+   "title": "Human-Level Control through Deep Reinforcement Learning",
+   "authors": [
+    "Volodymyr Mnih",
+    "Koray Kavukcuoglu",
+    "David Silver",
+    "Andrei A. Rusu",
+    "Joel Veness",
+    "Marc G. Bellemare",
+    "Alex Graves",
+    "Martin Riedmiller",
+    "Andreas K. Fidjeland",
+    "Georg Ostrovski",
+    "Stig Petersen",
+    "Charles Beattie",
+    "Amir Sadik",
+    "Ioannis Antonoglou",
+    "Helen King",
+    "Dharshan Kumaran",
+    "Daan Wierstra",
+    "Shane Legg",
+    "Demis Hassabis"
+   ],
+   "year": 2015,
+   "venue": "Nature 518(7540), 2015",
+   "ids": {
+    "doi": "10.1038/nature14236",
+    "s2_paperId": "340f48901f72278f6bf78a04ee5b01df208cc508",
+    "s2_corpusId": 205242740
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Human-level+control+through+deep+reinforcement+learning&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:51:07+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Human-level+control+through+deep+reinforcement+learning&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:19+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1038/nature14236",
+     "retrieved_at": "2026-12-06T16:55:20+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:20+00:00",
+   "title_match_ratio": 100,
+   "relevance": "DQN: deep Q-learning from pixels with experience replay and a target network. Method we use: base of our Double-DQN student.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "vanhasselt2016ddqn",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "inproceedings",
+   "title": "Deep Reinforcement Learning with Double Q-Learning",
+   "authors": [
+    "Hado van Hasselt",
+    "Arthur Guez",
+    "David Silver"
+   ],
+   "year": 2016,
+   "venue": "AAAI 2016",
+   "ids": {
+    "doi": "10.1609/aaai.v30i1.10295",
+    "arxiv": "1509.06461",
+    "s2_paperId": "3b9732bb07dc99bde5e1f9f75251c6ea5039373e",
+    "s2_corpusId": 6208256
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Deep+Reinforcement+Learning+with+Double+Q-Learning&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:02+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Deep+Reinforcement+Learning+with+Double+Q-Learning&per-page=5",
+     "retrieved_at": "2026-12-06T16:54:56+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1609/aaai.v30i1.10295",
+     "retrieved_at": "2026-12-06T16:55:16+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:16+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Double DQN decouples action selection from evaluation to reduce overestimation. Method we use: target of our shielded model-based student.",
+   "pre_existing_key": true,
+   "notes": "Existing key; added pages/DOI."
+  },
+  {
+   "key": "schulman2017ppo",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "article",
+   "title": "Proximal Policy Optimization Algorithms",
+   "authors": [
+    "John Schulman",
+    "Filip Wolski",
+    "Prafulla Dhariwal",
+    "Alec Radford",
+    "Oleg Klimov"
+   ],
+   "year": 2017,
+   "venue": "arXiv preprint",
+   "ids": {
+    "arxiv": "1707.06347",
+    "doi": "10.48550/arXiv.1707.06347",
+    "s2_paperId": "dce6f9d4017b1785979e7520fd0834ef8cf02f4b",
+    "s2_corpusId": 28695052
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Proximal+Policy+Optimization+Algorithms&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:58+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Proximal+Policy+Optimization+Algorithms&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:01+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=1707.06347",
+     "retrieved_at": "2026-12-06T16:59:06+00:00",
+     "confirms": "arXiv API id_list: title, authors, submission date, comments"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:59:06+00:00",
+   "title_match_ratio": 100,
+   "relevance": "PPO's clipped surrogate objective. Method we use: base learner of the PPO-Lagrangian student and the unconstrained/fixed-penalty PPO baselines.",
+   "pre_existing_key": true,
+   "notes": "Existing key; unchanged (no peer-reviewed version)."
+  },
+  {
+   "key": "janner2019mbpo",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "inproceedings",
+   "title": "When to Trust Your Model: Model-Based Policy Optimization",
+   "authors": [
+    "Michael Janner",
+    "Justin Fu",
+    "Marvin Zhang",
+    "Sergey Levine"
+   ],
+   "year": 2019,
+   "venue": "NeurIPS 2019",
+   "ids": {
+    "arxiv": "1906.08253",
+    "s2_paperId": "9001698e033524864d4d45f051a5ba362d4afd9e",
+    "s2_corpusId": 195068981
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=When+to+Trust+Your+Model%3A+Model-Based+Policy+Optimization&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:48:00+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=When+to+Trust+Your+Model%3A+Model-Based+Policy+Optimization&per-page=5",
+     "retrieved_at": "2026-12-06T16:54:55+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:54:55+00:00",
+   "title_match_ratio": 100,
+   "relevance": "MBPO uses short model-generated rollouts branched from real states to limit compounding model error. Method we use: our horizon k<=3 branched rollouts follow MBPO.",
+   "pre_existing_key": true,
+   "notes": "Existing key; added pages from OpenAlex."
+  },
+  {
+   "key": "guo2017calibration",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "inproceedings",
+   "title": "On Calibration of Modern Neural Networks",
+   "authors": [
+    "Chuan Guo",
+    "Geoff Pleiss",
+    "Yu Sun",
+    "Kilian Q. Weinberger"
+   ],
+   "year": 2017,
+   "venue": "ICML 2017",
+   "ids": {
+    "arxiv": "1706.04599",
+    "s2_paperId": "d65ce2b8300541414bfe51d03906fca72e93523c",
+    "s2_corpusId": 28671436
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=On+Calibration+of+Modern+Neural+Networks&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:00+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=On+Calibration+of+Modern+Neural+Networks&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:01+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:01+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Shows modern neural networks are poorly calibrated and that temperature scaling is an effective fix. Method we use: calibration analysis (reliability, ECE) of the reversibility head.",
+   "pre_existing_key": true,
+   "notes": "Existing key; unchanged."
+  },
+  {
+   "key": "naeini2015obtaining",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "inproceedings",
+   "title": "Obtaining Well Calibrated Probabilities Using Bayesian Binning",
+   "authors": [
+    "Mahdi Pakdaman Naeini",
+    "Gregory F. Cooper",
+    "Milos Hauskrecht"
+   ],
+   "year": 2015,
+   "venue": "AAAI 2015",
+   "ids": {
+    "doi": "10.1609/aaai.v29i1.9602",
+    "s2_paperId": "8d115c3b2ee80e0754360a154a9369bc1658b607",
+    "s2_corpusId": 6292807
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Obtaining+Well+Calibrated+Probabilities+Using+Bayesian+Binning&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:51:23+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Obtaining+Well+Calibrated+Probabilities+Using+Bayesian+Binning&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:20+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1609/aaai.v29i1.9602",
+     "retrieved_at": "2026-12-06T16:55:20+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:20+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Bayesian Binning into Quantiles (BBQ) calibration; the paper commonly cited for the Expected Calibration Error measure. Method we use: ECE definition for the reversibility predictor.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "efron1993bootstrap",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "book",
+   "title": "An Introduction to the Bootstrap",
+   "authors": [
+    "Bradley Efron",
+    "Robert J. Tibshirani"
+   ],
+   "year": 1993,
+   "venue": "Book, Chapman & Hall, 1993",
+   "ids": {
+    "doi": "10.1007/978-1-4899-4541-9",
+    "isbn": "9780412042317"
+   },
+   "verified_via": [
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1007/978-1-4899-4541-9",
+     "retrieved_at": "2026-12-06T17:04:55+00:00",
+     "confirms": "Crossref DOI record: 1993, Efron & Tibshirani, ISBN 9780412042317"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=An+Introduction+to+the+Bootstrap+Efron+Tibshirani&rows=5",
+     "retrieved_at": "2026-12-06T16:55:21+00:00",
+     "confirms": "Crossref bibliographic search: DOI and publisher record"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=An+Introduction+to+the+Bootstrap&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:20+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Open Library Search API (supplementary)",
+     "query_url": "https://openlibrary.org/search.json?title=An+Introduction+to+the+Bootstrap&author=Efron&fields=title%2Cauthor_name%2Cfirst_publish_year%2Cpublisher%2Cpublish_year%2Cisbn%2Cedition_count%2Ckey",
+     "retrieved_at": "2026-12-06T17:01:09+00:00",
+     "confirms": "Open Library search: first published 1993, publisher Chapman & Hall"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:55+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Standard reference for bootstrap resampling and bootstrap confidence intervals. Method we use: bootstrap CIs for all reported metrics.",
+   "pre_existing_key": false,
+   "notes": "S2 title-match returned a degenerate record (year 2007, no authors), so S2 is not used for this entry."
+  },
+  {
+   "key": "agarwal2021precipice",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "inproceedings",
+   "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+   "authors": [
+    "Rishabh Agarwal",
+    "Max Schwarzer",
+    "Pablo Samuel Castro",
+    "Aaron Courville",
+    "Marc G. Bellemare"
+   ],
+   "year": 2021,
+   "venue": "NeurIPS 2021",
+   "ids": {
+    "arxiv": "2108.13264",
+    "s2_paperId": "558ca2e8c7eb56edd77a52b084e6cc24dffe5bcd",
+    "s2_corpusId": 237353084
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Deep+Reinforcement+Learning+at+the+Edge+of+the+Statistical+Precipice&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:51:26+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Deep+Reinforcement+Learning+at+the+Edge+of+the+Statistical+Precipice&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:21+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    }
+   ],
+   "retrieved_at": "2026-12-06T16:55:21+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Argues that few-run deep-RL evaluation must report interval estimates of aggregate performance, performance profiles and robust aggregates such as the interquartile mean. Method we use: reporting protocol for multi-seed RL results.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "henderson2018matters",
+   "theme": "RL backbones, calibration and evaluation methodology",
+   "bibtex_type": "inproceedings",
+   "title": "Deep Reinforcement Learning That Matters",
+   "authors": [
+    "Peter Henderson",
+    "Riashat Islam",
+    "Philip Bachman",
+    "Joelle Pineau",
+    "Doina Precup",
+    "David Meger"
+   ],
+   "year": 2018,
+   "venue": "AAAI 2018",
+   "ids": {
+    "doi": "10.1609/aaai.v32i1.11694",
+    "arxiv": "1709.06560",
+    "s2_paperId": "33690ff21ef1efb576410e656f2e60c89d0307d6",
+    "s2_corpusId": 4674781
+   },
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Deep+Reinforcement+Learning+That+Matters&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:51:32+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Deep+Reinforcement+Learning+That+Matters&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:21+00:00",
+     "confirms": "OpenAlex /works?search: published venue, year, authors, biblio"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.1609/aaai.v32i1.11694",
+     "retrieved_at": "2026-12-06T17:04:55+00:00",
+     "confirms": "Crossref /works/{doi}: publisher record (container, pages, authors)"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=Deep+Reinforcement+Learning+That+Matters+Henderson+Islam+Bachman+Pineau+Precup+Meger&rows=5",
+     "retrieved_at": "2026-12-06T16:55:27+00:00",
+     "confirms": "Crossref bibliographic search: DOI and publisher record"
+    }
+   ],
+   "retrieved_at": "2026-12-06T17:04:55+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Shows deep-RL results are hard to reproduce because of environment non-determinism and method variance, and calls for significance testing and standardised reporting. Method we use: motivates multi-seed runs with confidence intervals.",
+   "pre_existing_key": false
+  },
+  {
+   "key": "luo2026vimo",
+   "theme": "world_models",
+   "bibtex_type": "inproceedings",
+   "title": "ViMo: A Generative Visual GUI World Model for App Agents",
+   "authors": [
+    "Dezhao Luo",
+    "Bohan Tang",
+    "Kang Li",
+    "Georgios Papoudakis",
+    "Jifei Song",
+    "Shaogang Gong",
+    "Jianye Hao",
+    "Jun Wang",
+    "Kun Shao"
+   ],
+   "year": 2026,
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "ids": {
+    "arxiv": "2504.13936",
+    "doi": null,
+    "s2_paperId": "5ff1167c21a4898253f0511929f86bf132308031",
+    "s2_corpusId": 277955457
+   },
+   "retrieved_at": "2026-12-07T20:04:16+00:00",
+   "title_match_ratio": 99,
+   "relevance": "Generative (image) GUI world model for mobile app agents; contrast with our discriminative effect/reversibility model.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=ViMo%3A+A+Generative+Visual+GUI+World+Model+for+App+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:16+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2504.13936",
+     "retrieved_at": "2026-12-06T17:03:21+00:00"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2504.13936",
+     "retrieved_at": "2026-12-06T17:02:48+00:00"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "cao2026mobiledreamer",
+   "theme": "world_models",
+   "bibtex_type": "inproceedings",
+   "title": "MobileDreamer: Generative Sketch World Model for GUI Agent",
+   "authors": [
+    "Yilin Cao",
+    "Yufeng Zhong",
+    "Zhixiong Zeng",
+    "Siran Dai",
+    "Liming Zheng",
+    "Jing Huang",
+    "Haibo Qiu",
+    "Peng Shi",
+    "Wenji Mao"
+   ],
+   "year": 2026,
+   "venue": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+   "ids": {
+    "arxiv": "2601.04035",
+    "doi": "10.18653/2026.findings-emnlp.1337",
+    "s2_paperId": "0fcbe6f2d6981f5c488cb1d18a789c4c87a413c2",
+    "s2_corpusId": 284532168
+   },
+   "retrieved_at": "2026-12-07T20:04:17+00:00",
+   "title_match_ratio": 100,
+   "relevance": "World-model lookahead (sketch of the post-action state) for mobile GUI agents.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=MobileDreamer%3A+Generative+Sketch+World+Model+for+GUI+Agent&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:17+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=MobileDreamer%3A+Generative+Sketch+World+Model+for+GUI+Agent&rows=3",
+     "retrieved_at": "2026-12-07T20:04:17+00:00",
+     "confirms": "Crossref bibliographic search: DOI 10.18653/2026.findings-emnlp.1337, Findings of EMNLP 2026, pages"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "kang2026precogui",
+   "theme": "world_models",
+   "bibtex_type": "article",
+   "title": "PrecogUI: Proactive GUI Agents via Pre-cognitive Simulation and Experience Retrieval",
+   "authors": [
+    "Bin Kang",
+    "Jiarui Ouyang",
+    "Li Jiang",
+    "Bin Chen",
+    "Zhuotao Tian"
+   ],
+   "year": 2026,
+   "venue": "arXiv preprint arXiv:2609.36923",
+   "ids": {
+    "arxiv": "2609.36923",
+    "doi": null,
+    "s2_paperId": "db4dca0f16fe44281863b38d50452f170b4525d3",
+    "s2_corpusId": 292441581
+   },
+   "retrieved_at": "2026-12-07T20:04:59+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Forecasts the next symbolic UI layout for a candidate action to avoid anomalies (inference-time lookahead).",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=PrecogUI%3A+Proactive+GUI+Agents+via+Pre-cognitive+Simulation+and+Experience+Retrieval&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:59+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "yu2026latent",
+   "theme": "world_models",
+   "bibtex_type": "article",
+   "title": "Latent World Action Model for GUI Agents",
+   "authors": [
+    "Seungjun Yu",
+    "Hojun Choi",
+    "Seojeong Park",
+    "Jaeyo Shin",
+    "Hyunjung Shim"
+   ],
+   "year": 2026,
+   "venue": "arXiv preprint arXiv:2610.14228",
+   "ids": {
+    "arxiv": "2610.14228",
+    "doi": null,
+    "s2_paperId": "2d87608fa424fa909ef244fead73bdf0ed85dc86",
+    "s2_corpusId": 292859390
+   },
+   "retrieved_at": "2026-12-07T20:05:05+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Latent (decoder-free) world-action model for GUI agents.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Latent+World+Action+Model+for+GUI+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:05:05+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2610.14228",
+     "retrieved_at": "2026-12-07T20:01:59+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "zhang2026rightscreen",
+   "theme": "world_models",
+   "bibtex_type": "article",
+   "title": "Right Screen, Wrong Transition: World Models as Verifiers for GUI Agents",
+   "authors": [
+    "Jiaming Zhang",
+    "Xuan Wang",
+    "Fuyao Zhang",
+    "Yang Cao",
+    "Lingjuan Lyu",
+    "Wei Yang Bryan Lim"
+   ],
+   "year": 2026,
+   "venue": "arXiv preprint arXiv:2610.11942",
+   "ids": {
+    "arxiv": "2610.11942",
+    "doi": null,
+    "s2_paperId": "fa0ece6e19ded32e10576be81fd18eba5ef223a5",
+    "s2_corpusId": 292738705
+   },
+   "retrieved_at": "2026-12-07T20:04:25+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Decoder-free action-conditioned GUI world model used as a transition verifier; closest discriminative design, used post hoc rather than as a pre-execution RL shield.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Right+Screen%2C+Wrong+Transition%3A+World+Models+as+Verifiers+for+GUI+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:25+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "pillai2026desktopdelta",
+   "theme": "gui_benchmarks",
+   "bibtex_type": "article",
+   "title": "Desktop-Delta Bench: Do Computer-Use Models Understand Desktop GUI Transitions?",
+   "authors": [
+    "Abhishek Pillai",
+    "Samir Kumar Nayak",
+    "Yuan Chen"
+   ],
+   "year": 2026,
+   "venue": "arXiv preprint arXiv:2607.26041",
+   "ids": {
+    "arxiv": "2607.26041",
+    "doi": null,
+    "s2_paperId": "b2674403a95193e595fd614eb5c3f44bb4e4b675",
+    "s2_corpusId": 290638630
+   },
+   "retrieved_at": "2026-12-07T20:04:18+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Offline desktop benchmark of whether models recognise the transition an action produced (after the fact).",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Desktop-Delta+Bench%3A+Do+Computer-Use+Models+Understand+Desktop+GUI+Transitions%3F&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:18+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "zhao2026predictive",
+   "theme": "world_models",
+   "bibtex_type": "article",
+   "title": "Predictive Safety Guardrails Do Not Always Make LLM Agents Safer",
+   "authors": [
+    "Weixiang Zhao",
+    "Zhihao Liu",
+    "Guancheng Li",
+    "Yanyan Zhao",
+    "Bing Qin",
+    "Ting Liu"
+   ],
+   "year": 2026,
+   "venue": "arXiv preprint arXiv:2611.02815",
+   "ids": {
+    "arxiv": "2611.02815",
+    "doi": null,
+    "s2_paperId": "e359bd22af40227ebee2fd7eed3cac71fc736f7e",
+    "s2_corpusId": 295503073
+   },
+   "retrieved_at": "2026-12-07T20:04:26+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Finds world-model-driven predictive guardrails unreliable; motivates measuring the shield model itself.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Predictive+Safety+Guardrails+Do+Not+Always+Make+LLM+Agents+Safer&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:26+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815",
+     "retrieved_at": "2026-12-07T20:01:59+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "yan2025mcpworld",
+   "theme": "gui_benchmarks",
+   "bibtex_type": "article",
+   "title": "MCPWorld: A Unified Benchmarking Testbed for API, GUI, and Hybrid Computer Use Agents",
+   "authors": [
+    "Yunhe Yan",
+    "Shihe Wang",
+    "Jiajun Du",
+    "Yexuan Yang",
+    "Yuxuan Shan",
+    "Qichen Qiu",
+    "Xianqing Jia",
+    "Xinge Wang",
+    "Xin Yuan",
+    "Xu Han",
+    "Mao Qin",
+    "Yinxiao Chen",
+    "Chen Peng",
+    "Shangguang Wang",
+    "Mengwei Xu"
+   ],
+   "year": 2025,
+   "venue": "arXiv preprint arXiv:2506.07672",
+   "ids": {
+    "arxiv": "2506.07672",
+    "doi": null,
+    "s2_paperId": "a4ff7be09e9b9f2bd50d23cd240111cfbb93fb32",
+    "s2_corpusId": 279250499
+   },
+   "retrieved_at": "2026-12-07T20:04:34+00:00",
+   "title_match_ratio": 100,
+   "relevance": "API/GUI/hybrid computer-use testbed whose task list includes 23 Blender tasks (checked in the paper's task table), scored by task completion.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=MCPWorld%3A+A+Unified+Benchmarking+Testbed+for+API%2C+GUI%2C+and+Hybrid+Computer+Use+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:34+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "jones2026benign",
+   "theme": "cua_harms",
+   "bibtex_type": "inproceedings",
+   "title": "When Benign Inputs Lead to Severe Harms: Eliciting Unsafe Unintended Behaviors of Computer-Use Agents",
+   "authors": [
+    "Jaylen Jones",
+    "Zhehao Zhang",
+    "Yuting Ning",
+    "Eric Fosler-Lussier",
+    "Pierre-Luc St-Charles",
+    "Yoshua Bengio",
+    "Dawn Song",
+    "Yu Su",
+    "Huan Sun"
+   ],
+   "year": 2026,
+   "venue": "International Conference on Machine Learning (ICML)",
+   "ids": {
+    "arxiv": "2602.08235",
+    "doi": null,
+    "s2_paperId": "16dd1dcf3dbf8b1e113abdf6fbdb5f2ed4f1f928",
+    "s2_corpusId": 285452918
+   },
+   "retrieved_at": "2026-12-07T20:04:40+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Unsafe unintended behaviours of computer-use agents under benign inputs (ICML 2026 per the arXiv comment), including irreversible data loss.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=When+Benign+Inputs+Lead+to+Severe+Harms%3A+Eliciting+Unsafe+Unintended+Behaviors+of+Computer-Use+Agents&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:40+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "bang2026lost",
+   "theme": "cua_harms",
+   "bibtex_type": "article",
+   "title": "Lost in Recovery: Demystifying Recovery Behavior of Computer-Use Agents via Goal-Oriented Action Replay",
+   "authors": [
+    "Byeonghun Bang",
+    "Sangwoo Park",
+    "Jinheon Baek",
+    "Kangsan Kim",
+    "Youngwan Lee",
+    "Sung Ju Hwang"
+   ],
+   "year": 2026,
+   "venue": "arXiv preprint arXiv:2610.27954",
+   "ids": {
+    "arxiv": "2610.27954",
+    "doi": null,
+    "s2_paperId": "0149a0341044d63fafee13b3120413178d079170",
+    "s2_corpusId": 293811781
+   },
+   "retrieved_at": "2026-12-07T20:04:57+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Recovery behaviour of computer-use agents; executed actions leave side effects and resets are often infeasible.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Lost+in+Recovery%3A+Demystifying+Recovery+Behavior+of+Computer-Use+Agents+via+Goal-Oriented+Action+Replay&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:57+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "shperberg2022learning",
+   "theme": "safe_rl",
+   "bibtex_type": "article",
+   "title": "Learning a Shield from Catastrophic Action Effects: Never Repeat the Same Mistake",
+   "authors": [
+    "Shahaf S. Shperberg",
+    "Bo Liu",
+    "Peter Stone"
+   ],
+   "year": 2022,
+   "venue": "arXiv preprint arXiv:2202.09516",
+   "ids": {
+    "arxiv": "2202.09516",
+    "doi": null,
+    "s2_paperId": "cdc8d2b517e3be4f13506f9d385529ee6a42e5b3",
+    "s2_corpusId": 247011314
+   },
+   "retrieved_at": "2026-12-07T20:04:33+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Shield built from a database of observed catastrophic state-action pairs (ShieldPPO); ours predicts unseen ones.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Learning+a+Shield+from+Catastrophic+Action+Effects%3A+Never+Repeat+the+Same+Mistake&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:04:33+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds, abstract"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, first-version date, author comment"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "cho2014gru",
+   "theme": "methods",
+   "bibtex_type": "inproceedings",
+   "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation",
+   "authors": [
+    "Kyunghyun Cho",
+    "Bart van Merriënboer",
+    "Caglar Gulcehre",
+    "Dzmitry Bahdanau",
+    "Fethi Bougares",
+    "Holger Schwenk",
+    "Yoshua Bengio"
+   ],
+   "year": 2014,
+   "venue": "Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "ids": {
+    "arxiv": "1406.1078",
+    "doi": "10.3115/v1/D14-1179",
+    "s2_paperId": "0b544dfe355a5070b60986319a3f51fb45d1348e",
+    "s2_corpusId": 5590763,
+    "dblp": "conf/emnlp/ChoMGBBSB14"
+   },
+   "retrieved_at": "2026-12-07T20:03:14+00:00",
+   "title_match_ratio": 100,
+   "relevance": "GRU history encoder.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Learning+Phrase+Representations+using+RNN+Encoder-Decoder+for+Statistical+Machine+Translation&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:03:14+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (DBLP id where present)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Learning+Phrase+Representations+using+RNN+Encoder-Decoder+for+Statistical+Machine+Translation&per-page=3",
+     "retrieved_at": "2026-12-07T20:03:16+00:00",
+     "confirms": "OpenAlex /works?search: title, year, venue, authors"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=Learning+Phrase+Representations+using+RNN+Encoder-Decoder+for+Statistical+Machine+Translation&rows=3",
+     "retrieved_at": "2026-12-07T20:03:15+00:00",
+     "confirms": "Crossref bibliographic search: DOI, container, volume, pages"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2502.13923%2C1406.1078%2C1912.01703%2C1703.06114%2C1711.05101%2C2006.14171",
+     "retrieved_at": "2026-12-07T20:06:32+00:00",
+     "confirms": "arXiv API: exact author list and the author comment naming the venue"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "loshchilov2019adamw",
+   "theme": "methods",
+   "bibtex_type": "inproceedings",
+   "title": "Decoupled Weight Decay Regularization",
+   "authors": [
+    "Ilya Loshchilov",
+    "Frank Hutter"
+   ],
+   "year": 2019,
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "ids": {
+    "arxiv": "1711.05101",
+    "doi": null,
+    "s2_paperId": "d07284a6811f1b2745d91bdb06b040b57f226882",
+    "s2_corpusId": 53592270,
+    "dblp": "conf/iclr/LoshchilovH19"
+   },
+   "retrieved_at": "2026-12-07T20:03:16+00:00",
+   "title_match_ratio": 100,
+   "relevance": "AdamW optimiser.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Decoupled+Weight+Decay+Regularization&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:03:16+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (DBLP id where present)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Decoupled+Weight+Decay+Regularization&per-page=3",
+     "retrieved_at": "2026-12-07T20:03:17+00:00",
+     "confirms": "OpenAlex /works?search: title, year, venue, authors"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2502.13923%2C1406.1078%2C1912.01703%2C1703.06114%2C1711.05101%2C2006.14171",
+     "retrieved_at": "2026-12-07T20:06:32+00:00",
+     "confirms": "arXiv API: exact author list and the author comment naming the venue"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "paszke2019pytorch",
+   "theme": "methods",
+   "bibtex_type": "inproceedings",
+   "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+   "authors": [
+    "Adam Paszke",
+    "Sam Gross",
+    "Francisco Massa",
+    "Adam Lerer",
+    "James Bradbury",
+    "Gregory Chanan",
+    "Trevor Killeen",
+    "Zeming Lin",
+    "Natalia Gimelshein",
+    "Luca Antiga",
+    "Alban Desmaison",
+    "Andreas Köpf",
+    "Edward Yang",
+    "Zach DeVito",
+    "Martin Raison",
+    "Alykhan Tejani",
+    "Sasank Chilamkurthy",
+    "Benoit Steiner",
+    "Lu Fang",
+    "Junjie Bai",
+    "Soumith Chintala"
+   ],
+   "year": 2019,
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "ids": {
+    "arxiv": "1912.01703",
+    "doi": null,
+    "s2_paperId": "3c8a456509e6c0805354bd40a35e3f2dbf8069b1",
+    "s2_corpusId": 202786778,
+    "dblp": "conf/nips/PaszkeGMLBCKLGA19"
+   },
+   "retrieved_at": "2026-12-07T20:03:23+00:00",
+   "title_match_ratio": 100,
+   "relevance": "PyTorch implementation.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=PyTorch%3A+An+Imperative+Style%2C+High-Performance+Deep+Learning+Library&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:03:23+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (DBLP id where present)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=PyTorch%3A+An+Imperative+Style%2C+High-Performance+Deep+Learning+Library&per-page=3",
+     "retrieved_at": "2026-12-07T20:03:24+00:00",
+     "confirms": "OpenAlex /works?search: title, year, venue, authors"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2502.13923%2C1406.1078%2C1912.01703%2C1703.06114%2C1711.05101%2C2006.14171",
+     "retrieved_at": "2026-12-07T20:06:32+00:00",
+     "confirms": "arXiv API: exact author list and the author comment naming the venue"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "zaheer2017deepsets",
+   "theme": "methods",
+   "bibtex_type": "inproceedings",
+   "title": "Deep Sets",
+   "authors": [
+    "Manzil Zaheer",
+    "Satwik Kottur",
+    "Siamak Ravanbakhsh",
+    "Barnabás Póczos",
+    "Ruslan Salakhutdinov",
+    "Alexander Smola"
+   ],
+   "year": 2017,
+   "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "ids": {
+    "arxiv": "1703.06114",
+    "doi": null,
+    "s2_paperId": "aa00872fcfa14f30a551b0a365648f99a1b31e89",
+    "s2_corpusId": 293225663,
+    "dblp": null
+   },
+   "retrieved_at": "2026-12-07T20:03:25+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Set-structured candidate encoder.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Deep+Sets&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:03:25+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (DBLP id where present)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Deep+Sets&per-page=3",
+     "retrieved_at": "2026-12-07T20:03:26+00:00",
+     "confirms": "OpenAlex /works?search: title, year, venue, authors"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2502.13923%2C1406.1078%2C1912.01703%2C1703.06114%2C1711.05101%2C2006.14171",
+     "retrieved_at": "2026-12-07T20:06:32+00:00",
+     "confirms": "arXiv API: exact author list and the author comment naming the venue"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "huang2022masking",
+   "theme": "methods",
+   "bibtex_type": "inproceedings",
+   "title": "A Closer Look at Invalid Action Masking in Policy Gradient Algorithms",
+   "authors": [
+    "Shengyi Huang",
+    "Santiago Ontañón"
+   ],
+   "year": 2022,
+   "venue": "Proceedings of the International Florida Artificial Intelligence Research Society Conference (FLAIRS)",
+   "ids": {
+    "arxiv": "2006.14171",
+    "doi": "10.32473/flairs.v35i.130584",
+    "s2_paperId": "eabfb0c3e3791288c25bffcf22c4f4668fdb3fdb",
+    "s2_corpusId": 220055586,
+    "dblp": "conf/flairs/HuangO22"
+   },
+   "retrieved_at": "2026-12-07T20:03:37+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Masked PPO updates under the stored mask.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=A+Closer+Look+at+Invalid+Action+Masking+in+Policy+Gradient+Algorithms&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:03:37+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (DBLP id where present)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=A+Closer+Look+at+Invalid+Action+Masking+in+Policy+Gradient+Algorithms&per-page=3",
+     "retrieved_at": "2026-12-07T20:03:38+00:00",
+     "confirms": "OpenAlex /works?search: title, year, venue, authors"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=A+Closer+Look+at+Invalid+Action+Masking+in+Policy+Gradient+Algorithms&rows=3",
+     "retrieved_at": "2026-12-07T20:03:37+00:00",
+     "confirms": "Crossref bibliographic search: DOI, container, volume, pages"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2502.13923%2C1406.1078%2C1912.01703%2C1703.06114%2C1711.05101%2C2006.14171",
+     "retrieved_at": "2026-12-07T20:06:32+00:00",
+     "confirms": "arXiv API: exact author list and the author comment naming the venue"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "bai2025qwen25vl",
+   "theme": "methods",
+   "bibtex_type": "article",
+   "title": "Qwen2.5-VL Technical Report",
+   "authors": [
+    "Shuai Bai",
+    "Keqin Chen",
+    "Xuejing Liu",
+    "Jialin Wang",
+    "Wenbin Ge",
+    "Sibo Song",
+    "Kai Dang",
+    "Peng Wang",
+    "Shijie Wang",
+    "Jun Tang",
+    "Humen Zhong",
+    "Yuanzhi Zhu",
+    "Mingkun Yang",
+    "Zhaohai Li",
+    "Jianqiang Wan",
+    "Pengfei Wang",
+    "Wei Ding",
+    "Zheren Fu",
+    "Yiheng Xu",
+    "Jiabo Ye",
+    "Xi Zhang",
+    "Tianbao Xie",
+    "Zesen Cheng",
+    "Hang Zhang",
+    "Zhibo Yang",
+    "Haiyang Xu",
+    "Junyang Lin"
+   ],
+   "year": 2025,
+   "venue": "arXiv preprint arXiv:2502.13923",
+   "ids": {
+    "arxiv": "2502.13923",
+    "doi": null,
+    "s2_paperId": "f61cc9b5583c6295d5cd756ec0f34e4c003aab29",
+    "s2_corpusId": 276449796,
+    "dblp": "journals/corr/abs-2502-13923"
+   },
+   "retrieved_at": "2026-12-07T20:03:35+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Zero-shot VLM baseline (qwen2.5vl:7b served locally).",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Qwen2.5-VL+Technical+Report&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:03:35+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (DBLP id where present)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Qwen2.5-VL+Technical+Report&per-page=3",
+     "retrieved_at": "2026-12-07T20:03:35+00:00",
+     "confirms": "OpenAlex /works?search: title, year, venue, authors"
+    },
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2502.13923%2C1406.1078%2C1912.01703%2C1703.06114%2C1711.05101%2C2006.14171",
+     "retrieved_at": "2026-12-07T20:06:32+00:00",
+     "confirms": "arXiv API: exact author list and the author comment naming the venue"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "youden1950index",
+   "theme": "methods",
+   "bibtex_type": "article",
+   "title": "Index for Rating Diagnostic Tests",
+   "authors": [
+    "W. J. Youden"
+   ],
+   "year": 1950,
+   "venue": "Cancer",
+   "ids": {
+    "arxiv": null,
+    "doi": "10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3",
+    "s2_paperId": "cd69b4cb74582a5a20963c7790fcd98a735528df",
+    "s2_corpusId": 43532502,
+    "dblp": null
+   },
+   "retrieved_at": "2026-12-07T20:03:32+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Threshold selection (Youden's J).",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Index+for+rating+diagnostic+tests&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:03:32+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (DBLP id where present)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Index+for+rating+diagnostic+tests&per-page=3",
+     "retrieved_at": "2026-12-07T20:03:33+00:00",
+     "confirms": "OpenAlex /works?search: title, year, venue, authors"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=Index+for+rating+diagnostic+tests&rows=3",
+     "retrieved_at": "2026-12-07T20:03:32+00:00",
+     "confirms": "Crossref bibliographic search: DOI, container, volume, pages"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "holm1979simple",
+   "theme": "methods",
+   "bibtex_type": "article",
+   "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+   "authors": [
+    "Sture Holm"
+   ],
+   "year": 1979,
+   "venue": "Scandinavian Journal of Statistics",
+   "ids": {
+    "arxiv": null,
+    "doi": "10.2307/4615733",
+    "s2_paperId": "b0ebbcf713b3ddf3f94325bc58dc39ff76fdc412",
+    "s2_corpusId": 122415379,
+    "dblp": null
+   },
+   "retrieved_at": "2026-12-07T20:03:33+00:00",
+   "title_match_ratio": 100,
+   "relevance": "Holm correction of the paired comparisons.",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=A+Simple+Sequentially+Rejective+Multiple+Test+Procedure&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-07T20:03:33+00:00",
+     "confirms": "S2 /paper/search/match: title, year, venue, authors, externalIds (DBLP id where present)"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=A+Simple+Sequentially+Rejective+Multiple+Test+Procedure&per-page=3",
+     "retrieved_at": "2026-12-07T20:03:34+00:00",
+     "confirms": "OpenAlex /works?search: title, year, venue, authors"
+    }
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "blender2026",
+   "theme": "methods",
+   "bibtex_type": "misc",
+   "title": "Blender 5.2 LTS: A 3D Modelling and Rendering Package",
+   "authors": [
+    "Blender Online Community"
+   ],
+   "year": 2026,
+   "venue": "Blender Foundation",
+   "ids": {},
+   "retrieved_at": "2026-12-07T20:12:49+00:00",
+   "title_match_ratio": null,
+   "relevance": "The application used as the testbed (software citation).",
+   "pre_existing_key": false,
+   "verified_via": [
+    {
+     "api": "local application bundle",
+     "query_url": "/Applications/Blender.app/Contents/Info.plist",
+     "retrieved_at": "2026-12-07T20:12:00+00:00",
+     "confirms": "version string '5.2.3 2026-10-22, Blender Foundation'"
+    },
+    {
+     "api": "experiment record",
+     "query_url": "experiments/data/blender_summary.json",
+     "retrieved_at": "2026-12-07T20:12:00+00:00",
+     "confirms": "blender_version 5.2.3 LTS used for every episode"
+    },
+    {
+     "api": "HTTP HEAD",
+     "query_url": "https://www.blender.org/",
+     "retrieved_at": "2026-12-07T20:12:49+00:00",
+     "confirms": "official site; it answered HTTP 403 to the automated request, so only the URL is cited"
+    }
+   ],
+   "added": "2026-12-07"
+  }
+ ],
+ "verified_not_included": [
+  {
+   "title": "MacArena: Benchmarking Computer Use Agents on an Online macOS Environment",
+   "authors": "Muryn, V.; Shamrai, M.; Mazepa, S.; Khodysko, Y.",
+   "venue": "arXiv preprint (ICML 2026 AIWILD workshop)",
+   "year": 2026,
+   "ids": {
+    "arxiv": "2606.06560"
+   },
+   "reason": "Cap of 50; macOSWorld (NeurIPS 2025) already covers macOS. MacArena: 421 tasks over 50 apps on Apple-Silicon virtualization (the transfer benchmark named in idea.md).",
+   "verified_via": [
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2606.06560",
+     "retrieved_at": "2026-12-06T17:02:51+00:00"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=MacArena&filter=publication_year%3A2024-2026&per-page=10&sort=relevance_score%3Adesc",
+     "retrieved_at": "2026-12-06T17:01:32+00:00"
+    }
+   ]
+  },
+  {
+   "title": "AppDeltaWorld: Transition-Grounded Delta Code World Model for Mobile GUI Agents",
+   "authors": "Xu, W. et al. (9 authors)",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "ids": {
+    "arxiv": "2608.05891"
+   },
+   "reason": "Cap of 50; arXiv-only. Predicts the next GUI as a code (HTML) delta, relevant to state-delta prediction.",
+   "verified_via": [
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2608.05891",
+     "retrieved_at": "2026-12-06T17:02:55+00:00"
+    }
+   ]
+  },
+  {
+   "title": "UFO: A UI-Focused Agent for Windows OS Interaction",
+   "authors": "Zhang, C. et al. (12 authors)",
+   "venue": "NAACL 2025 (Long), pp. 597-622",
+   "year": 2025,
+   "ids": {
+    "doi": "10.18653/v1/2025.naacl-long.26",
+    "arxiv": "2402.07939"
+   },
+   "reason": "Cap of 50 (Agent S kept as the extra GUI agent). Uses screenshots plus Windows control information.",
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=UFO%3A+A+UI-Focused+Agent+for+Windows+OS+Interaction&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:42+00:00"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=UFO%3A+A+UI-Focused+Agent+for+Windows+OS+Interaction&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:06+00:00"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works/10.18653/v1/2025.naacl-long.26",
+     "retrieved_at": "2026-12-06T17:04:53+00:00"
+    }
+   ]
+  },
+  {
+   "title": "Ferret-UI: Grounded Mobile UI Understanding with Multimodal LLMs",
+   "authors": "You, K. et al. (8 authors)",
+   "venue": "ECCV 2024 (LNCS), pp. 240-255",
+   "year": 2024,
+   "ids": {
+    "doi": "10.1007/978-3-031-73039-9_14",
+    "arxiv": "2404.05719"
+   },
+   "reason": "Cap of 50; mobile UI understanding, less central.",
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Ferret-UI%3A+Grounded+Mobile+UI+Understanding+with+Multimodal+LLMs&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:49:44+00:00"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Ferret-UI%3A+Grounded+Mobile+UI+Understanding+with+Multimodal+LLMs&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:06+00:00"
+    },
+    {
+     "api": "Crossref REST API",
+     "query_url": "https://api.crossref.org/works?query.bibliographic=Ferret-UI%3A+Grounded+Mobile+UI+Understanding+with+Multimodal+LLMs&rows=5",
+     "retrieved_at": "2026-12-06T16:55:27+00:00"
+    }
+   ]
+  },
+  {
+   "title": "Avoiding Side Effects By Considering Future Tasks",
+   "authors": "Krakovna, V.; Orseau, L.; Ngo, R.; Martic, M.; Legg, S.",
+   "venue": "NeurIPS 2020",
+   "year": 2020,
+   "ids": {
+    "arxiv": "2010.07877"
+   },
+   "reason": "Cap of 50; one Krakovna et al. paper (relative reachability, closest to reversibility) kept.",
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Avoiding+Side+Effects+By+Considering+Future+Tasks&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:51:03+00:00"
+    },
+    {
+     "api": "OpenAlex API",
+     "query_url": "https://api.openalex.org/works?search=Avoiding+Side+Effects+By+Considering+Future+Tasks&per-page=5",
+     "retrieved_at": "2026-12-06T16:55:17+00:00"
+    }
+   ]
+  },
+  {
+   "title": "Approximate Shielding of Atari Agents for Safe Exploration",
+   "authors": "Goodall, A. W.; Belardinelli, F.",
+   "venue": "arXiv / ALA workshop at AAMAS 2023",
+   "year": 2023,
+   "ids": {
+    "arxiv": "2304.11104"
+   },
+   "reason": "Superseded by the peer-reviewed ECAI 2023 paper (goodall2023approximate).",
+   "verified_via": [
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2304.11104",
+     "retrieved_at": "2026-12-06T17:02:58+00:00"
+    }
+   ]
+  },
+  {
+   "title": "World Models",
+   "authors": "Ha, D.; Schmidhuber, J.",
+   "venue": "arXiv:1803.10122",
+   "year": 2018,
+   "ids": {
+    "arxiv": "1803.10122"
+   },
+   "reason": "Cited via its NeurIPS 2018 version (ha2018world).",
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=World+Models&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:09+00:00"
+    }
+   ]
+  },
+  {
+   "title": "Mastering Diverse Domains through World Models",
+   "authors": "Hafner, D.; Pasukonis, J.; Ba, J.; Lillicrap, T.",
+   "venue": "arXiv:2301.04104",
+   "year": 2023,
+   "ids": {
+    "arxiv": "2301.04104"
+   },
+   "reason": "Cited via its Nature 2025 version (hafner2025dreamerv3).",
+   "verified_via": [
+    {
+     "api": "Semantic Scholar Graph API",
+     "query_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=Mastering+Diverse+Domains+through+World+Models&fields=title%2Cauthors%2Cyear%2Cvenue%2CpublicationVenue%2CexternalIds%2CpublicationDate%2Cjournal%2Cabstract%2CpublicationTypes",
+     "retrieved_at": "2026-12-06T16:50:18+00:00"
+    }
+   ]
+  },
+  {
+   "title": "AgentHazard: A Benchmark for Evaluating Harmful Behavior in Computer-Use Agents",
+   "authors": "Yunhao Feng; Yifan Ding; Yingshui Tan; Xingjun Ma; Yige Li; Yutao Wu; Yifeng Gao; Kun Zhai; Yanming Guo",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "ids": {
+    "arxiv": "2604.02947"
+   },
+   "reason": "Computer-use harm benchmark under adversarial attack strategies; OS-Harm and the benign-input study (jones2026benign) cover the motivation.",
+   "verified_via": [
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2611.02815%2C2610.11942%2C2607.26041%2C2506.07672%2C2604.02947%2C2609.36923%2C2609.00048%2C2610.14228%2C2202.09516%2C2504.13936%2C2601.04035%2C2602.08235%2C2610.27954",
+     "retrieved_at": "2026-12-07T20:01:50+00:00",
+     "confirms": "arXiv API: title, authors, date, abstract"
+    }
+   ]
+  },
+  {
+   "title": "GUI-CC: Benchmarking Contextual Consistency of GUI World Models as Agent Environments",
+   "authors": "Lin Fu; Zheyuan Yang; Tianhui Zhang; Jinbiao Wei; Guo Gan; Boxu Liu; Yilun Zhao; Yu Rong",
+   "venue": "EMNLP 26 Findings",
+   "year": 2026,
+   "ids": {
+    "arxiv": "2609.00048"
+   },
+   "reason": "Benchmark of multi-step consistency of generative GUI world models; we train no generative world model.",
+   "verified_via": [
+    {
+     "api": "arXiv API",
+     "query_url": "https://export.arxiv.org/api/query?id_list=2609.00048",
+     "retrieved_at": "2026-12-07T20:01:59+00:00",
+     "confirms": "arXiv API: title, authors, date, abstract"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  {
+   "item": "DBLP cross-check (all entries)",
+   "detail": "dblp.org, dblp.uni-trier.de and dblp.dagstuhl.de all returned an anti-bot challenge page (HTTP 202) to API requests; DBLP keys reported inside S2 responses were used as secondary venue evidence instead."
+  }
+ ],
+ "updated_at": "2026-12-07T20:13:43+00:00",
+ "resolved": [
+  {
+   "item": "First author 'Alex Ray' of ray2019safetygym",
+   "resolution": "Confirmed on 2026-12-07 against the OpenAI PDF (https://cdn.openai.com/safexp-short.pdf): Alex Ray*, Joshua Achiam*, Dario Amodei, OpenAI (* equal contribution)."
+  }
+ ],
+ "pool_cross_verification": {
+  "pool": "citation_pool.json (55 Intro + Related Work papers, incl. schulman2017ppo and vanhasselt2016ddqn cited at first mention)",
+  "summary": {
+   "high": 53,
+   "medium": 1,
+   "low": 1,
+   "conflict": 0
+  },
+  "retracted_count": 0,
+  "notes": {
+   "altman1999cmdp": "medium: the indexed DOI 10.1201/9781315140223 is the 2021 Routledge reissue; the 1999 Chapman & Hall edition is cited.",
+   "ray2019safetygym": "low: OpenAI technical report without a DOI, so Crossref/OpenAlex have no record; confirmed against the OpenAI PDF (see resolved)."
+  }
+ }
+}

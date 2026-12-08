@@ -17,3 +17,12 @@ directory before you start. Optional figures go in `figures/`.
 
 See `skills/paper-orchestra/references/io-contract.md` in the repo for the
 exact schemas of each file.
+
+## AAAI-27 Author Kit files (checked 2026-12-07 against aaai.org/authorkit27/)
+
+- `aaai2027.sty`, `aaai2027.bst`: byte-identical to the official kit.
+- `ReproducibilityChecklist.tex`: the official checklist, unmodified (SHA-256
+  `06a3459158089bf1c64b738986118f1d1566e816da4b710c6397561e33c3d5e6`).
+  - Fill in a copy as `final/ReproducibilityChecklist.tex` at Step 6. Replace
+    only the "Type your response here" lines.
+  - AAAI asks for it to be uploaded separately from the paper.
