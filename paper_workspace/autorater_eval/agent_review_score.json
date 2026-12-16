@@ -1,0 +1,48 @@
+{
+  "paper_title": "Look Before You Click: Action-Conditioned GUI World Models as Safety Shields for Reinforcement Learning",
+  "axis_scores": {
+    "scientific_depth": {
+      "score": 72,
+      "justification": "The paper demonstrates strong empirical rigor across 260 runs (5 seeds, paired t-tests, 2,000-draw episode-cluster bootstrap with Holm correction), diagnoses a genuine DOM information leak in MiniWoB++, and provides an honest failure taxonomy in Section 5.7. However, the 50 real-Blender RL runs were not executed, leaving closed-loop RL validated only on synthetic/injected web testbeds, and every screen-only arm predicts Blender reversibility near chance (AUROC 0.49-0.56)."
+    },
+    "technical_execution": {
+      "score": 76,
+      "justification": "Data collection in unmodified Blender 5.2.3 LTS with a read-only Python oracle and depth-2 live undo search (9,991 actions), the de-confounded PPO/DDQN 2x2 factorial with head and history ablations, validation-only Youden-J threshold calibration, and the Qwen2.5-VL 7B latency/accuracy comparison are well engineered. Execution is held back by omitting the Blender RL runs and underspecifying the Blender CNN/AX architecture and the task-adapted shield procedure in Section 5.3."
+    },
+    "logical_flow": {
+      "score": 80,
+      "justification": "Sections transition smoothly from problem motivation through Background, Related Work, Pipeline (Figure 1), Algorithm 1, and experimental progression. The narrative arc from MiniWoB++ (Section 5.4) to information-leak diagnosis (Section 5.5) to held-out Web QA (Section 5.6) and failure analysis (Section 5.7) is cohesive and well signposted."
+    },
+    "writing_clarity": {
+      "score": 82,
+      "justification": "Prose is concise, precise, and free of filler, with clear definitions of the constrained POMDP, cost function (Eq. 3), and shielding algorithm (Algorithm 1). Section 5.7 articulates the exact boundary conditions for shield success and failure cleanly."
+    },
+    "evidence_presentation": {
+      "score": 78,
+      "justification": "Tables 1-4 and Figures 1-6 are tightly integrated with the text, report 95% confidence intervals, and include an impactful latency-versus-F1 plot (Figure 4). Minor deductions apply for clipped zero labels on the y-spines of Figure 5, slight label overlap in Figure 6, and the absence of a per-control-type breakdown in Blender."
+    },
+    "academic_style": {
+      "score": 74,
+      "justification": "The tone is mature, objective, and non-defensive, with transparent limitations and reproducibility checks (171 passing unit tests and 8/8 exact re-runs). For conference submission, course-report framing ('CS 5180 Project Report', 'This project asks...', Section 7 Division of Work) must be removed and the post-commit code released."
+    }
+  },
+  "strengths": [
+    "Exactly labelled 9,991-action dataset in real, unmodified Blender 5.2.3 LTS using read-only application state and live bounded undo search (depth <= 2).",
+    "Compelling zero-shot VLM comparison: compact A3 world model outperforms Qwen2.5-VL 7B by +0.401 macro-F1 [0.340, 0.460] at ~700x lower median latency (<5 ms vs. 3,285 ms).",
+    "Clean de-confounded 2x2 Safe RL evaluation across both PPO and Double DQN (5 seeds, 1,500 episodes, 260 total runs) with refusal-only, irreversibility-only, and no-history ablations.",
+    "Exemplary scientific integrity: diagnosing the MiniWoB++ focused/tampered DOM leak, building the hidden-unlock variant (33% no-history vs. 99% with history), and reporting negative Blender history/reversibility findings honestly."
+  ],
+  "weaknesses": [
+    "The 50 Blender safe-RL runs are missing, so real-application closed-loop RL remains unverified despite Blender being the headline real-app testbed.",
+    "Literature review is severely under-cited for a conference venue (15 references vs. ~59 venue average) and omits direct GUI world-model competitors (WMA, WebDreamer) and desktop safety benchmarks (OS-Harm, VisualWebArena).",
+    "Section 5.3 references a 'task-adapted shield' that improves cost recall from 0.000-0.209 to 60.4-67.1% without formally specifying the adaptation mechanism or data split.",
+    "Minor visual polish issues in Figure 5 (clipped '0' tick/bar labels) and Figure 6 (overlapping WM-Shield/Oracle-Shield curve labels), plus course-report metadata that breaks double-blind anonymity."
+  ],
+  "questions": [
+    "How exactly is the 'task-adapted shield' in Section 5.3 trained or adapted on Blender validation scenes, and does it risk leaking validation labels into threshold tuning?",
+    "Why did H=4 interaction history significantly degrade Blender world-model performance in 14 of 45 Holm-corrected tests, and would an explicit action-only or event-filtered history fix this?",
+    "When the 50 Blender safe-RL runs are completed, does the task-adapted refusal shield alone suffice given near-chance reversibility AUROC (0.51)?"
+  ],
+  "decision": "Borderline",
+  "overall_score": 76.9
+}

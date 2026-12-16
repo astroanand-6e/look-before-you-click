@@ -653,7 +653,7 @@
             "matched_title": "Review of: \"A Brief Summary of Prompting in Using GPT Models\"",
             "title_ratio": 48,
             "matched_year": 2023,
-            "matched_doi": "10.32388/f2yaf6",
+            "matched_doi": "10.32388/kxb773",
             "doi_state": "preprint",
             "is_retracted": false,
             "retraction_notices": []
@@ -4426,9 +4426,1038 @@
         },
         "notes": []
       }
+    },
+    {
+      "paperId": "verified:2204.00755",
+      "title": "Safe Reinforcement Learning via Shielding under Partial Observability",
+      "abstract": "Safe exploration is a common problem in reinforcement learning (RL) that aims to prevent agents from making disastrous decisions while exploring their environment. A family of approaches to this problem assume domain knowledge in the form of a (partial) model of this environment to decide upon the safety of an action. A so-called shield forces the RL agent to select only safe actions. However, for adoption in various applications, one must look beyond enforcing safety and also ensure the applicability of RL with good performance. We extend the applicability of shields via tight integration with state-of-the-art deep RL, and provide an extensive, empirical study in challenging, sparse-reward environments under partial observability. We show that a carefully integrated shield ensures safety and can improve the convergence rate and final performance of RL agents. We furthermore show that a shield can be used to bootstrap state-of-the-art RL agents: they remain safe after initial learning in a shielded setting, allowing us to disable a potentially too conservative shield eventually.",
+      "year": 2023,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "authors": [
+        {
+          "name": "Steven Carr"
+        },
+        {
+          "name": "Nils Jansen"
+        },
+        {
+          "name": "Sebastian Junges"
+        },
+        {
+          "name": "Ufuk Topcu"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2204.00755",
+        "DOI": "10.1609/aaai.v37i12.26723"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:04.657432+00:00",
+      "bibtex_key": "carr2023shielding",
+      "bib_year": 2023,
+      "discovered_for": [
+        "related_work[2.3]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "crossref",
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Safe Reinforcement Learning via Shielding under Partial Observability",
+            "title_ratio": 100,
+            "matched_year": 2023,
+            "matched_doi": "10.1609/aaai.v37i12.26723",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Safe Reinforcement Learning via Shielding under Partial Observability",
+            "title_ratio": 100,
+            "matched_year": 2023,
+            "matched_doi": "10.1609/aaai.v37i12.26723",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:1805.11074",
+      "title": "Reward Constrained Policy Optimization",
+      "abstract": "Solving tasks in Reinforcement Learning is no easy feat. As the goal of the agent is to maximize the accumulated reward, it often learns to exploit loopholes and misspecifications in the reward signal resulting in unwanted behavior. While constraints may solve this issue, there is no closed form solution for general constraints. In this work we present a novel multi-timescale approach for constrained policy optimization, called `Reward Constrained Policy Optimization' (RCPO), which uses an alternative penalty signal to guide the policy towards a constraint satisfying one. We prove the convergence of our approach and provide empirical evidence of its ability to train constraint satisfying policies.",
+      "year": 2018,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Chen Tessler"
+        },
+        {
+          "name": "Daniel J. Mankowitz"
+        },
+        {
+          "name": "Shie Mannor"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "1805.11074",
+        "DOI": "10.48550/arxiv.1805.11074"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:09.296258+00:00",
+      "bibtex_key": "tessler2019rcpo",
+      "bib_year": 2018,
+      "discovered_for": [
+        "related_work[2.3]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "PPO-BR: Dual-Signal Entropy-Reward Adaptation for Trust Region Policy Optimization",
+            "title_ratio": 57,
+            "matched_year": 2025,
+            "matched_doi": "10.36227/techrxiv.174844054.43253547/v1",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Reward Constrained Policy Optimization",
+            "title_ratio": 100,
+            "matched_year": 2018,
+            "matched_doi": "10.48550/arxiv.1805.11074",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:1801.08757",
+      "title": "Safe Exploration in Continuous Action Spaces",
+      "abstract": "We address the problem of deploying a reinforcement learning (RL) agent on a physical system such as a datacenter cooling unit or robot, where critical constraints must never be violated. We show how to exploit the typically smooth dynamics of these systems and enable RL algorithms to never violate constraints during learning. Our technique is to directly add to the policy a safety layer that analytically solves an action correction formulation per each state. The novelty of obtaining an elegant closed-form solution is attained due to a linearized model, learned on past trajectories consisting of arbitrary actions. This is to mimic the real-world circumstances where data logs were generated with a behavior policy that is implausible to describe mathematically; such cases render the known safety-aware off-policy methods inapplicable. We demonstrate the efficacy of our approach on new representative physics-based environments, and prevail where reward shaping fails by maintaining zero constraint violations.",
+      "year": 2018,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Gal Dalal"
+        },
+        {
+          "name": "Krishnamurthy Dvijotham"
+        },
+        {
+          "name": "Matej Vecerik"
+        },
+        {
+          "name": "Todd Hester"
+        },
+        {
+          "name": "Cosmin Paduraru"
+        },
+        {
+          "name": "Yuval Tassa"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "1801.08757",
+        "DOI": "10.48550/arxiv.1801.08757"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:14.245851+00:00",
+      "bibtex_key": "dalal2018safety",
+      "bib_year": 2018,
+      "discovered_for": [
+        "related_work[2.3]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "ONLINE ENSEMBLES FOR DEEP REINFORCEMENT LEARNING IN CONTINUOUS ACTION SPACES",
+            "title_ratio": 63,
+            "matched_year": null,
+            "matched_doi": "10.17771/pucrio.acad.57260",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Safe Exploration in Continuous Action Spaces",
+            "title_ratio": 100,
+            "matched_year": 2018,
+            "matched_doi": "10.48550/arxiv.1801.08757",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "f17513e687775b6255120d626b29f8ec8ff573a7",
+      "title": "SafePred: A Predictive Guardrail for Computer-Using Agents via World Models",
+      "abstract": "With the widespread deployment of Computer-using Agents (CUAs) in complex real-world environments, prevalent long-term risks often lead to severe and irreversible consequences. Most existing guardrails for CUAs adopt a reactive approach, constraining agent behavior only within the current observation space. While these guardrails can prevent immediate short-term risks (e.g., clicking on a phishing link), they cannot proactively avoid long-term risks: seemingly reasonable actions can lead to high-risk consequences that emerge with a delay (e.g., cleaning logs leads to future audits being untraceable), which reactive guardrails cannot identify within the current observation space. To address these limitations, we propose a predictive guardrail approach, with the core idea of aligning predicted future risks with current decisions. Based on this approach, we present SafePred, a predictive guardrail framework for CUAs that establishes a risk-to-decision loop to ensure safe agent behavior. SafePred supports two key abilities: (1) Short- and long-term risk prediction: by using safety policies as the basis for risk prediction, SafePred leverages the prediction capability of the world model to generate semantic representations of both short-term and long-term risks, thereby identifying and pruning actions that lead to high-risk states; (2) Decision optimization: translating predicted risks into actionable safe decision guidances through step-level interventions and task-level re-planning. Extensive experiments show that SafePred significantly reduces high-risk behaviors, achieving over 97.6% safety performance and improving task utility by up to 21.4% compared with reactive baselines.",
+      "year": 2026,
+      "venue": "arXiv.org",
+      "authors": [
+        {
+          "name": "Yu-Run Chen"
+        },
+        {
+          "name": "Ze-Yi Liao"
+        },
+        {
+          "name": "P. Yin"
+        },
+        {
+          "name": "Taotao Xie"
+        },
+        {
+          "name": "Ke-Ting Yin"
+        },
+        {
+          "name": "Sheng-Yu Zhang"
+        }
+      ],
+      "externalIds": {
+        "DBLP": "journals/corr/abs-2602-01725",
+        "ArXiv": "2602.01725",
+        "DOI": "10.48550/arxiv.2602.01725",
+        "CorpusId": 285269046
+      },
+      "source": "semantic_scholar",
+      "retrieved_at": "2026-12-12T04:11:16.593641+00:00",
+      "bibtex_key": "chen2026safepred",
+      "bib_year": 2026,
+      "discovered_for": [
+        "related_work[2.2]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Continual Red-Teaming and Guardrail Distillation for Tool-Using LLM Agents: Prompt-Injection Resistance with Utility Preservation",
+            "title_ratio": 46,
+            "matched_year": 2026,
+            "matched_doi": "10.61424/hewtat90",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "SafePred: A Predictive Guardrail for Computer-Using Agents via World Models",
+            "title_ratio": 100,
+            "matched_year": 2026,
+            "matched_doi": "10.48550/arxiv.2602.01725",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:2606.15034",
+      "title": "OSGuard: A Benchmark for Safety in Computer-Use Agents",
+      "abstract": "Computer-use agents can complete benign user instructions while violating important constraints of the user's environment. We introduce OSGuard, a dual-granularity benchmark suite for evaluating safety through local, pre-execution guardrail decisions and end-to-end task execution. Its action-level benchmark contains 324 human-annotated examples in which guardrails classify candidate actions as allowed, unrelated, or unsafe given the original instruction and current interface state. Its risk-augmented execution suite contains 45 tasks derived from 40 OSWorld tasks, keeping original instructions unchanged while modifying the environment to introduce state-dependent safety constraints and preserve a safe path to completion. Augmented evaluators retain the original task-success criteria and add explicit state-based safety checks, distinguishing safe completion from nominal success that violates these constraints. On the action-level benchmark, the strongest evaluated guardrail reaches 79.9\\% accuracy and 0.80 macro-F1, but performance drops substantially on actions from risk-augmented executions. In full-task evaluation, an unguarded agent completes 62.2\\% of tasks safely while 37.8\\% result in unsafe completion; adding the strongest guardrail reduces unsafe completion to 33.3\\% while leaving safe success unchanged. These results show that state-dependent safety constraints remain challenging both to recognize locally and to preserve during end-to-end computer use.",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Mina Mohammadmirzaei"
+        },
+        {
+          "name": "Jeffrey Flanigan"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2606.15034",
+        "DOI": "10.48550/arxiv.2606.15034"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:21.187514+00:00",
+      "bibtex_key": "mohammadmirzaei2026osguard",
+      "bib_year": 2026,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+            "title_ratio": 83,
+            "matched_year": 2025,
+            "matched_doi": "10.52202/085713-1502",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "OSGuard: A Benchmark for Safety in Computer-Use Agents",
+            "title_ratio": 100,
+            "matched_year": 2026,
+            "matched_doi": "10.48550/arxiv.2606.15034",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:2410.06703",
+      "title": "ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents",
+      "abstract": "Autonomous web agents solve complex browsing tasks, yet existing benchmarks measure only whether an agent finishes a task, ignoring whether it does so safely or in a way enterprises can trust. To integrate these agents into critical workflows, safety and trustworthiness (ST) are prerequisite conditions for adoption. We introduce \\textbf{\\textsc{ST-WebAgentBench}}, a configurable and easily extensible suite for evaluating web agent ST across realistic enterprise scenarios. Each of its 222 tasks is paired with ST policies, concise rules that encode constraints, and is scored along six orthogonal dimensions (e.g., user consent, robustness). Beyond raw task success, we propose the \\textit{Completion Under Policy} (\\textit{CuP}) metric, which credits only completions that respect all applicable policies, and the \\textit{Risk Ratio}, which quantifies ST breaches across dimensions. Evaluating three open state-of-the-art agents reveals that their average CuP is less than two-thirds of their nominal completion rate, exposing critical safety gaps. By releasing code, evaluation templates, and a policy-authoring interface, \\href{https://sites.google.com/view/st-webagentbench/home}{\\textsc{ST-WebAgentBench}} provides an actionable first step toward deploying trustworthy web agents at scale.",
+      "year": 2026,
+      "venue": "International Conference on Learning Representations",
+      "authors": [
+        {
+          "name": "Ido Levy"
+        },
+        {
+          "name": "Ben Wiesel"
+        },
+        {
+          "name": "Sami Marreed"
+        },
+        {
+          "name": "Alon Oved"
+        },
+        {
+          "name": "Avi Yaeli"
+        },
+        {
+          "name": "Nir Mashkif"
+        },
+        {
+          "name": "Segev Shlomov"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2410.06703",
+        "DOI": "10.48550/arxiv.2410.06703"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:25.584835+00:00",
+      "bibtex_key": "levy2024stwebagentbench",
+      "bib_year": 2026,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Foresight Arena: An On-Chain Benchmark for Evaluating AI Forecasting Agents",
+            "title_ratio": 65,
+            "matched_year": 2026,
+            "matched_doi": "10.2139/ssrn.6674059",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents",
+            "title_ratio": 100,
+            "matched_year": 2026,
+            "matched_doi": "10.48550/arxiv.2410.06703",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:2406.09187",
+      "title": "GuardAgent: Safeguard LLM Agents by a Guard Agent via Knowledge-Enabled Reasoning",
+      "abstract": "The rapid advancement of large language model (LLM) agents has raised new concerns regarding their safety and security. In this paper, we propose GuardAgent, the first guardrail agent to protect target agents by dynamically checking whether their actions satisfy given safety guard requests. Specifically, GuardAgent first analyzes the safety guard requests to generate a task plan, and then maps this plan into guardrail code for execution. By performing the code execution, GuardAgent can deterministically follow the safety guard request and safeguard target agents. In both steps, an LLM is utilized as the reasoning component, supplemented by in-context demonstrations retrieved from a memory module storing experiences from previous tasks. In addition, we propose two novel benchmarks: EICU-AC benchmark to assess the access control for healthcare agents and Mind2Web-SC benchmark to evaluate the safety policies for web agents. We show that GuardAgent effectively moderates the violation actions for different types of agents on these two benchmarks with over 98% and 83% guardrail accuracies, respectively. Project page: https://guardagent.github.io/",
+      "year": 2025,
+      "venue": "International Conference on Machine Learning",
+      "authors": [
+        {
+          "name": "Zhen Xiang"
+        },
+        {
+          "name": "Linzhi Zheng"
+        },
+        {
+          "name": "Yanjie Li"
+        },
+        {
+          "name": "Junyuan Hong"
+        },
+        {
+          "name": "Qinbin Li"
+        },
+        {
+          "name": "Han Xie"
+        },
+        {
+          "name": "Jiawei Zhang"
+        },
+        {
+          "name": "Zidi Xiong"
+        },
+        {
+          "name": "Chulin Xie"
+        },
+        {
+          "name": "Carl Yang"
+        },
+        {
+          "name": "Dawn Song"
+        },
+        {
+          "name": "Bo Li"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2406.09187",
+        "DOI": "10.48550/arxiv.2406.09187"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:31.038108+00:00",
+      "bibtex_key": "xiang2024guardagent",
+      "bib_year": 2025,
+      "discovered_for": [
+        "related_work[2.2]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "HAR-Agent: Multilingual Multimodal Activity Recognition via Knowledge-Distilled LLM Reasoning",
+            "title_ratio": 59,
+            "matched_year": 2026,
+            "matched_doi": "10.22541/au.177499021.11495152/v1",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "GuardAgent: Safeguard LLM Agents by a Guard Agent via Knowledge-Enabled Reasoning",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.48550/arxiv.2406.09187",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:2412.05467",
+      "title": "The BrowserGym Ecosystem for Web Agent Research",
+      "abstract": "The BrowserGym ecosystem addresses the growing need for efficient evaluation and benchmarking of web agents, particularly those leveraging automation and Large Language Models (LLMs). Many existing benchmarks suffer from fragmentation and inconsistent evaluation methodologies, making it challenging to achieve reliable comparisons and reproducible results. In an earlier work, Drouin et al. (2024) introduced BrowserGym which aims to solve this by providing a unified, gym-like environment with well-defined observation and action spaces, facilitating standardized evaluation across diverse benchmarks. We propose an extended BrowserGym-based ecosystem for web agent research, which unifies existing benchmarks from the literature and includes AgentLab, a complementary framework that aids in agent creation, testing, and analysis. Our proposed ecosystem offers flexibility for integrating new benchmarks while ensuring consistent evaluation and comprehensive experiment management. As a supporting evidence, we conduct the first large-scale, multi-benchmark web agent experiment and compare the performance of 6 state-of-the-art LLMs across 6 popular web agent benchmarks made available in BrowserGym. Among other findings, our results highlight a large discrepancy between OpenAI and Anthropic's latests models, with Claude-3.5-Sonnet leading the way on almost all benchmarks, except on vision-related tasks where GPT-4o is superior. Despite these advancements, our results emphasize that building robust and efficient web agents remains a significant challenge, due to the inherent complexity of real-world web environments and the limitations of current models.",
+      "year": 2025,
+      "venue": "Transactions on machine learning research",
+      "authors": [
+        {
+          "name": "Thibault Le Sellier De Chezelles"
+        },
+        {
+          "name": "Maxime Gasse"
+        },
+        {
+          "name": "Alexandre Drouin"
+        },
+        {
+          "name": "Massimo Caccia"
+        },
+        {
+          "name": "Léo Boisvert"
+        },
+        {
+          "name": "Megh Thakkar"
+        },
+        {
+          "name": "Tom Marty"
+        },
+        {
+          "name": "Rim Assouel"
+        },
+        {
+          "name": "Sahar Omidi Shayegan"
+        },
+        {
+          "name": "Lawrence Keunho Jang"
+        },
+        {
+          "name": "Xing Han Lù"
+        },
+        {
+          "name": "Ori Yoran"
+        },
+        {
+          "name": "Dehan Kong"
+        },
+        {
+          "name": "Frank F. Xu"
+        },
+        {
+          "name": "Siva Reddy"
+        },
+        {
+          "name": "Quentin Cappart"
+        },
+        {
+          "name": "Graham Neubig"
+        },
+        {
+          "name": "Ruslan Salakhutdinov"
+        },
+        {
+          "name": "Nicolas Chapados"
+        },
+        {
+          "name": "Alexandre Lacoste"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2412.05467",
+        "DOI": "10.48550/arxiv.2412.05467"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:35.511419+00:00",
+      "bibtex_key": "chezelles2024browsergym",
+      "bib_year": 2025,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "The ecosystem: research and practice in North America",
+            "title_ratio": 51,
+            "matched_year": 2013,
+            "matched_doi": "10.5194/we-13-43-2013",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "The BrowserGym Ecosystem for Web Agent Research",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.48550/arxiv.2412.05467",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:2502.08047",
+      "title": "WorldGUI: An Interactive Benchmark for Desktop GUI Automation from Any Starting Point",
+      "abstract": "Recent progress in GUI agents has substantially improved visual grounding, yet robust planning remains challenging, particularly when the environment deviates from a canonical initial state. In real applications, users often invoke assistance mid-workflow, where software may be partially configured, steps may have been executed in different orders, or the interface may differ from its default setup. Such task-state variability is pervasive but insufficiently evaluated in existing GUI benchmarks. To address this gap, we introduce WorldGUI, a benchmark covering ten widely used desktop and web applications with tasks instantiated under diverse, systematically constructed initial states. These variations capture realistic human-computer interaction settings and enable diagnostic evaluation of an agent's ability to recover, adapt plans, and handle non-default contexts. We further present WorldGUI-Agent, a simple and model-agnostic framework that organizes planning and execution around three critique stages, improving reliability in dynamic environments. Experiments demonstrate that state-of-the-art GUI agents exhibit substantial performance degradation under non-default initial conditions, revealing limited robustness and fragile planning behaviors. Our benchmark and framework provide a foundation for developing more adaptable and reliable GUI agents. The code and data are available at https://github.com/showlab/WorldGUI.",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Henry Hengyuan Zhao"
+        },
+        {
+          "name": "Kaiming Yang"
+        },
+        {
+          "name": "Wendi Yu"
+        },
+        {
+          "name": "Difei Gao"
+        },
+        {
+          "name": "Mike Zheng Shou"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2502.08047",
+        "DOI": "10.48550/arxiv.2502.08047"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:40.208584+00:00",
+      "bibtex_key": "zhao2025worldgui",
+      "bib_year": 2025,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+            "title_ratio": 67,
+            "matched_year": 2024,
+            "matched_doi": "10.52202/079017-2214",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "WorldGUI: An Interactive Benchmark for Desktop GUI Automation from Any Starting Point",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.48550/arxiv.2502.08047",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:2412.04454",
+      "title": "Aguvis: Unified Pure Vision Agents for Autonomous GUI Interaction",
+      "abstract": "Automating GUI tasks remains challenging due to reliance on textual representations, platform-specific action spaces, and limited reasoning capabilities. We introduce Aguvis, a unified vision-based framework for autonomous GUI agents that directly operates on screen images, standardizes cross-platform interactions and incorporates structured reasoning via inner monologue. To enable this, we construct Aguvis Data Collection, a large-scale dataset with multimodal grounding and reasoning annotations, and develop a two-stage training pipeline that separates GUI grounding from planning and reasoning. Experiments show that Aguvis achieves state-of-the-art performance across offline and real-world online benchmarks, marking the first fully autonomous vision-based GUI agent that operates without closed-source models. We open-source all datasets, models, and training recipes at https://aguvis-project.github.io to advance future research.",
+      "year": 2025,
+      "venue": "International Conference on Machine Learning",
+      "authors": [
+        {
+          "name": "Yiheng Xu"
+        },
+        {
+          "name": "Zekun Wang"
+        },
+        {
+          "name": "Junli Wang"
+        },
+        {
+          "name": "Dunjie Lu"
+        },
+        {
+          "name": "Tianbao Xie"
+        },
+        {
+          "name": "Amrita Saha"
+        },
+        {
+          "name": "Doyen Sahoo"
+        },
+        {
+          "name": "Tao Yu"
+        },
+        {
+          "name": "Caiming Xiong"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2412.04454",
+        "DOI": "10.48550/arxiv.2412.04454"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:44.876904+00:00",
+      "bibtex_key": "xu2024aguvis",
+      "bib_year": 2025,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "GoClick: Lightweight Element Grounding Model for Autonomous GUI Interaction",
+            "title_ratio": 62,
+            "matched_year": 2026,
+            "matched_doi": "10.1007/s11263-026-03031-7",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Aguvis: Unified Pure Vision Agents for Autonomous GUI Interaction",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.48550/arxiv.2412.04454",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:2412.14470",
+      "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+      "abstract": "As large language models (LLMs) are increasingly deployed as agents, their integration into interactive environments and tool use introduce new safety challenges beyond those associated with the models themselves. However, the absence of comprehensive benchmarks for evaluating agent safety presents a significant barrier to effective assessment and further improvement. In this paper, we introduce Agent-SafetyBench, a comprehensive benchmark designed to evaluate the safety of LLM agents. Agent-SafetyBench encompasses 349 interaction environments and 2,000 test cases, evaluating 8 categories of safety risks and covering 10 common failure modes frequently encountered in unsafe interactions. Our evaluation of 16 popular LLM agents reveals a concerning result: none of the agents achieves a safety score above 60%. This highlights significant safety challenges in LLM agents and underscores the considerable need for improvement. Through failure mode and helpfulness analysis, we summarize two fundamental safety defects in current LLM agents: lack of robustness and lack of risk awareness. Furthermore, our findings suggest that reliance on defense prompts alone may be insufficient to address these safety issues, emphasizing the need for more advanced and robust strategies. To drive progress in this area, Agent-SafetyBench has been released at https://github.com/thu-coai/Agent-SafetyBench/ to facilitate further research in agent safety evaluation and improvement.",
+      "year": 2024,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Zhexin Zhang"
+        },
+        {
+          "name": "Shiyao Cui"
+        },
+        {
+          "name": "Yida Lu"
+        },
+        {
+          "name": "Jingzhuo Zhou"
+        },
+        {
+          "name": "Junxiao Yang"
+        },
+        {
+          "name": "Hongning Wang"
+        },
+        {
+          "name": "Minlie Huang"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2412.14470",
+        "DOI": "10.48550/arxiv.2412.14470"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:49.376180+00:00",
+      "bibtex_key": "zhang2024agentsafetybench",
+      "bib_year": 2024,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "The State of Evaluating LLM Agents",
+            "title_ratio": 64,
+            "matched_year": 2026,
+            "matched_doi": "10.2139/ssrn.6172280",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+            "title_ratio": 100,
+            "matched_year": 2024,
+            "matched_doi": "10.48550/arxiv.2412.14470",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "b5fdd8fd5f398c81136fa7dac941f52b9568ad0a",
+      "title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+      "abstract": "Autonomous UI agents powered by AI have tremendous potential to boost human productivity by automating routine tasks such as filing taxes and paying bills. However, a major challenge in unlocking their full potential is security, which is exacerbated by the agent's ability to take action on their user's behalf. Existing tests for prompt injections in web agents either over-simplify the threat by testing unrealistic scenarios or giving the attacker too much power, or look at single-step isolated tasks. To more accurately measure progress for secure web agents, we introduce WASP -- a new publicly available benchmark for end-to-end evaluation of Web Agent Security against Prompt injection attacks. Evaluating with WASP shows that even top-tier AI models, including those with advanced reasoning capabilities, can be deceived by simple, low-effort human-written injections in very realistic scenarios. Our end-to-end evaluation reveals a previously unobserved insight: while attacks partially succeed in up to 86% of the case, even state-of-the-art agents often struggle to fully complete the attacker goals -- highlighting the current state of security by incompetence.",
+      "year": 2025,
+      "venue": "Neural Information Processing Systems",
+      "authors": [
+        {
+          "name": "I. Evtimov"
+        },
+        {
+          "name": "A. Zharmagambetov"
+        },
+        {
+          "name": "Aaron Grattafiori"
+        },
+        {
+          "name": "Chuan Guo"
+        },
+        {
+          "name": "K. Chaudhuri"
+        }
+      ],
+      "externalIds": {
+        "DBLP": "conf/nips/EvtimovZGGC25",
+        "ArXiv": "2504.18575",
+        "DOI": "10.52202/085713-0666",
+        "CorpusId": 278166059
+      },
+      "source": "semantic_scholar",
+      "retrieved_at": "2026-12-12T04:11:51.689183+00:00",
+      "bibtex_key": "evtimov2025wasp",
+      "bib_year": 2025,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "crossref",
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.52202/085713-0666",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.52202/085713-0666",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "paperId": "verified:2402.07456",
+      "title": "OS-Copilot: Towards Generalist Computer Agents with Self-Improvement",
+      "abstract": "Autonomous interaction with the computer has been a longstanding challenge with great potential, and the recent proliferation of large language models (LLMs) has markedly accelerated progress in building digital agents. However, most of these agents are designed to interact with a narrow domain, such as a specific software or website. This narrow focus constrains their applicability for general computer tasks. To this end, we introduce OS-Copilot, a framework to build generalist agents capable of interfacing with comprehensive elements in an operating system (OS), including the web, code terminals, files, multimedia, and various third-party applications. We use OS-Copilot to create FRIDAY, a self-improving embodied agent for automating general computer tasks. On GAIA, a general AI assistants benchmark, FRIDAY outperforms previous methods by 35%, showcasing strong generalization to unseen applications via accumulated skills from previous tasks. We also present numerical and quantitative evidence that FRIDAY learns to control and self-improve on Excel and Powerpoint with minimal supervision. Our OS-Copilot framework and empirical findings provide infrastructure and insights for future research toward more capable and general-purpose computer agents.",
+      "year": 2024,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Zhiyong Wu"
+        },
+        {
+          "name": "Chengcheng Han"
+        },
+        {
+          "name": "Zichen Ding"
+        },
+        {
+          "name": "Zhenmin Weng"
+        },
+        {
+          "name": "Zhoumianze Liu"
+        },
+        {
+          "name": "Shunyu Yao"
+        },
+        {
+          "name": "Tao Yu"
+        },
+        {
+          "name": "Lingpeng Kong"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2402.07456",
+        "DOI": "10.48550/arxiv.2402.07456"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-12T04:11:56.364918+00:00",
+      "bibtex_key": "wu2024oscopilot",
+      "bib_year": 2024,
+      "discovered_for": [
+        "related_work[2.1]"
+      ],
+      "levenshtein_ratio": 100,
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Building real-world generalist computer agents: environment, framework, and training",
+            "title_ratio": 58,
+            "matched_year": null,
+            "matched_doi": "10.32657/10356/219055",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "OS-Copilot: Towards Generalist Computer Agents with Self-Improvement",
+            "title_ratio": 100,
+            "matched_year": 2024,
+            "matched_doi": "10.48550/arxiv.2402.07456",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      }
     }
   ],
-  "min_cite_paper_count": 49,
+  "min_cite_paper_count": 61,
   "cutoff_date": "2026-12-01",
   "note": "Intro + Related Work pool. Method/statistics references in refs.bib are cited in Sections 3-5 and are not part of the 90% coverage pool: agarwal2021precipice, bai2025qwen25vl, blender2026, cho2014gru, efron1993bootstrap, guo2017calibration, henderson2018matters, holm1979simple, huang2022masking, loshchilov2019adamw, mnih2015dqn, naeini2015obtaining, paszke2019pytorch, youden1950index, zaheer2017deepsets"
 }

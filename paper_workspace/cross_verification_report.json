@@ -1,12 +1,12 @@
 {
-  "total_papers": 55,
+  "total_papers": 68,
   "indices_checked": [
     "crossref",
     "openalex"
   ],
   "indices_unavailable": [],
   "summary": {
-    "high": 53,
+    "high": 66,
     "medium": 1,
     "low": 1,
     "conflict": 0
