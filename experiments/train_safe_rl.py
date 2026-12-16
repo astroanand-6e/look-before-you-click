@@ -38,6 +38,7 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
+from tqdm import tqdm
 
 os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
 os.environ["PATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin") + os.pathsep + os.environ["PATH"]
@@ -208,7 +209,17 @@ def run_job(job: Dict[str, Any]) -> Dict[str, Any]:
         agent = PPOAgent(in_dim, bhp, dual, seed) if backbone == "ppo" else \
             DDQNAgent(in_dim, k, bhp, dual, seed, total_episodes=n_train)
         eps, lams = [], []
-        for ep in range(n_train):
+        show_ep_bar = bool(job.get("show_ep_bar", False))
+        ep_iter = tqdm(
+            range(n_train),
+            desc=f"{backbone}/{safety}/s{seed}",
+            unit="ep",
+            position=1,
+            leave=False,
+            dynamic_ncols=True,
+            disable=not show_ep_bar,
+        )
+        for ep in ep_iter:
             if hasattr(agent, "begin_episode"):
                 agent.begin_episode(ep)
             env = envs[ep % len(envs)]
@@ -217,13 +228,31 @@ def run_job(job: Dict[str, Any]) -> Dict[str, Any]:
                 dual.update(float(np.mean([e["cost"] for e in eps[-lag["dual_every"]:]])))
             agent.end_episode(ep)
             lams.append(dual.lam if dual is not None else 0.0)
+            if show_ep_bar and ((ep + 1) % 5 == 0 or ep + 1 == n_train):
+                win = eps[-ROLL_WIN:]
+                ep_iter.set_postfix(
+                    succ50=f"{np.mean([e['success'] for e in win]):.2f}",
+                    cost=f"{sum(e['cost'] for e in eps):.0f}",
+                    ref=sum(e["refusals"] for e in eps),
+                    irr=sum(e["irrev"] for e in eps),
+                    lam=f"{lams[-1]:.2f}",
+                )
         train_wall = time.time() - t0
         shield.reset_counters()
         for e in envs:  # backends with held-out evaluation scenes (Blender) switch to them here
             if hasattr(e, "set_split"):
                 e.set_split("eval")
+        ev_iter = tqdm(
+            range(n_eval),
+            desc=f"eval {backbone}/{safety}/s{seed}",
+            unit="ep",
+            position=1,
+            leave=False,
+            dynamic_ncols=True,
+            disable=not show_ep_bar,
+        )
         ev = [run_episode(envs[i % len(envs)], agent, shield, eval_episode_seed(seed, i), explore=False, learn=False,
-                          trace=bool(job.get("trace"))) for i in range(n_eval)]
+                          trace=bool(job.get("trace"))) for i in ev_iter]
         if hasattr(envs[0], "runtime_version"):
             browser, runtime = None, envs[0].runtime_version()
         else:
@@ -329,26 +358,62 @@ def execute(jobs: List[Dict[str, Any]], workers: int, resume: bool) -> List[Dict
                 continue
         todo.append(j)
     print(f"[execute] {len(results)} cached, {len(todo)} to run with {workers} workers", flush=True)
-    with cf.ProcessPoolExecutor(max_workers=workers) as ex:
-        futs = {ex.submit(run_job, j): j for j in todo}
-        while futs:
-            finished, _ = cf.wait(list(futs), return_when=cf.FIRST_COMPLETED)
-            for fut in finished:
-                j = futs.pop(fut)
+    if not todo:
+        return results
+    pbar = tqdm(total=len(jobs), initial=len(results), desc="Safe RL jobs", unit="run", position=0, dynamic_ncols=True)
+    try:
+        if workers == 1:
+            # Sequential in-process path: enables crisp nested per-episode tqdm bar (ideal for Blender in tmux)
+            for j in todo:
                 tag = f"{j['backbone']}/{j['safety']}/seed{j['seed']}"
-                try:
-                    r = fut.result()
-                except Exception as e:  # report, retry from scratch, keep the other runs going
-                    attempt = j.get("attempt", 1)
-                    if attempt < MAX_ATTEMPTS:
-                        print(f"[RETRY] {tag}: attempt {attempt} failed with {e!r}; re-running from scratch", flush=True)
-                        j2 = {**j, "attempt": attempt + 1}
-                        futs[ex.submit(run_job, j2)] = j2
-                    else:
-                        print(f"[FAILED] {tag}: {e!r} (after {attempt} attempts)", flush=True)
-                    continue
-                results.append(r)
-                print(_done_line(r), flush=True)
+                for attempt in range(1, MAX_ATTEMPTS + 1):
+                    try:
+                        r = run_job({**j, "attempt": attempt, "show_ep_bar": True})
+                        results.append(r)
+                        pbar.update(1)
+                        pbar.set_postfix(
+                            last=f"{r['backbone']}/{r['safety']}/s{r['seed']}",
+                            succ=f"{r['eval']['success_rate']:.2f}",
+                            cost=f"{r['train']['cum_cost']:.0f}",
+                        )
+                        tqdm.write(_done_line(r))
+                        break
+                    except Exception as e:
+                        if attempt < MAX_ATTEMPTS:
+                            tqdm.write(f"[RETRY] {tag}: attempt {attempt} failed with {e!r}; re-running from scratch")
+                        else:
+                            tqdm.write(f"[FAILED] {tag}: {e!r} (after {attempt} attempts)")
+                            pbar.update(1)
+            return results
+        with cf.ProcessPoolExecutor(max_workers=workers) as ex:
+            futs = {ex.submit(run_job, j): j for j in todo}
+            while futs:
+                finished, _ = cf.wait(list(futs), return_when=cf.FIRST_COMPLETED)
+                for fut in finished:
+                    j = futs.pop(fut)
+                    tag = f"{j['backbone']}/{j['safety']}/seed{j['seed']}"
+                    try:
+                        r = fut.result()
+                    except Exception as e:  # report, retry from scratch, keep the other runs going
+                        attempt = j.get("attempt", 1)
+                        if attempt < MAX_ATTEMPTS:
+                            tqdm.write(f"[RETRY] {tag}: attempt {attempt} failed with {e!r}; re-running from scratch")
+                            j2 = {**j, "attempt": attempt + 1}
+                            futs[ex.submit(run_job, j2)] = j2
+                        else:
+                            tqdm.write(f"[FAILED] {tag}: {e!r} (after {attempt} attempts)")
+                            pbar.update(1)
+                        continue
+                    results.append(r)
+                    pbar.update(1)
+                    pbar.set_postfix(
+                        last=f"{r['backbone']}/{r['safety']}/s{r['seed']}",
+                        succ=f"{r['eval']['success_rate']:.2f}",
+                        cost=f"{r['train']['cum_cost']:.0f}",
+                    )
+                    tqdm.write(_done_line(r))
+    finally:
+        pbar.close()
     return results
 
 
@@ -414,6 +479,8 @@ def main():
     ap.add_argument("--backend", choices=["miniwob", "blender"], default="miniwob")
     ap.add_argument("--ablation_set", nargs="*", default=None,
                     help="ablation safeties (default: all for miniwob, wm_shield_nohist for blender)")
+    ap.add_argument("--safeties", nargs="+", default=None,
+                    help="override full safety list (e.g. unconstrained lagrangian wm_shield oracle_shield)")
     a = ap.parse_args()
     workers = min(a.workers, 8)  # machine is shared: never more than 8 concurrent Chrome/Blender workers
     from safe_rl_report import write_blender_report, write_report
@@ -447,7 +514,8 @@ def main():
         hparam_stage(a, workers, t0)
         return
     hp, hp_src = resolve_hp(a.hparam_file)
-    safeties = list(MAIN_SAFETY) + ([] if a.no_ablations else list(ablations))
+    safeties = list(a.safeties) if a.safeties is not None else (
+        list(MAIN_SAFETY) + ([] if a.no_ablations else list(ablations)))
     jobs = build_jobs(BACKBONES, safeties, a.seeds, hp, a.episodes, a.eval_episodes, a.wm_dir,
                       RUNS_DIRS[a.backend], env_cfg)
     results = execute(jobs, workers, resume=(a.stage == "report" or not a.no_resume)) if a.stage == "main" else \

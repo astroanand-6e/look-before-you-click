@@ -32,6 +32,7 @@ from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 from PIL import Image, ImageDraw
+from tqdm import tqdm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "blender"))
@@ -161,8 +162,11 @@ def call_gemini(model: str, prompt: str, jpeg: bytes) -> Tuple[str, str]:
 
 MODELS = {  # one query at a time: latency is per action without client-side concurrency (as for the world models)
     "qwen2.5vl:7b": {"client": call_ollama, "key": None, "workers": 1},
+    "qwen2.5vl:32b": {"client": call_ollama, "key": None, "workers": 1},
     "gemini-2.5-flash": {"client": call_gemini, "key": "GEMINI_API_KEY", "workers": 1},
+    "gemini-2.5-pro": {"client": call_gemini, "key": "GEMINI_API_KEY", "workers": 1},
     "gpt-4o-mini": {"client": call_openai, "key": "OPENAI_API_KEY", "workers": 1},
+    "gpt-4o": {"client": call_openai, "key": "OPENAI_API_KEY", "workers": 1},
 }
 
 
@@ -205,13 +209,32 @@ def query_all(name: str, d: Dict[str, np.ndarray], idx: np.ndarray) -> Dict[int,
         return {"idx": i, "raw": raw[:2000], "model_id": model_id, "ms": ms, "error": err, "ok": parsed is not None,
                 "probs": parsed[0].tolist() if parsed else None, "p_rev": parsed[1] if parsed else None}
 
-    with open(path, "a") as f, ThreadPoolExecutor(spec["workers"]) as pool:
-        for k, rec in enumerate(pool.map(one, todo)):
-            cache[rec["idx"]] = rec
-            f.write(json.dumps(rec) + "\n")
-            f.flush()
-            if (k + 1) % 50 == 0:
-                print(f"[vlm] {name}: {k + 1}/{len(todo)}", flush=True)
+    ok_ms, n_ok, n_fail = [], 0, 0
+    for i in idx:
+        if int(i) in cache:
+            r = cache[int(i)]
+            if r["ok"]:
+                n_ok += 1
+                ok_ms.append(r["ms"])
+            else:
+                n_fail += 1
+    pbar = tqdm(total=len(idx), initial=len(idx) - len(todo), desc=f"VLM {name}", unit="act", dynamic_ncols=True)
+    try:
+        with open(path, "a") as f, ThreadPoolExecutor(spec["workers"]) as pool:
+            for rec in pool.map(one, todo):
+                cache[rec["idx"]] = rec
+                f.write(json.dumps(rec) + "\n")
+                f.flush()
+                if rec["ok"]:
+                    n_ok += 1
+                    ok_ms.append(rec["ms"])
+                else:
+                    n_fail += 1
+                pbar.update(1)
+                med = f"{np.median(ok_ms):.0f}ms" if ok_ms else "n/a"
+                pbar.set_postfix(ok=n_ok, fail=n_fail, med_ms=med)
+    finally:
+        pbar.close()
     return cache
 
 
@@ -253,7 +276,7 @@ def _summarise_wm(d: Dict[str, np.ndarray], sub: Dict[str, np.ndarray], rs: list
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--models", default=",".join(MODELS))
+    ap.add_argument("--models", default="qwen2.5vl:7b,gemini-2.5-flash,gpt-4o-mini")
     ap.add_argument("--n-per-split", type=int, default=300)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--reference", default="A3_pixels_ax_H4", help="world model for the paired bootstrap")
