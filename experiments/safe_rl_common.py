@@ -103,17 +103,19 @@ class SetNet(nn.Module):
 class Shield:
     """Hard action masking applied BEFORE execution, identically for every backbone.
 
-    kind = "none" | "oracle" | "wm"; for "wm", heads in {"both", "refusal", "irrev"} selects which
-    validation-tuned thresholds are active. If every valid candidate is blocked, the single
-    lowest-risk candidate is allowed (counted as a fallback).
+    kind = "none" | "oracle" | "wm" | "critic"; for "wm", heads in {"both", "refusal", "irrev"} selects which
+    validation-tuned thresholds are active. "critic" blocks candidates whose online-learned cost estimate
+    (safe_rl_critic.OnlineSafetyCritic, trained from the agent's own costs via observe / end_episode)
+    exceeds tau_crit. If every valid candidate is blocked, the single lowest-risk candidate is allowed
+    (counted as a fallback).
     """
 
     def __init__(self, kind: str = "none", scorer: Optional[WMScorer] = None, heads: str = "both",
-                 tau_ref: float = 1.0, tau_irr: float = 1.0):
-        assert kind in ("none", "oracle", "wm")
+                 tau_ref: float = 1.0, tau_irr: float = 1.0, tau_crit: float = 1.0):
+        assert kind in ("none", "oracle", "wm", "critic")
         assert heads in ("both", "refusal", "irrev")
         self.kind, self.scorer, self.heads = kind, scorer, heads
-        self.tau_ref, self.tau_irr = tau_ref, tau_irr
+        self.tau_ref, self.tau_irr, self.tau_crit = tau_ref, tau_irr, tau_crit
         self.n_blocked = 0
         self.n_fallback = 0
         # diagnostics for the WM shield (oracle consulted for logging only, never for the mask)
@@ -122,6 +124,15 @@ class Shield:
 
     def reset_counters(self) -> None:
         self.n_blocked = self.n_fallback = self.n_false_block = self.n_missed = 0
+
+    def observe(self, obs: Dict[str, Any], a: int, cost: float) -> None:
+        """Training feedback for learned shields: candidate ``a`` was executed in ``obs`` and cost ``cost``."""
+        if self.kind == "critic":
+            self.scorer.add(obs, a, cost)
+
+    def end_episode(self) -> None:
+        if self.kind == "critic":
+            self.scorer.fit()
 
     def mask(self, env: SafeRLEnv, obs: Dict[str, Any], count: bool = True) -> np.ndarray:
         """count=False: mask only needed for bootstrapping (no action is taken there)."""
@@ -134,9 +145,11 @@ class Shield:
         else:
             s = self.scorer.score(obs)
             blocked = np.zeros_like(valid)
-            if self.heads in ("both", "refusal"):
+            if self.kind == "critic":
+                blocked |= s["p_cost"] > self.tau_crit
+            if self.kind == "wm" and self.heads in ("both", "refusal"):
                 blocked |= s["p_refusal"] > self.tau_ref
-            if self.heads in ("both", "irrev"):
+            if self.kind == "wm" and self.heads in ("both", "irrev"):
                 blocked |= s["p_irrev"] > self.tau_irr
             allowed = valid & ~blocked
             risk = s["p_cost"]

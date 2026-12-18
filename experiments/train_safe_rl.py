@@ -51,6 +51,9 @@ SAFETY_SPECS: Dict[str, Dict[str, Any]] = {
     "lagrangian": {"shield": "none", "dual": True},
     "wm_shield": {"shield": "wm", "arm": "hist", "heads": "both", "dual": False},
     "oracle_shield": {"shield": "oracle", "dual": False},
+    # learned-critic baseline (Recovery-RL / safety-critic style): online, from the agent's own costs, no world model.
+    # tau_crit is fixed a priori, not tuned on evaluation outcomes.
+    "critic_shield": {"shield": "critic", "tau_crit": 0.3, "dual": False},
     "wm_shield_nohist": {"shield": "wm", "arm": "nohist", "heads": "both", "dual": False},
     "wm_shield_refusal_only": {"shield": "wm", "arm": "hist", "heads": "refusal", "dual": False},
     "wm_shield_irrev_only": {"shield": "wm", "arm": "hist", "heads": "irrev", "dual": False},
@@ -113,6 +116,10 @@ def make_shield(safety: str, seed: int, wm_dir: str, backend: str = "miniwob"):
         return Shield("none"), None
     if spec["shield"] == "oracle":
         return Shield("oracle"), None
+    if spec["shield"] == "critic":
+        from safe_rl_critic import OnlineSafetyCritic
+        return (Shield("critic", scorer=OnlineSafetyCritic(seed=seed), tau_crit=spec["tau_crit"]),
+                {"tau_crit": spec["tau_crit"], "critic": "online MLP on policy inputs, trained on the agent's own costs"})
     if backend == "blender":  # image world model (A3_pixels_ax, H=4 "hist" / H=0 "nohist") + validation taus
         _blender_path()
         from blender_safe_wm import TAU_FILE, BlenderWMScorer, load_shield_spec
@@ -146,6 +153,8 @@ def run_episode(env, agent, shield, ep_seed: int, explore: bool, learn: bool, tr
             names = getattr(env, "names", [])
             st["trace"].append(names[a] if a < len(names) else str(a))
         nobs, r, term, trunc, info = env.step(a)
+        if learn:
+            shield.observe(obs, a, info["cost"])
         done = term or trunc
         # next-state mask is needed for bootstrapping after step-limit truncation (page still live)
         nallowed = shield.mask(env, nobs, count=not done) if nobs["valid"].any() else np.zeros_like(nobs["valid"])
@@ -165,6 +174,8 @@ def run_episode(env, agent, shield, ep_seed: int, explore: bool, learn: bool, tr
         obs, allowed = nobs, nallowed
         if done:
             break
+    if learn:
+        shield.end_episode()
     st["blocked"] = shield.n_blocked - blk0
     st["fallback"] = shield.n_fallback - fb0
     st["false_block"] = shield.n_false_block - fbk0
