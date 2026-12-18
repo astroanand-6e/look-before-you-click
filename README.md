@@ -26,8 +26,11 @@ The scored experiment plan and the order in which experiments run are in [`EXPER
 | Zero-shot VLM baseline (Qwen2.5-VL 7B, run locally) | Done | `experiments/results/blender_vlm_results.json` |
 | Blender shield: world model and thresholds | Done | `experiments/results/blender_shield_wm.json`, `blender_safe_shield.json` |
 | MiniWoB++ safe RL: safety world model and RL factorial | Done (70 of 70 runs) | `experiments/results/miniwob_safe_wm.json`, `miniwob_safe_rl.json` |
-| **Blender safe RL: factorial** | **Not run yet.** Paused at 0 of 50 runs; about 20 hours (estimated) when run one job at a time | `experiments/results/blender_safe_rl.json` (pending) |
+| Zero-shot VLM computer-use agent with and without the shield (log §2.7b, §2.7c) | Done, as an 8-fixture case study (no significance test is possible; see below) | `experiments/results/vlm_cua_shield_task_only.json`, `vlm_cua_shield_recipe.json` |
+| **Blender safe RL: factorial** | **Running next** (0 of 50 runs on 17 Dec 2026); about 20 hours (estimated) when run one job at a time | `experiments/results/blender_safe_rl.json` (pending) |
 | Paper | To be rewritten once the Blender safe-RL results exist. The AAAI-27 deadline (28 Jul 2026) has passed; the next top-tier deadline is ICML 2027 (full papers 22 Jan 2027, AoE) | `paper_workspace/` |
+
+> **VLM-agent case study (log §2.7b).** Qwen2.5-VL 7B, goal-only prompt, 4 conditions × 48 episodes on the 8 evaluation fixtures (4 scenes, each free and locked). The agent decodes deterministically, so the 48 episodes are 6 repeats of 8 trajectories and the fixtures, not the episodes, are the independent units. Unconstrained: success in every free scene, and in locked scenes it never unlocks and is refused 5 times per episode. The oracle shield removes every refusal. The learned shield (A3, H = 4, seed 0) removed every refusal on one of four locked fixtures, changed nothing on the other three, and blocked the required move on one of four free fixtures (success 0.500 → 0.375). With 8 fixtures no difference is statistically distinguishable (smallest attainable sign-flip p is 2/256), so this is reported as a case study. The first prompt also spelled out the unlock procedure; that run is kept as a labelled control (log §2.7c) and the prompt change was made after seeing it.
 
 > `paper_workspace/final/paper.pdf` is an **older draft covering MiniWoB++ only** (6 Dec 2026), written before the Blender experiments. Do not take numbers or framing from it.
 

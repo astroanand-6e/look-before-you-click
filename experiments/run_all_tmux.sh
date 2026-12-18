@@ -4,7 +4,7 @@
 # Usage:
 #   bash experiments/run_all_tmux.sh                # full conference suite (default)
 #   bash experiments/run_all_tmux.sh --skip-cua     # skip VLM CUA shield, jump straight to 50 Blender RL runs
-#   bash experiments/run_all_tmux.sh --vlm gpt-4o-mini --cua-episodes 24
+#   bash experiments/run_all_tmux.sh --vlm gpt-4o-mini --cua-episodes 48
 #
 # Note on macOS GUI contention:
 #   Real-Blender GUI jobs (VLM CUA Shield -> Blender Safe RL) are chained sequentially in Window 2
@@ -18,7 +18,7 @@ EXP_DIR="$REPO_ROOT/experiments"
 PY="$EXP_DIR/.venv/bin/python"
 
 VLM_MODEL="qwen2.5vl:7b"
-CUA_EPISODES="24"
+CUA_EPISODES="48"
 SKIP_CUA="0"
 
 while [[ $# -gt 0 ]]; do
@@ -71,7 +71,7 @@ echo ""
 echo "✅ Started tmux session '$SESSION' with 4 windows:"
 echo "   0: dashboard    — live multi-bar tqdm scoreboard"
 echo "   1: gpu_fast     — per-control-type breakdown (~15s) + active undo probe (MPS, ~8m)"
-echo "   2: blender_gui  — VLM CUA + <5ms shield -> 50 Real-Blender Safe-RL runs (~20h, resumable)"
+echo "   2: blender_gui  — VLM CUA + world-model shield -> 50 Real-Blender Safe-RL runs (est. 20 h, resumable)"
 echo "   3: vlm_extra    — shell ready for Gemini / GPT-4o / Qwen2.5-VL-32B baselines"
 echo ""
 echo "Attach now with:"

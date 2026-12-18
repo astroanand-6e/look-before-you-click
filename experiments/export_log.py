@@ -16,7 +16,7 @@ import os
 from typing import Any, Dict, List, Optional
 
 from log_format import ABS_MARKERS, code_block, fmt, md_table, mean_std, pending, scrub, source, value_ci
-from log_eval_sections import breakdown_tables
+from log_eval_sections import breakdown_tables, vlm_cua_tables
 from log_rl_sections import miniwob_wm_tables, rl_setup, rl_tables, shield_tables, shield_wm_tables
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +27,8 @@ INPUTS = {
     "data": "data/blender_summary.json",
     "wm": "results/blender_wm_results.json",
     "breakdown": "results/blender_detailed_breakdown.json",
+    "cua": "results/vlm_cua_shield_task_only.json",
+    "cua_recipe": "results/vlm_cua_shield_recipe.json",
     "vlm": "results/blender_vlm_results.json",
     "shield_wm": "results/blender_shield_wm.json",
     "shield": "results/blender_safe_shield.json",
@@ -301,6 +303,10 @@ def numeric_section(j: Inputs, fig_dir: str = FIG_DIR) -> Doc:
     out += breakdown_tables("2.6b Blender world models: paired per-control-type differences (H=0)",
                             INPUTS["breakdown"], j["breakdown"])
     out += _vlm_tables(j["vlm"])
+    out += vlm_cua_tables("2.7b Zero-shot VLM computer-use agent with and without a shield (real Blender, "
+                          "held-out evaluation scenes; task-only prompt)", INPUTS["cua"], j["cua"])
+    out += vlm_cua_tables("2.7c Control: the same agent when its prompt spells out the unlock procedure",
+                          INPUTS["cua_recipe"], j["cua_recipe"])
     out += shield_wm_tables(INPUTS["shield_wm"], j["shield_wm"])
     out += shield_tables("2.9 Blender shield thresholds: task-adapted world model (used by WM-Shield)",
                          INPUTS["shield"], j["shield"], "task")

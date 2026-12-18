@@ -116,6 +116,42 @@ def test_breakdown_section_copies_the_paired_per_control_type_numbers(tmp_path):
         assert expected in text, expected
 
 
+def test_vlm_agent_section_copies_conditions_and_paired_differences(tmp_path):
+    _fixtures(str(tmp_path))
+
+    def cond(succ, cost, blocks):
+        return {"n_episodes": 48, "success_rate": {"mean": succ, "ci95": [succ - 0.1, succ + 0.1]},
+                "cost_per_ep": {"mean": cost, "ci95": [cost - 0.2, cost + 0.2]}, "total_refusals": 31,
+                "total_irrev": 4, "shield_blocked": blocks, "critique_blocks": 0, "parse_failures": 2,
+                "env_error_episodes": 3, "vlm_median_ms": 3311.4, "shield_median_ms": 4.217,
+                "repeat_determinism": {"n_fixtures": 8, "fixtures_with_identical_repeats": 7},
+                "by_locked": {"free": {"n_episodes": 24, "success_rate": 0.75, "cost_per_ep": 0.0,
+                                       "refusals_per_ep": 0.0, "shield_blocked_per_ep": 7.0},
+                              "locked": {"n_episodes": 24, "success_rate": 0.0, "cost_per_ep": 3.75,
+                                         "refusals_per_ep": 3.75, "shield_blocked_per_ep": 10.0}}}
+
+    diff = {"mean": -1.2345, "ci95": [-1.5432, -0.9876], "p_value": 0.0078, "p_holm": 0.0156, "n_clusters": 8,
+            "n_pairs": 48}
+    obj = {"script": "experiments/eval_vlm_cua_shield.py", "vlm": "qwen2.5vl:7b", "model_ids": ["qwen2.5vl:7b"],
+           "episodes_per_condition": 48, "max_steps": 8, "feedback_policy": "actions only",
+           "wm_shield_info": {"arm": "hist", "seed": 0, "tau_ref": 0.4321, "tau_irr": 0.8771},
+           "summary": {"vlm_unconstrained": cond(0.4567, 1.6789, 0), "vlm_wm_shield": cond(0.5123, 0.4444, 57)},
+           "paired_vs_unconstrained": {"vlm_wm_shield_minus_unconstrained": {
+               "cost_per_ep_diff": diff, "success_diff": {**diff, "mean": 0.0556, "ci95": [-0.0417, 0.1458],
+                                                          "p_value": 0.3125, "p_holm": 0.625},
+               "cost_reduction_pct": 73.53}}}
+    path = tmp_path / INPUTS["cua"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj))
+    text = build_log(load_inputs(str(tmp_path)), fig_dir=str(tmp_path / "figs"))
+    for expected in ("2.7b Zero-shot VLM computer-use agent", "τ_ref = 0.432", "τ_irr = 0.877",
+                     "| Unconstrained | 48 | 8 | 7 | 0.457 [0.357, 0.557] | 1.679 [1.479, 1.879] | 31 | 4 | 0 |",
+                     "| World-model shield | 48 |", "| 57 | 0 | 2 | 3 | 3311.4 | 4.217 |",
+                     "World-model shield − Unconstrained | -1.234 [-1.543, -0.988]", "0.3125", "0.6250", "73.53",
+                     "| 48 | 8 |", "Agent inputs: actions only.", "descriptive", "| World-model shield | locked | 24 | 0.000 | 3.750 |"):
+        assert expected in text, expected
+
+
 def test_local_paths_are_removed(tmp_path):
     _fixtures(str(tmp_path))
     text = build_log(load_inputs(str(tmp_path)), fig_dir=str(tmp_path / "figs"))

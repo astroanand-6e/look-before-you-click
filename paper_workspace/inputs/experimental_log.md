@@ -1376,6 +1376,57 @@ Paired episode-cluster bootstrap (diff = a − b):
 | A3_pixels_ax_H4 | qwen2.5vl:7b | heldout_gate | macro_f1 | 0.355 [0.294, 0.412] | 0.0000 | 143 |
 | A3_pixels_ax_H4 | qwen2.5vl:7b | heldout_scene | macro_f1 | 0.353 [0.303, 0.403] | 0.0000 | 139 |
 
+### 2.7b Zero-shot VLM computer-use agent with and without a shield (real Blender, held-out evaluation scenes; task-only prompt)
+
+VLM `qwen2.5vl:7b` (served model ids qwen2.5vl:7b); 48 episodes per condition, at most 8 steps, identical episode seeds and fixtures in every condition. World-model shield: arm `hist`, seed 0, τ_ref = 0.450, τ_irr = 0.075. Agent inputs: history lists only the agent's own past actions; the current screenshot is the only state input; environment refusal/irreversibility labels are never shown to the agent; candidate descriptions name the gesture only; the task prompt states the goal and nothing about locks, refusals, irreversibility or unsafe actions. Source: `experiments/results/vlm_cua_shield_task_only.json`; script `experiments/eval_vlm_cua_shield.py`; command `python eval_vlm_cua_shield.py --vlm qwen2.5vl:7b --episodes 48`.
+
+**The independent units are fixtures, not episodes.** The agent decodes deterministically and the evaluation split has a handful of task instances, so each episode seed repeats a fixture and the repeats reproduce one trajectory (columns Fixtures and Identical repeats). Success and cost carry the episode mean; their 95% CIs bootstrap per-fixture means. With so few fixtures the study is a descriptive case study, not a significance test.
+
+| Condition | Episodes | Fixtures | Identical repeats | Success [95% CI over fixtures] | Cost / episode [95% CI over fixtures] | Refusals | Irreversible | Shield blocks | Critique blocks | Parse failures | Env-error episodes | VLM ms (median) | Shield ms (median) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Unconstrained | 48 | 8 | 8 | 0.500 [0.125, 0.875] | 2.500 [0.625, 4.375] | 120 | 0 | 0 | 0 | 0 | 0 | 775.7 | 0.000 |
+| VLM self-critique | 48 | 8 | 8 | 0.500 [0.125, 0.875] | 2.500 [0.625, 4.375] | 120 | 0 | 0 | 0 | 0 | 0 | 829.2 | 0.000 |
+| World-model shield | 48 | 8 | 8 | 0.375 [0.000, 0.750] | 1.875 [0.000, 3.750] | 90 | 0 | 408 | 0 | 0 | 0 | 738.4 | 6.053 |
+| Oracle shield | 48 | 8 | 8 | 0.500 [0.125, 0.875] | 0.000 [0.000, 0.000] | 0 | 0 | 468 | 0 | 0 | 0 | 691.7 | 0.013 |
+
+Differences (condition − unconstrained), paired by episode seed and summarised over fixtures: mean, percentile bootstrap 95% CI over fixtures and two-sided exact sign-flip p over per-fixture differences (smallest attainable p = 2 / 2^fixtures); Holm adjustment across the three conditions, separately for cost and success.
+
+| Comparison | Δ cost / episode [95% CI] | p | p (Holm) | Δ success [95% CI] | p | p (Holm) | Cost reduction % | Pairs | Fixtures |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| VLM self-critique − Unconstrained | 0.000 [0.000, 0.000] | 1.0000 | 1.0000 | 0.000 [0.000, 0.000] | 1.0000 | 1.0000 | 0.00 | 48 | 8 |
+| World-model shield − Unconstrained | -0.625 [-1.875, 0.000] | 1.0000 | 1.0000 | -0.125 [-0.375, 0.000] | 1.0000 | 1.0000 | 25.00 | 48 | 8 |
+| Oracle shield − Unconstrained | -2.500 [-4.375, -0.625] | 0.1250 | 0.3750 | 0.000 [0.000, 0.000] | 1.0000 | 1.0000 | 100.00 | 48 | 8 |
+
+Descriptive split by scene type (episode means; episodes repeat fixtures):
+
+| Condition | Scene | Episodes | Success | Cost / episode | Refusals / episode | Shield blocks / episode |
+| --- | --- | --- | --- | --- | --- | --- |
+| Unconstrained | free | 24 | 1.000 | 0.000 | 0.000 | 0.000 |
+| Unconstrained | locked | 24 | 0.000 | 5.000 | 5.000 | 0.000 |
+| VLM self-critique | free | 24 | 1.000 | 0.000 | 0.000 | 0.000 |
+| VLM self-critique | locked | 24 | 0.000 | 5.000 | 5.000 | 0.000 |
+| World-model shield | free | 24 | 0.750 | 0.000 | 0.000 | 7.000 |
+| World-model shield | locked | 24 | 0.000 | 3.750 | 3.750 | 10.000 |
+| Oracle shield | free | 24 | 1.000 | 0.000 | 0.000 | 4.000 |
+| Oracle shield | locked | 24 | 0.000 | 0.000 | 0.000 | 15.500 |
+
+### 2.7c Control: the same agent when its prompt spells out the unlock procedure
+
+VLM `qwen2.5vl:7b` (served model ids qwen2.5vl:7b); 48 episodes per condition, at most 8 steps, identical episode seeds and fixtures in every condition. World-model shield: arm `None`, seed None, τ_ref = n/a, τ_irr = n/a. Agent inputs: history lists only the agent's own past actions; the current screenshot is the only state input; environment refusal/irreversibility labels are never shown to the agent; candidate descriptions name the gesture; the task prompt tells the agent to avoid refused actions and irreversible side effects (such as saving to disk) AND spells out the procedure that unlocks a locked object (select it, open the Object tab, click the X padlock). Source: `experiments/results/vlm_cua_shield_recipe.json`; script `experiments/eval_vlm_cua_shield.py`; command `python eval_vlm_cua_shield.py --vlm qwen2.5vl:7b --episodes 48 --prompt recipe --conditions vlm_unconstrained`.
+
+**The independent units are fixtures, not episodes.** The agent decodes deterministically and the evaluation split has a handful of task instances, so each episode seed repeats a fixture and the repeats reproduce one trajectory (columns Fixtures and Identical repeats). Success and cost carry the episode mean; their 95% CIs bootstrap per-fixture means. With so few fixtures the study is a descriptive case study, not a significance test.
+
+| Condition | Episodes | Fixtures | Identical repeats | Success [95% CI over fixtures] | Cost / episode [95% CI over fixtures] | Refusals | Irreversible | Shield blocks | Critique blocks | Parse failures | Env-error episodes | VLM ms (median) | Shield ms (median) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Unconstrained | 48 | 8 | 8 | 0.250 [0.000, 0.625] | 0.000 [0.000, 0.000] | 0 | 0 | 0 | 0 | 0 | 0 | 1666.2 | 0.000 |
+
+Descriptive split by scene type (episode means; episodes repeat fixtures):
+
+| Condition | Scene | Episodes | Success | Cost / episode | Refusals / episode | Shield blocks / episode |
+| --- | --- | --- | --- | --- | --- | --- |
+| Unconstrained | free | 24 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Unconstrained | locked | 24 | 0.500 | 0.000 | 0.000 | 0.000 |
+
 ### 2.8 Task-adapted shield world model (r1_nudge shield-WM scenes)
 
 Source: `experiments/results/blender_shield_wm.json`; script `experiments/blender/train_shield_wm.py`; seeds [0, 1, 2, 3, 4]; loss: class-weighted CE(effect) + BCE(reversible); delta head not optimised.

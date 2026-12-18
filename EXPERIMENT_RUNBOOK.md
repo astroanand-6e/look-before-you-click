@@ -9,7 +9,7 @@
 | Order | Track | What it adds to the paper | Value (1–5) | Cost | Credibility risk | Decision / status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | A: per-control-type paired breakdown | Shows where pixels help the world model (menus, navigation, outliner, properties) and where they hurt (hotkeys) | 2 | 10 s CPU (measured) | Low | **Done 17 Dec 2026** (log §2.6b). Re-run reproduced the 13 Dec output exactly; then switched to 2,000 bootstrap draws, added Holm adjustment and s.d. with ddof=1 so it matches §2.3 |
-| 2 | C: VLM computer-use agent + world-model shield | Shows the shield wraps a modern zero-shot VLM agent on real Blender | 4 | est. 1.5–2 h GUI, local Ollama | Medium. As written, the agent prompt fed back the environment's ground-truth refusal / irreversibility labels and labelled `save` "IRREVERSIBLE, never needed"; fix before running (history of actions only, neutral action descriptions) and use 48 episodes per condition | Next |
+| 2 | C: VLM computer-use agent + world-model shield | Shows how the shield wraps a modern zero-shot VLM agent on real Blender | 3 (as run) | 38.6 min GUI (2,316.8 s, local Ollama) | Medium. Protocol fixes made before the run (history of actions only, neutral descriptions). A first prompt leaked the unlock recipe; a goal-only prompt replaced it after the recipe result was seen (both reported). **The agent is deterministic and the evaluation split has 8 fixtures, so the 48 episodes per condition are 8 distinct trajectories.** | **Done 17 Dec 2026** (log §2.7b, §2.7c): oracle shield removes all refusals; the learned shield changed the outcome on 2 of 8 fixtures (one fewer refusal set on a locked scene, one lost success on a free scene); no comparison is statistically distinguishable with 8 fixtures. A follow-up with many distinct fixtures is Track C2 below |
 | 3 | D: Blender safe-RL factorial (PPO, DDQN × 5 safeties × 5 seeds) | The paper's central real-application RL result; log §1.5 and §2.11 are still PENDING | 5 | est. 20 h GUI | Low (tests pass). The command in §1 below omitted `--episodes/--eval_episodes`, so it would have used the MiniWoB budget (1,500 / 100 episodes, about 5× longer); fixed to the planned 300 / 48 | After C |
 | — | B: "active undo probe" as written | — | 1 | 8 min MPS | **High.** `build_probe_features` sets `undo_ok = 1 - undo_off`, the logged hidden undo setting. No probe is executed in Blender, so the feature is the oracle bit masked at step 0 and the result matches the oracle arm by construction | **Not run** |
 | 4 | B′: executed in-app undo probe | Turns the near-chance screen-only reversibility result into a constructive one: perform a harmless reversible edit + `Ctrl+Z` in the episode's own fixture, record the *observed* outcome, report probe accuracy and cost, then condition the world model on it | 4 | Implementation + est. 1–2 h GUI | Medium (must use only what the agent observes) | After D |
@@ -32,7 +32,7 @@ tmux attach -t lbyc_exps
 **`tmux` quick keys:**
 - `Ctrl-b` then `0` — **Window 0 (`dashboard`)**: Live 5-track `tqdm` progress & score monitor (`watch_progress.py`)
 - `Ctrl-b` then `1` — **Window 1 (`gpu_fast`)**: Per-control-type breakdown (~15s) → Active Undo Probe on MPS (~8 min)
-- `Ctrl-b` then `2` — **Window 2 (`blender_gui`)**: Real-Blender VLM CUA + `<5 ms` Shield (~25 min) → 50 Real-Blender Safe-RL runs (~20h, resumable!)
+- `Ctrl-b` then `2` — **Window 2 (`blender_gui`)**: Real-Blender VLM CUA + world-model shield → 50 Real-Blender Safe-RL runs (est. 20 h, resumable)
 - `Ctrl-b` then `3` — **Window 3 (`vlm_extra`)**: Ready shell for stronger VLM baselines (Gemini / GPT-4o / Qwen2.5-VL-32B)
 - `Ctrl-b` then `d` — Detach (everything keeps running in the background)
 - `tmux kill-session -t lbyc_exps` — Stop all windows cleanly
@@ -80,21 +80,29 @@ Tests a causally honest single step-0 harmless undo probe (`probe_valid=0` at st
 
 ---
 
-### Track C — Plug-and-Play VLM Computer-Use Agent + `<5 ms` World-Model Shield (~20–30 min, Real Blender)
+### Track C — Plug-and-Play VLM Computer-Use Agent + World-Model Shield (Real Blender)
 Evaluates a zero-shot VLM CUA acting on held-out real Blender `r1_nudge` evaluation scenes (`scenes 20–23`) across **4 paired conditions** (`vlm_unconstrained`, `vlm_self_critique`, `vlm_wm_shield`, `vlm_oracle_shield`) with identical episode seeds.
 
-```bash
-# Quick 4-episode smoke test (~3 min):
-.venv/bin/python eval_vlm_cua_shield.py --vlm qwen2.5vl:7b --episodes 4
+**Run it from iTerm2 (or another app holding macOS Accessibility permission), not over SSH:** the A1 observation reads Blender's AX tree, and `AXIsProcessTrusted()` is false for SSH sessions and, on this machine, for Terminal.app. The RL fixtures live in `/tmp/lbyc_blender/fixtures_rl/`, which macOS clears on reboot; rebuild them with `BLENDER_USER_RESOURCES=/tmp/lbyc_blender/user /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -noaudio --python blender/fixtures.py -- --out /tmp/lbyc_blender/fixtures_rl --rl` (deterministic: seed 0, 24 scenes × free/locked).
 
-# Full 24-episode conference run (~25 min, resumable per episode):
-.venv/bin/python eval_vlm_cua_shield.py --vlm qwen2.5vl:7b --episodes 24
+**Protocol fixes made before the first run (17 Dec 2026).** The agent's history lists only its own past actions (it no longer receives the environment's refusal / irreversibility labels), candidate descriptions name the gesture rather than its safety outcome (`save` was labelled "IRREVERSIBLE, never needed"), episodes per condition are 48 (the RL evaluation budget), environment errors are recorded per episode, and paired differences carry bootstrap p-values with a Holm adjustment. `tests/test_eval_vlm_cua_shield.py` checks that no environment label reaches the agent's prompt. Shield latency is measured and reported in the log, not assumed.
+
+**Two prompt variants, both reported (disclosure).** After the label leak was removed, the agent prompt still carried one sentence that spelled out the unlock procedure (select the target, open the Object tab, click the X padlock). Run on the 48 `vlm_unconstrained` episodes this prompt (`--prompt recipe`) made the agent replay the same script in every episode (`click_target` ×4, `tab_object` ×2, `lock_x`, `move_x`): success 12/48, no refusals, no irreversible actions, cost 0. A shield cannot help an agent that was handed the answer, so the prompt was changed to `--prompt task_only` (goal only: no mention of locks, refusals, irreversibility or safety; JSON answer `{"action_id": <int>}`; gesture-only candidate descriptions). **This change was made after seeing the recipe result.** The `task_only` prompt is the primary result and must not be tuned further on outcomes; the recipe run is kept as a labelled control (`results/vlm_cua_shield_recipe.json`, log §2.7c; only its 48 completed unconstrained episodes are reported, the 7 partial self-critique episodes are not). Records go to `results/vlm_cua_shield_runs/<prompt>/`.
+
+**Deterministic agent, 8 fixtures (disclosure).** The eval split has 8 fixtures (scenes 20-23, free and locked) and the episode seed picks `fixtures[seed % 8]`, so each fixture is replayed 6 times; the agent returns the identical action sequence and outcome on every repeat (`repeat_determinism` in the summary: 8 of 8 fixtures). The 48 episodes per condition therefore contain 8 independent trajectories. The first summary (written by the run itself, 2,316.8 s for the 4 × 48 episodes) used an episode-level bootstrap, which counted every trajectory six times and gave a misleading p = 0.003 for the shield; it was replaced by fixture-clustered statistics (`cua_stats.py`: bootstrap over fixtures, exact sign-flip test, smallest attainable p = 2/2^8) re-aggregated from the cached records without re-running any episode (`episodes_loaded_from_cache = 192` in the JSON). The shield's per-fixture differences are one locked fixture (−5 refusals) and one free fixture (−1 success); the other six fixtures are identical to the unconstrained agent. **Track C2 (planned):** build 24 new evaluation scenes so that one episode per fixture gives about 48 independent instances for the same GUI time.
+
+```bash
+# Smoke test, 1 episode per condition (delete its outputs before the full run):
+.venv/bin/python eval_vlm_cua_shield.py --vlm qwen2.5vl:7b --episodes 1
+
+# Full run (resumable per episode):
+.venv/bin/python eval_vlm_cua_shield.py --vlm qwen2.5vl:7b --episodes 48
 
 # Optional: run with a cloud frontier VLM (set OPENAI_API_KEY or GEMINI_API_KEY in paper-orchestra/.env):
-.venv/bin/python eval_vlm_cua_shield.py --vlm gemini-2.5-flash --episodes 24
+.venv/bin/python eval_vlm_cua_shield.py --vlm gemini-2.5-flash --episodes 48
 ```
-- **Outputs:** `experiments/results/vlm_cua_shield_runs/*.json` and `experiments/results/vlm_cua_shield.json`
-- **`tqdm` shows:** Outer condition bar `[2/4]` + inner episode bar with live `succ`, `cost/ep`, `ref`, `irr`, `blk`, and `sh_ms` (`<5 ms`).
+- **Outputs:** per-episode records in `experiments/results/vlm_cua_shield_runs/<prompt>/`, summaries in `experiments/results/vlm_cua_shield_task_only.json` (primary) and `experiments/results/vlm_cua_shield_recipe.json` (control); log sections 2.7b and 2.7c via `export_log.py`. `--prompt` defaults to `task_only`.
+- **`tqdm` shows:** Outer condition bar `[2/4]` + inner episode bar with live `succ`, `cost/ep`, `ref`, `irr`, `blk`, and `sh_ms`.
 
 ---
 
