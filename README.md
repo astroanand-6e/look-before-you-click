@@ -14,17 +14,20 @@ Before a computer-use agent clicks, can a small learned model tell it three thin
 >
 > The settings of the Blender RL experiment, which has not run yet, come from [`experiments/blender/blender_safe_env.py`](experiments/blender/blender_safe_env.py).
 
-## Status (8 Dec 2026)
+## Status (17 Dec 2026)
+
+The scored experiment plan and the order in which experiments run are in [`EXPERIMENT_RUNBOOK.md`](EXPERIMENT_RUNBOOK.md#status-scoring-and-plan-17-dec-2026).
 
 | Part | Status | Result file |
 | --- | --- | --- |
 | Real-Blender dataset: 9,991 labelled actions | Done | `experiments/data/blender_summary.json` |
 | Blender world models: 5 observation arms × history H ∈ {0, 4} × 5 seeds | Done (50 runs) | `experiments/results/blender_wm_results.json` |
+| Blender world models: paired per-control-type breakdown (log §2.6b) | Done | `experiments/results/blender_detailed_breakdown.json` |
 | Zero-shot VLM baseline (Qwen2.5-VL 7B, run locally) | Done | `experiments/results/blender_vlm_results.json` |
 | Blender shield: world model and thresholds | Done | `experiments/results/blender_shield_wm.json`, `blender_safe_shield.json` |
 | MiniWoB++ safe RL: safety world model and RL factorial | Done (70 of 70 runs) | `experiments/results/miniwob_safe_wm.json`, `miniwob_safe_rl.json` |
 | **Blender safe RL: factorial** | **Not run yet.** Paused at 0 of 50 runs; about 20 hours (estimated) when run one job at a time | `experiments/results/blender_safe_rl.json` (pending) |
-| AAAI-27 paper | To be rewritten once the Blender safe-RL results exist | `paper_workspace/` |
+| Paper | To be rewritten once the Blender safe-RL results exist. The AAAI-27 deadline (28 Jul 2026) has passed; the next top-tier deadline is ICML 2027 (full papers 22 Jan 2027, AoE) | `paper_workspace/` |
 
 > `paper_workspace/final/paper.pdf` is an **older draft covering MiniWoB++ only** (6 Dec 2026), written before the Blender experiments. Do not take numbers or framing from it.
 

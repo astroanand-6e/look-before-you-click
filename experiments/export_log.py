@@ -16,6 +16,7 @@ import os
 from typing import Any, Dict, List, Optional
 
 from log_format import ABS_MARKERS, code_block, fmt, md_table, mean_std, pending, scrub, source, value_ci
+from log_eval_sections import breakdown_tables
 from log_rl_sections import miniwob_wm_tables, rl_setup, rl_tables, shield_tables, shield_wm_tables
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +26,7 @@ FIG_DIR = os.path.join(REPO, "paper_workspace", "inputs", "figures")
 INPUTS = {
     "data": "data/blender_summary.json",
     "wm": "results/blender_wm_results.json",
+    "breakdown": "results/blender_detailed_breakdown.json",
     "vlm": "results/blender_vlm_results.json",
     "shield_wm": "results/blender_shield_wm.json",
     "shield": "results/blender_safe_shield.json",
@@ -295,7 +297,10 @@ def _figures(fig_dir: str) -> Doc:
 
 def numeric_section(j: Inputs, fig_dir: str = FIG_DIR) -> Doc:
     out = ["## 2. Raw Numeric Data", ""]
-    out += _data_tables(j["data"]) + _wm_tables(j["wm"]) + _vlm_tables(j["vlm"])
+    out += _data_tables(j["data"]) + _wm_tables(j["wm"])
+    out += breakdown_tables("2.6b Blender world models: paired per-control-type differences (H=0)",
+                            INPUTS["breakdown"], j["breakdown"])
+    out += _vlm_tables(j["vlm"])
     out += shield_wm_tables(INPUTS["shield_wm"], j["shield_wm"])
     out += shield_tables("2.9 Blender shield thresholds: task-adapted world model (used by WM-Shield)",
                          INPUTS["shield"], j["shield"], "task")

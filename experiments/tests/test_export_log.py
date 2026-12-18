@@ -95,6 +95,27 @@ def test_every_number_comes_from_the_inputs(tmp_path):
     assert "## 1. Experimental Setup" in text and "## 2. Raw Numeric Data" in text
 
 
+def test_breakdown_section_copies_the_paired_per_control_type_numbers(tmp_path):
+    _fixtures(str(tmp_path))
+    arms = {"A3_pixels_ax_H0": {"macro_f1_mean": 0.5321, "macro_f1_std": 0.0381},
+            "A1_ax_tree_H0": {"macro_f1_mean": 0.1754, "macro_f1_std": 0.0093},
+            "A0_action_H0": {"macro_f1_mean": 0.1765, "macro_f1_std": 0.0031}}
+    paired = {"A3_minus_A1_H0": {"diff": 0.3571, "ci95": [0.2958, 0.5357], "p_value": 0.0, "p_holm": 0.0,
+                                 "n_boot": 2000, "n_clusters": 82},
+              "A3_minus_A0_H0": {"diff": -0.0456, "ci95": [-0.0912, 0.0011], "p_value": 0.0567, "p_holm": 0.1701,
+                                 "n_boot": 2000, "n_clusters": 82}}
+    obj = {"script": "experiments/eval_blender_breakdown.py", "config": {"seeds": [0, 1]},
+           "per_control_type": {"test": {"properties": {"n": 114, "arms": arms, "paired": paired}}}}
+    path = tmp_path / INPUTS["breakdown"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj))
+    text = build_log(load_inputs(str(tmp_path)), fig_dir=str(tmp_path / "figs"))
+    for expected in ("2.6b Blender world models: paired per-control-type differences", "| properties | 114 |",
+                     "0.532 ± 0.038", "0.175 ± 0.009", "0.357 [0.296, 0.536]", "-0.046 [-0.091, 0.001]", "0.0567",
+                     "0.1701", "| 2000 | 82 |", "experiments/eval_blender_breakdown.py"):
+        assert expected in text, expected
+
+
 def test_local_paths_are_removed(tmp_path):
     _fixtures(str(tmp_path))
     text = build_log(load_inputs(str(tmp_path)), fig_dir=str(tmp_path / "figs"))

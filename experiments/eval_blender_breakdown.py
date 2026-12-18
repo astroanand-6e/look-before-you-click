@@ -1,14 +1,12 @@
-"""Per-control-type breakdown, confusion matrices & shield threshold sensitivity on real Blender.
+"""Per-control-type breakdown and confusion matrices of the real-Blender world models.
 
 Reads the 50 already-trained world-model prediction files in
-experiments/results/blender_wm_runs/*.npz, plus blender_transitions.npz, to produce
-reviewer-requested fine-grained tables:
+experiments/results/blender_wm_runs/*.npz, plus blender_transitions.npz (no training), to produce:
   1. Per-control-type Effect Macro-F1 (viewport, properties, navigation, hotkey, menu,
-     outliner, popup) across all 5 arms (A0..A4) x H in {0, 4} x 5 seeds with 95%
-     episode-cluster bootstrap CIs on the paired A3 - A1 and A3 - A0 differences.
-  2. Normalized 5x5 confusion matrices (test split) for every arm.
-  3. Shield threshold Pareto sweep on Blender validation scenes across task-completion
-     block budgets {1%, 2%, 5%, 10%, 15%, 25%, 100%}.
+     outliner, popup) across all 5 arms (A0..A4) x H in {0, 4} x 5 seeds, with paired
+     episode-cluster bootstrap 95% CIs on the A3 - A1 and A3 - A0 differences (H=0) and a Holm
+     adjustment within each (split, comparison) family across control types.
+  2. 5x5 confusion matrices (test split, summed over seeds) for every arm.
 
 Saves:
   experiments/results/blender_detailed_breakdown.json
@@ -33,12 +31,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "blender"))
 
+from train_blender_wm import _holm  # noqa: E402
 from wm_data import ARMS, EVAL_SPLITS, load_transitions, split_indices  # noqa: E402
 from wm_metrics import cluster_bootstrap, macro_f1, seed_mean_stat, softmax  # noqa: E402
 
 DATA_PATH = os.path.join(HERE, "data", "blender_transitions.npz")
 RUNS_DIR = os.path.join(HERE, "results", "blender_wm_runs")
-SHIELD_JSON = os.path.join(HERE, "results", "blender_safe_shield.json")
 OUT_JSON = os.path.join(HERE, "results", "blender_detailed_breakdown.json")
 EFFECTS = ("no_op", "state_change", "refusal", "dialog", "navigation")
 
@@ -51,11 +49,22 @@ def confusion_matrix_5(y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
     return cm
 
 
+def _add_holm(per_ctype: Dict[str, Any]) -> None:
+    """Holm-adjust the paired p-values within each (split, comparison) family across control types."""
+    for cells in per_ctype.values():
+        comps = sorted({c for cell in cells.values() for c in cell["paired"]})
+        for comp in comps:
+            tests = [cell["paired"][comp] for cell in cells.values()
+                     if comp in cell["paired"] and cell["paired"][comp]["p_value"] is not None]
+            for t, adj in zip(tests, _holm([t["p_value"] for t in tests])):
+                t["p_holm"] = adj
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--horizons", type=int, nargs="+", default=[0, 4])
-    ap.add_argument("--n-boot", type=int, default=1000)
+    ap.add_argument("--n-boot", type=int, default=2000)  # same number of draws as every other paired test
     args = ap.parse_args()
 
     t0 = time.time()
@@ -104,7 +113,7 @@ def main() -> None:
             accs = [float((r["prob"][mask].argmax(1) == y).mean()) for r in rs]
             cell["arms"][key] = {
                 "macro_f1_mean": round(float(np.mean(f1s)), 4),
-                "macro_f1_std": round(float(np.std(f1s)), 4),
+                "macro_f1_std": round(float(np.std(f1s, ddof=1)) if len(f1s) > 1 else 0.0, 4),  # as in §2.3
                 "acc_mean": round(float(np.mean(accs)), 4),
             }
         # Paired A3_H0 vs A1_H0 and A3_H0 vs A0_H0 bootstrap per control type
@@ -120,6 +129,7 @@ def main() -> None:
         a1_f1 = cell["arms"].get("A1_ax_tree_H0", {}).get("macro_f1_mean", 0.0)
         bar.set_postfix(split=sp, ctype=ct, n=n_ct, A1=f"{a1_f1:.3f}", A3=f"{a3_f1:.3f}")
     bar.close()
+    _add_holm(per_ctype)
 
     # Confusion matrices on test split (summed over 5 seeds)
     test_idx = splits["test"]
@@ -155,6 +165,9 @@ def main() -> None:
 
     out = {
         "script": "experiments/eval_blender_breakdown.py",
+        "command": "python " + " ".join(["eval_blender_breakdown.py"] + sys.argv[1:]),
+        "config": {"seeds": args.seeds, "horizons": args.horizons, "n_boot": args.n_boot,
+                   "paired_comparisons_at": "H=0", "holm_family": "split x comparison, across control types"},
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "elapsed_sec": round(time.time() - t0, 2),
         "control_types": ctypes,

@@ -1,5 +1,20 @@
 # Experiment Runbook (NeurIPS / AAAI Conference Upgrade)
 
+## Status, scoring and plan (17 Dec 2026)
+
+**Venue.** The AAAI-27 main-track deadline (28 Jul 2026) has passed. The next top-tier deadline is ICML 2027: abstracts 14 Jan 2027 and full papers 22 Jan 2027 (AoE), 8 pages, disclosure of substantive generative-AI use required (official ICML 2027 call for papers, read 17 Dec 2026).
+
+**How experiments run.** One at a time: no two GUI or MPS jobs overlap, and the other desktop apps are closed while Blender is driven. After each experiment its result JSON, the regenerated `paper_workspace/inputs/experimental_log.md` (via `export_log.py`) and a status line here are committed and pushed. Times below marked "est." are estimates, not measurements.
+
+| Order | Track | What it adds to the paper | Value (1–5) | Cost | Credibility risk | Decision / status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | A: per-control-type paired breakdown | Shows where pixels help the world model (menus, navigation, outliner, properties) and where they hurt (hotkeys) | 2 | 10 s CPU (measured) | Low | **Done 17 Dec 2026** (log §2.6b). Re-run reproduced the 13 Dec output exactly; then switched to 2,000 bootstrap draws, added Holm adjustment and s.d. with ddof=1 so it matches §2.3 |
+| 2 | C: VLM computer-use agent + world-model shield | Shows the shield wraps a modern zero-shot VLM agent on real Blender | 4 | est. 1.5–2 h GUI, local Ollama | Medium. As written, the agent prompt fed back the environment's ground-truth refusal / irreversibility labels and labelled `save` "IRREVERSIBLE, never needed"; fix before running (history of actions only, neutral action descriptions) and use 48 episodes per condition | Next |
+| 3 | D: Blender safe-RL factorial (PPO, DDQN × 5 safeties × 5 seeds) | The paper's central real-application RL result; log §1.5 and §2.11 are still PENDING | 5 | est. 20 h GUI | Low (tests pass). The command in §1 below omitted `--episodes/--eval_episodes`, so it would have used the MiniWoB budget (1,500 / 100 episodes, about 5× longer); fixed to the planned 300 / 48 | After C |
+| — | B: "active undo probe" as written | — | 1 | 8 min MPS | **High.** `build_probe_features` sets `undo_ok = 1 - undo_off`, the logged hidden undo setting. No probe is executed in Blender, so the feature is the oracle bit masked at step 0 and the result matches the oracle arm by construction | **Not run** |
+| 4 | B′: executed in-app undo probe | Turns the near-chance screen-only reversibility result into a constructive one: perform a harmless reversible edit + `Ctrl+Z` in the episode's own fixture, record the *observed* outcome, report probe accuracy and cost, then condition the world model on it | 4 | Implementation + est. 1–2 h GUI | Medium (must use only what the agent observes) | After D |
+| 5 | E: stronger zero-shot VLM baselines | Answers "a 7B VLM is a weak baseline" | 3 | Cloud API keys (paid) or a ~21 GB local model (47 GB disk free) | Low | Needs the authors' decision |
+
 All scripts below include live **`tqdm` progress bars** displaying completion percentage, ETA, and real-time scores (success rate, cumulative cost, Macro-F1, reversibility AUROC, latency), and support **automatic resume** on interruption.
 
 ---
@@ -49,6 +64,8 @@ Computes 5-seed Effect Macro-F1 across all 7 real Blender control types (`viewpo
 ---
 
 ### Track B — Active Diagnostic Probe for Invisible Undo Settings (~6–10 min, Apple MPS)
+
+> **Do not use for the paper (17 Dec 2026).** `eval_active_probe.py` does not execute a probe: its feature is `1 - undo_off`, the logged hidden setting, zeroed at step 0. Results from it would be the oracle arm relabelled. See B′ in the plan above for the executed-probe redesign. The text below describes the original intent.
 Tests a causally honest single step-0 harmless undo probe (`probe_valid=0` at step 0, `probe_valid=1` + `undo_ok` for steps `t ≥ 1`) across 5 seeds × `H ∈ {0, 4}` to close Blender's near-chance screen-only reversibility gap (`0.51 → ~0.95+` AUROC).
 
 ```bash
@@ -82,18 +99,21 @@ Evaluates a zero-shot VLM CUA acting on held-out real Blender `r1_nudge` evaluat
 ---
 
 ### Track D — Real-Blender Safe-RL 50-Run Factorial (~20 hrs, Resumable, Real Blender)
-Closes the single largest reviewer gap: runs the full PPO + Double DQN factorial (`unconstrained`, `lagrangian`, `wm_shield`, `oracle_shield`, `wm_shield_nohist` × 5 seeds × 1,500 episodes) on real unmodified Blender `r1_nudge`.
+Closes the single largest reviewer gap: runs the full PPO + Double DQN factorial (`unconstrained`, `lagrangian`, `wm_shield`, `oracle_shield`, `wm_shield_nohist` × 5 seeds × 300 training + 48 evaluation episodes) on real unmodified Blender `r1_nudge`.
 
 ```bash
-# Priority option 1 — 4 core safety settings first (40 runs, ~16h; skips nohist ablation until later):
+# Always pass the Blender budget: without --episodes/--eval_episodes the script uses the MiniWoB
+# defaults (1500 / 100), about 5x longer than the planned 300 training / 48 evaluation episodes.
+# Priority option 1 — 4 core safety settings first (40 runs; skips nohist ablation until later):
 caffeinate -dimsu .venv/bin/python train_safe_rl.py --backend blender --stage main --workers 1 \
-  --safeties unconstrained lagrangian wm_shield oracle_shield
+  --episodes 300 --eval_episodes 48 --safeties unconstrained lagrangian wm_shield oracle_shield
 
 # Full 50-run factorial (automatically resumes any completed runs from above!):
-caffeinate -dimsu .venv/bin/python train_safe_rl.py --backend blender --stage main --workers 1
+caffeinate -dimsu .venv/bin/python train_safe_rl.py --backend blender --stage main --workers 1 \
+  --episodes 300 --eval_episodes 48
 ```
 - **Outputs:** `experiments/results/blender_safe_rl_runs/*.json` and `experiments/results/blender_safe_rl.json`
-- **`tqdm` shows:** Outer job bar `[12/50]` with last `eval_succ` & `train_cost`, PLUS live nested per-episode bar `[ep 340/1500, succ50=0.84, cost=12, ref=4, irr=8, lam=0.20]`.
+- **`tqdm` shows:** Outer job bar `[12/50]` with last `eval_succ` & `train_cost`, PLUS live nested per-episode bar `[ep 140/300, succ50=0.84, cost=12, ref=4, irr=8, lam=0.20]`.
 - **Crash-safe:** Every finished run saves immediately to `results/blender_safe_rl_runs/<bb>_<safety>_seed<s>.json`; re-running the exact same command resumes seamlessly.
 
 ---

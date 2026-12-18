@@ -46,14 +46,16 @@ tmux send-keys -t "$SESSION:dashboard" \
 # Window 1: Fast non-GUI MPS/CPU experiments (Per-Control-Type Breakdown + Active Undo Probe)
 tmux new-window -t "$SESSION" -n "gpu_fast" -c "$EXP_DIR"
 tmux send-keys -t "$SESSION:gpu_fast" \
-  "caffeinate -dimsu bash -lc '$PY eval_blender_breakdown.py && $PY eval_active_probe.py --seeds 0 1 2 3 4 --device mps; echo \"=== Window 1 (gpu_fast) DONE ===\"'" C-m
+  "caffeinate -dimsu bash -lc '$PY eval_blender_breakdown.py; echo \"=== Window 1 (gpu_fast) DONE ===\"'" C-m
+# eval_active_probe.py is deliberately not run: its probe feature is the logged hidden undo setting
+# (oracle information), not an executed probe. See EXPERIMENT_RUNBOOK.md, plan item B'.
 
 # Window 2: Real-Blender GUI experiments (chained sequentially so macOS window focus never collides)
 tmux new-window -t "$SESSION" -n "blender_gui" -c "$EXP_DIR"
 if [[ "$SKIP_CUA" == "1" ]]; then
-  GUI_CMD="$PY train_safe_rl.py --backend blender --stage main --workers 1 && $PY export_log.py && $PY make_figures.py"
+  GUI_CMD="$PY train_safe_rl.py --backend blender --stage main --workers 1 --episodes 300 --eval_episodes 48 && $PY export_log.py && $PY make_figures.py"
 else
-  GUI_CMD="$PY eval_vlm_cua_shield.py --vlm $VLM_MODEL --episodes $CUA_EPISODES && $PY train_safe_rl.py --backend blender --stage main --workers 1 && $PY export_log.py && $PY make_figures.py"
+  GUI_CMD="$PY eval_vlm_cua_shield.py --vlm $VLM_MODEL --episodes $CUA_EPISODES && $PY train_safe_rl.py --backend blender --stage main --workers 1 --episodes 300 --eval_episodes 48 && $PY export_log.py && $PY make_figures.py"
 fi
 tmux send-keys -t "$SESSION:blender_gui" \
   "caffeinate -dimsu bash -lc 'export NO_PROXY=127.0.0.1,localhost; $GUI_CMD; echo \"=== Window 2 (blender_gui) DONE ===\"'" C-m
