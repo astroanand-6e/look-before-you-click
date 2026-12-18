@@ -5455,9 +5455,1289 @@
         },
         "notes": []
       }
+    },
+    {
+      "paperId": "verified:2605.10347",
+      "title": "How Mobile World Model Guides GUI Agents?",
+      "abstract": "Recent advances in vision-language models have enabled mobile GUI agents to perceive visual interfaces and execute user instructions, but reliable prediction of action consequences remains critical for long-horizon and high-risk interactions. Existing mobile world models provide either text-based or image-based future states, yet it remains unclear which representation is useful, whether generated rollouts can replace real environments, and how test-time guidance helps agents of different strengths. To answer the above questions, we filter and annotate mobile world-model data, then train world models across four modalities: delta text, full text, diffusion-based images, and renderable code. These models achieve SoTA performance on both MobileWorldBench and Code2WorldBench. Furthermore, by evaluating their downstream utility on AITZ, AndroidControl, and AndroidWorld, we obtain three findings. First, renderable code reconstruction achieves high in-distribution fidelity and provides effective multimodal supervision for data construction, while text-based feedback is more robust for online out-of-distribution (OOD) execution. Second, world-model-generated trajectories can provide transferable interaction experience in the training process and improve agents' end-to-end task performance, although these data do not preserve the original distribution. Last, for overconfident mobile agents with low action entropy, posterior self-reflection provides limited gains, suggesting that world models are more effective as prior perception or training supervision than as universal post-hoc verifiers.",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Weikai Xu"
+        },
+        {
+          "name": "Kun Huang"
+        },
+        {
+          "name": "Yunren Feng"
+        },
+        {
+          "name": "Jiaxing Li"
+        },
+        {
+          "name": "Yuhan Chen"
+        },
+        {
+          "name": "Yuxuan Liu"
+        },
+        {
+          "name": "Zhizheng Jiang"
+        },
+        {
+          "name": "Heng Qu"
+        },
+        {
+          "name": "Pengzhi Gao"
+        },
+        {
+          "name": "Wei Liu"
+        },
+        {
+          "name": "Jian Luan"
+        },
+        {
+          "name": "Xiaolin Hu"
+        },
+        {
+          "name": "Bo An"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2605.10347"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2605.10347",
+      "arxiv_published": "2026-05-11",
+      "discovered_for": [
+        "rw[gui-wm]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Building generalizable mobile sensing and GUI operation agents",
+            "title_ratio": 47,
+            "matched_year": null,
+            "matched_doi": "10.32657/10356/218901",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "How Mobile World Model Guides GUI Agents?",
+            "title_ratio": 100,
+            "matched_year": 2026,
+            "matched_doi": "10.48550/arxiv.2605.10347",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "xu2026how",
+      "bib_year": 2026
+    },
+    {
+      "paperId": "verified:2603.23450",
+      "title": "Information-Driven Active Perception for k-step Predictive Safety Monitoring",
+      "abstract": "This work studies the synthesis of active perception policies for predictive safety monitoring in partially observable stochastic systems. Operating under strict sensing and communication budgets, the proposed monitor dynamically schedules sensor queries to maximize information gain about the safety of future states. The underlying stochastic dynamics are captured by a labeled hidden Markov model (HMM), with safety requirements defined by a deterministic finite automaton (DFA). To enable active information acquisition, we introduce minimizing k-step Shannon conditional entropy of the safety of future states as a planning objective, under the constraint of a limited sensor query budget. Using observable operators, we derive an efficient algorithm to compute the k-step conditional entropy and analyze key properties of the conditional entropy gradient with respect to policy parameters. We validate the effectiveness of the method for predictive safety monitoring through a dynamic congestion game example.",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Sumukha Udupa"
+        },
+        {
+          "name": "Jie Fu"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2603.23450"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2603.23450",
+      "arxiv_published": "2026-03-24",
+      "discovered_for": [
+        "rw[probing]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Cost-Aware Active Perception for\n                    <i>k</i>\n                    -Step Predictive Safety",
+            "title_ratio": 76,
+            "matched_year": 2026,
+            "matched_doi": "10.1109/lcsys.2026.3710802",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Cost-Aware Active Perception for k -Step Predictive Safety",
+            "title_ratio": 78,
+            "matched_year": 2026,
+            "matched_doi": "10.1109/lcsys.2026.3710802",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "udupa2026informationdriven",
+      "bib_year": 2026
+    },
+    {
+      "paperId": "verified:2506.11033",
+      "title": "Adaptive Shielding for Safe Reinforcement Learning under Hidden-Parameter Dynamics Shifts",
+      "abstract": "Unseen shifts in environment dynamics, driven by hidden parameters such as friction or gravity, create a challenge for maintaining safety. We address this challenge by proposing Adaptive Shielding, a framework for safe reinforcement learning in constrained hidden-parameter Markov decision processes. A function encoder infers a low-dimensional representation of the underlying dynamics online from transition data, allowing the shield to adapt. To ensure safety during this process, we use a two-layer strategy. First, we introduce safety-regularized optimization that proactively trains the policy away from high-cost regions. Second, the adaptive shielding reactively uses the inferred dynamics to forecast safety risks and applies uncertainty-aware bounds using conformal prediction to filter unsafe actions. We prove that prediction errors in the shielding connect with bounds on the average cost rate. Empirically, across Safe-Gym benchmarks with varying hidden parameters, our approach outperforms baselines on the return-safety trade-off and generalizes reliably to unseen dynamics, while incurring only modest execution-time overhead. Code is available at https://github.com/safe-autonomy-lab/AdaptiveShieldingFE.",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Minjae Kwon"
+        },
+        {
+          "name": "Tyler Ingebrand"
+        },
+        {
+          "name": "Ufuk Topcu"
+        },
+        {
+          "name": "Lu Feng"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2506.11033"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2506.11033",
+      "arxiv_published": "2025-05-20",
+      "discovered_for": [
+        "rw[shields]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Learning-Based Shielding for Safe Autonomy under Unknown Dynamics",
+            "title_ratio": 56,
+            "matched_year": 2025,
+            "matched_doi": "10.23919/acc63710.2025.11108000",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Adaptive Shielding for Safe Reinforcement Learning under Hidden-Parameter Dynamics Shifts",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.48550/arxiv.2506.11033",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "kwon2025adaptive",
+      "bib_year": 2025
+    },
+    {
+      "paperId": "verified:2610.20100",
+      "title": "Task-State Governance: A Virtual Machine for Verifiable and Recoverable GUI Agent Execution",
+      "abstract": "Graphical user interface (GUI) agents now execute workflows across real applications, but when execution drifts, users must determine what changed, what should have remained untouched, and what can still be recovered. Plan-centric interfaces leave users supervising procedure, but users live with changes to application state. We introduce task-state governance, an interaction paradigm that represents a task as an editable contract linking desired outcomes, facts that must be preserved, and observed application state. We instantiate this paradigm in TaskVM, which projects live state into editable task controls, executes user edits as genuine interface actions, verifies outcomes through independent observation, and marks each action as reversible, compensatable, or irreversible. Across an automated contract benchmark, a controlled user study, and an open live-model exploration, the paradigm strengthened contract compliance and users' recovery control and trust, while execution outcomes were held constant. Task contracts open a design space for governable agent interfaces.",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Wenkui Yang"
+        },
+        {
+          "name": "Yiming Hao"
+        },
+        {
+          "name": "Kai Zhou"
+        },
+        {
+          "name": "Chengyu Pu"
+        },
+        {
+          "name": "Yuzhe Zhang"
+        },
+        {
+          "name": "Jie Cao"
+        },
+        {
+          "name": "Jin Huang"
+        },
+        {
+          "name": "Shuai Ma"
+        },
+        {
+          "name": "Feng Tian"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2610.20100"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2610.20100",
+      "arxiv_published": "2026-10-14",
+      "discovered_for": [
+        "rw[reversibility]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "A Production Reference Implementation of ERC-8299's Judgment-Execution Composition for Verifiable Autonomous Agent Decisions",
+            "title_ratio": 48,
+            "matched_year": 2026,
+            "matched_doi": "10.2139/ssrn.7450504",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Task-State Governance: A Virtual Machine for Verifiable and Recoverable GUI Agent Execution",
+            "title_ratio": 100,
+            "matched_year": 2026,
+            "matched_doi": "10.48550/arxiv.2610.20100",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "yang2026taskstate",
+      "bib_year": 2026
+    },
+    {
+      "paperId": "verified:2307.01928",
+      "title": "Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners",
+      "abstract": "Large language models (LLMs) exhibit a wide range of promising capabilities -- from step-by-step planning to commonsense reasoning -- that may provide utility for robots, but remain prone to confidently hallucinated predictions. In this work, we present KnowNo, which is a framework for measuring and aligning the uncertainty of LLM-based planners such that they know when they don't know and ask for help when needed. KnowNo builds on the theory of conformal prediction to provide statistical guarantees on task completion while minimizing human help in complex multi-step planning settings. Experiments across a variety of simulated and real robot setups that involve tasks with different modes of ambiguity (e.g., from spatial to numeric uncertainties, from human preferences to Winograd schemas) show that KnowNo performs favorably over modern baselines (which may involve ensembles or extensive prompt tuning) in terms of improving efficiency and autonomy, while providing formal assurances. KnowNo can be used with LLMs out of the box without model-finetuning, and suggests a promising lightweight approach to modeling uncertainty that can complement and scale with the growing capabilities of foundation models. Website: https://robot-help.github.io",
+      "year": 2023,
+      "venue": "Conference on Robot Learning (CoRL)",
+      "authors": [
+        {
+          "name": "Allen Z. Ren"
+        },
+        {
+          "name": "Anushri Dixit"
+        },
+        {
+          "name": "Alexandra Bodrova"
+        },
+        {
+          "name": "Sumeet Singh"
+        },
+        {
+          "name": "Stephen Tu"
+        },
+        {
+          "name": "Noah Brown"
+        },
+        {
+          "name": "Peng Xu"
+        },
+        {
+          "name": "Leila Takayama"
+        },
+        {
+          "name": "Fei Xia"
+        },
+        {
+          "name": "Jake Varley"
+        },
+        {
+          "name": "Zhenjia Xu"
+        },
+        {
+          "name": "Dorsa Sadigh"
+        },
+        {
+          "name": "Andy Zeng"
+        },
+        {
+          "name": "Anirudha Majumdar"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2307.01928"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2307.01928",
+      "arxiv_published": "2023-07-04",
+      "discovered_for": [
+        "rw[conformal]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "LBAP: Improved Uncertainty Alignment of LLM Planners using Bayesian Inference",
+            "title_ratio": 56,
+            "matched_year": 2025,
+            "matched_doi": "10.1109/iros60139.2025.11245905",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners",
+            "title_ratio": 100,
+            "matched_year": 2023,
+            "matched_doi": "10.48550/arxiv.2307.01928",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "ren2023robots",
+      "bib_year": 2023
+    },
+    {
+      "paperId": "verified:2303.03226",
+      "title": "Safe Reinforcement Learning via Probabilistic Logic Shields",
+      "abstract": "Safe Reinforcement learning (Safe RL) aims at learning optimal policies while staying safe. A popular solution to Safe RL is shielding, which uses a logical safety specification to prevent an RL agent from taking unsafe actions. However, traditional shielding techniques are difficult to integrate with continuous, end-to-end deep RL methods. To this end, we introduce Probabilistic Logic Policy Gradient (PLPG). PLPG is a model-based Safe RL technique that uses probabilistic logic programming to model logical safety constraints as differentiable functions. Therefore, PLPG can be seamlessly applied to any policy gradient algorithm while still providing the same convergence guarantees. In our experiments, we show that PLPG learns safer and more rewarding policies compared to other state-of-the-art shielding techniques.",
+      "year": 2023,
+      "venue": "International Joint Conference on Artificial Intelligence (IJCAI)",
+      "authors": [
+        {
+          "name": "Wen-Chi Yang"
+        },
+        {
+          "name": "Giuseppe Marra"
+        },
+        {
+          "name": "Gavin Rens"
+        },
+        {
+          "name": "Luc De Raedt"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2303.03226",
+        "DOI": "10.24963/ijcai.2023/637"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2303.03226",
+      "arxiv_published": "2023-03-06",
+      "discovered_for": [
+        "rw[shields]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "crossref",
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Safe Reinforcement Learning via Probabilistic Logic Shields",
+            "title_ratio": 100,
+            "matched_year": 2023,
+            "matched_doi": "10.24963/ijcai.2023/637",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Safe Reinforcement Learning via Probabilistic Logic Shields",
+            "title_ratio": 100,
+            "matched_year": 2023,
+            "matched_doi": "10.24963/ijcai.2023/637",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "yang2023safe",
+      "bib_year": 2023
+    },
+    {
+      "paperId": "verified:2503.22738",
+      "title": "ShieldAgent: Shielding Agents via Verifiable Safety Policy Reasoning",
+      "abstract": "Autonomous agents powered by foundation models have seen widespread adoption across various real-world applications. However, they remain highly vulnerable to malicious instructions and attacks, which can result in severe consequences such as privacy breaches and financial losses. More critically, existing guardrails for LLMs are not applicable due to the complex and dynamic nature of agents. To tackle these challenges, we propose ShieldAgent, the first guardrail agent designed to enforce explicit safety policy compliance for the action trajectory of other protected agents through logical reasoning. Specifically, ShieldAgent first constructs a safety policy model by extracting verifiable rules from policy documents and structuring them into a set of action-based probabilistic rule circuits. Given the action trajectory of the protected agent, ShieldAgent retrieves relevant rule circuits and generates a shielding plan, leveraging its comprehensive tool library and executable code for formal verification. In addition, given the lack of guardrail benchmarks for agents, we introduce ShieldAgent-Bench, a dataset with 3K safety-related pairs of agent instructions and action trajectories, collected via SOTA attacks across 6 web environments and 7 risk categories. Experiments show that ShieldAgent achieves SOTA on ShieldAgent-Bench and three existing benchmarks, outperforming prior methods by 11.3% on average with a high recall of 90.1%. Additionally, ShieldAgent reduces API queries by 64.7% and inference time by 58.2%, demonstrating its high precision and efficiency in safeguarding agents.",
+      "year": 2025,
+      "venue": "International Conference on Machine Learning (ICML)",
+      "authors": [
+        {
+          "name": "Zhaorun Chen"
+        },
+        {
+          "name": "Mintong Kang"
+        },
+        {
+          "name": "Bo Li"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2503.22738"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2503.22738",
+      "arxiv_published": "2025-03-26",
+      "discovered_for": [
+        "rw[gui-safety]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Monitorable Chart Reasoning Agents via Verifiable Process Rewards",
+            "title_ratio": 61,
+            "matched_year": 2026,
+            "matched_doi": "10.18653/2026.findings-emnlp.691",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "ShieldAgent: Shielding Agents via Verifiable Safety Policy Reasoning",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.48550/arxiv.2503.22738",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "chen2025shieldagent",
+      "bib_year": 2025
+    },
+    {
+      "paperId": "verified:2010.15920",
+      "title": "Recovery RL: Safe Reinforcement Learning with Learned Recovery Zones",
+      "abstract": "Safety remains a central obstacle preventing widespread use of RL in the real world: learning new tasks in uncertain environments requires extensive exploration, but safety requires limiting exploration. We propose Recovery RL, an algorithm which navigates this tradeoff by (1) leveraging offline data to learn about constraint violating zones before policy learning and (2) separating the goals of improving task performance and constraint satisfaction across two policies: a task policy that only optimizes the task reward and a recovery policy that guides the agent to safety when constraint violation is likely. We evaluate Recovery RL on 6 simulation domains, including two contact-rich manipulation tasks and an image-based navigation task, and an image-based obstacle avoidance task on a physical robot. We compare Recovery RL to 5 prior safe RL methods which jointly optimize for task performance and safety via constrained optimization or reward shaping and find that Recovery RL outperforms the next best prior method across all domains. Results suggest that Recovery RL trades off constraint violations and task successes 2 - 20 times more efficiently in simulation domains and 3 times more efficiently in physical experiments. See https://tinyurl.com/rl-recovery for videos and supplementary material.",
+      "year": 2021,
+      "venue": "IEEE Robotics and Automation Letters",
+      "authors": [
+        {
+          "name": "Brijen Thananjeyan"
+        },
+        {
+          "name": "Ashwin Balakrishna"
+        },
+        {
+          "name": "Suraj Nair"
+        },
+        {
+          "name": "Michael Luo"
+        },
+        {
+          "name": "Krishnan Srinivasan"
+        },
+        {
+          "name": "Minho Hwang"
+        },
+        {
+          "name": "Joseph E. Gonzalez"
+        },
+        {
+          "name": "Julian Ibarz"
+        },
+        {
+          "name": "Chelsea Finn"
+        },
+        {
+          "name": "Ken Goldberg"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2010.15920",
+        "DOI": "10.1109/LRA.2021.3070252"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2010.15920",
+      "arxiv_published": "2020-10-29",
+      "discovered_for": [
+        "rw[safe-rl-critic]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "crossref",
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Recovery RL: Safe Reinforcement Learning With Learned Recovery Zones",
+            "title_ratio": 100,
+            "matched_year": 2021,
+            "matched_doi": "10.1109/lra.2021.3070252",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Recovery RL: Safe Reinforcement Learning With Learned Recovery Zones",
+            "title_ratio": 100,
+            "matched_year": 2021,
+            "matched_doi": "10.1109/lra.2021.3070252",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "thananjeyan2021recovery",
+      "bib_year": 2021
+    },
+    {
+      "paperId": "verified:2010.14497",
+      "title": "Conservative Safety Critics for Exploration",
+      "abstract": "Safe exploration presents a major challenge in reinforcement learning (RL): when active data collection requires deploying partially trained policies, we must ensure that these policies avoid catastrophically unsafe regions, while still enabling trial and error learning. In this paper, we target the problem of safe exploration in RL by learning a conservative safety estimate of environment states through a critic, and provably upper bound the likelihood of catastrophic failures at every training iteration. We theoretically characterize the tradeoff between safety and policy improvement, show that the safety constraints are likely to be satisfied with high probability during training, derive provable convergence guarantees for our approach, which is no worse asymptotically than standard RL, and demonstrate the efficacy of the proposed approach on a suite of challenging navigation, manipulation, and locomotion tasks. Empirically, we show that the proposed approach can achieve competitive task performance while incurring significantly lower catastrophic failure rates during training than prior methods. Videos are at this url https://sites.google.com/view/conservative-safety-critics/home",
+      "year": 2021,
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "authors": [
+        {
+          "name": "Homanga Bharadhwaj"
+        },
+        {
+          "name": "Aviral Kumar"
+        },
+        {
+          "name": "Nicholas Rhinehart"
+        },
+        {
+          "name": "Sergey Levine"
+        },
+        {
+          "name": "Florian Shkurti"
+        },
+        {
+          "name": "Animesh Garg"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2010.14497"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2010.14497",
+      "arxiv_published": "2020-10-27",
+      "discovered_for": [
+        "rw[safe-rl-critic]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Chapter Two. CONSERVATIVE CRITICS: THE EARLY PERIOD",
+            "title_ratio": 59,
+            "matched_year": 1992,
+            "matched_doi": "10.1515/9781400862863.18",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Conservative Safety Critics for Exploration",
+            "title_ratio": 100,
+            "matched_year": 2021,
+            "matched_doi": "10.48550/arxiv.2010.14497",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "bharadhwaj2021conservative",
+      "bib_year": 2021
+    },
+    {
+      "paperId": "verified:2110.01052",
+      "title": "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control",
+      "abstract": "We introduce a framework for calibrating machine learning models so that their predictions satisfy explicit, finite-sample statistical guarantees. Our calibration algorithms work with any underlying model and (unknown) data-generating distribution and do not require model refitting. The framework addresses, among other examples, false discovery rate control in multi-label classification, intersection-over-union control in instance segmentation, and the simultaneous control of the type-1 error of outlier detection and confidence set coverage in classification or regression. Our main insight is to reframe the risk-control problem as multiple hypothesis testing, enabling techniques and mathematical arguments different from those in the previous literature. We use the framework to provide new calibration methods for several core machine learning tasks, with detailed worked examples in computer vision and tabular medical data.",
+      "year": 2025,
+      "venue": "The Annals of Applied Statistics",
+      "authors": [
+        {
+          "name": "Anastasios N. Angelopoulos"
+        },
+        {
+          "name": "Stephen Bates"
+        },
+        {
+          "name": "Emmanuel J. Candès"
+        },
+        {
+          "name": "Michael I. Jordan"
+        },
+        {
+          "name": "Lihua Lei"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2110.01052",
+        "DOI": "10.1214/24-AOAS1998"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2110.01052",
+      "arxiv_published": "2021-10-03",
+      "discovered_for": [
+        "rw[conformal]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "crossref",
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Learn then test: Calibrating predictive algorithms to achieve risk control",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.1214/24-aoas1998",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Learn then test: Calibrating predictive algorithms to achieve risk control",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.1214/24-aoas1998",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "angelopoulos2025learn",
+      "bib_year": 2025
+    },
+    {
+      "paperId": "verified:2208.02814",
+      "title": "Conformal Risk Control",
+      "abstract": "We extend conformal prediction to control the expected value of any monotone loss function. The algorithm generalizes split conformal prediction together with its coverage guarantee. Like conformal prediction, the conformal risk control procedure is tight up to an $\\mathcal{O}(1/n)$ factor. We also introduce extensions of the idea to distribution shift, quantile risk control, multiple and adversarial risk control, and expectations of U-statistics. Worked examples from computer vision and natural language processing demonstrate the usage of our algorithm to bound the false negative rate, graph distance, and token-level F1-score.",
+      "year": 2024,
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "authors": [
+        {
+          "name": "Anastasios N. Angelopoulos"
+        },
+        {
+          "name": "Stephen Bates"
+        },
+        {
+          "name": "Adam Fisch"
+        },
+        {
+          "name": "Lihua Lei"
+        },
+        {
+          "name": "Tal Schuster"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2208.02814"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2208.02814",
+      "arxiv_published": "2022-08-04",
+      "discovered_for": [
+        "rw[conformal]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Conformal Risk Training: End-to-End Optimization of Conformal Risk Control",
+            "title_ratio": 46,
+            "matched_year": 2025,
+            "matched_doi": "10.52202/085713-2355",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Conformal Risk Control",
+            "title_ratio": 100,
+            "matched_year": 2024,
+            "matched_doi": "10.48550/arxiv.2208.02814",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "angelopoulos2024conformal",
+      "bib_year": 2024
+    },
+    {
+      "paperId": "verified:2503.18492",
+      "title": "VeriSafe Agent: Safeguarding Mobile GUI Agent via Logic-based Action Verification",
+      "abstract": "Large Foundation Models (LFMs) have unlocked new possibilities in human-computer interaction, particularly with the rise of mobile Graphical User Interface (GUI) Agents capable of interacting with mobile GUIs. These agents allow users to automate complex mobile tasks through simple natural language instructions. However, the inherent probabilistic nature of LFMs, coupled with the ambiguity and context-dependence of mobile tasks, makes LFM-based automation unreliable and prone to errors. To address this critical challenge, we introduce VeriSafe Agent (VSA): a formal verification system that serves as a logically grounded safeguard for Mobile GUI Agents. VSA deterministically ensures that an agent's actions strictly align with user intent before executing the action. At its core, VSA introduces a novel autoformalization technique that translates natural language user instructions into a formally verifiable specification. This enables runtime, rule-based verification of agent's actions, detecting erroneous actions even before they take effect. To the best of our knowledge, VSA is the first attempt to bring the rigor of formal verification to GUI agents, bridging the gap between LFM-driven actions and formal software verification. We implement VSA using off-the-shelf LFM services (GPT-4o) and evaluate its performance on 300 user instructions across 18 widely used mobile apps. The results demonstrate that VSA achieves 94.33%-98.33% accuracy in verifying agent actions, outperforming existing LFM-based verification methods by 30.00%-16.33%, and increases the GUI agent's task completion rate by 90%-130%.",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Jungjae Lee"
+        },
+        {
+          "name": "Dongjae Lee"
+        },
+        {
+          "name": "Chihun Choi"
+        },
+        {
+          "name": "Youngmin Im"
+        },
+        {
+          "name": "Jaeyoung Wi"
+        },
+        {
+          "name": "Kihong Heo"
+        },
+        {
+          "name": "Sangeun Oh"
+        },
+        {
+          "name": "Sunjae Lee"
+        },
+        {
+          "name": "Insik Shin"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2503.18492"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2503.18492",
+      "arxiv_published": "2025-03-24",
+      "discovered_for": [
+        "rw[gui-safety]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "crossref",
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": true,
+            "via": "title",
+            "matched_title": "VeriSafe Agent: Safeguarding Mobile GUI Agent via Logic-based Action Verification",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.1145/3680207.3765248",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "VeriSafe Agent: Safeguarding Mobile GUI Agent via Logic-based Action Verification",
+            "title_ratio": 100,
+            "matched_year": 2025,
+            "matched_doi": "10.48550/arxiv.2503.18492",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "lee2025verisafe",
+      "bib_year": 2025
+    },
+    {
+      "paperId": "verified:2306.02551",
+      "title": "Conformal Predictive Safety Filter for RL Controllers in Dynamic Environments",
+      "abstract": "The interest in using reinforcement learning (RL) controllers in safety-critical applications such as robot navigation around pedestrians motivates the development of additional safety mechanisms. Running RL-enabled systems among uncertain dynamic agents may result in high counts of collisions and failures to reach the goal. The system could be safer if the pre-trained RL policy was uncertainty-informed. For that reason, we propose conformal predictive safety filters that: 1) predict the other agents' trajectories, 2) use statistical techniques to provide uncertainty intervals around these predictions, and 3) learn an additional safety filter that closely follows the RL controller but avoids the uncertainty intervals. We use conformal prediction to learn uncertainty-informed predictive safety filters, which make no assumptions about the agents' distribution. The framework is modular and outperforms the existing controllers in simulation. We demonstrate our approach with multiple experiments in a collision avoidance gym environment and show that our approach minimizes the number of collisions without making overly-conservative predictions.",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters",
+      "authors": [
+        {
+          "name": "Kegan J. Strawn"
+        },
+        {
+          "name": "Nora Ayanian"
+        },
+        {
+          "name": "Lars Lindemann"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2306.02551",
+        "DOI": "10.1109/LRA.2023.3322644"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2306.02551",
+      "arxiv_published": "2023-06-05",
+      "discovered_for": [
+        "rw[conformal]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "crossref",
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Conformal Predictive Safety Filter for RL Controllers in Dynamic Environments",
+            "title_ratio": 100,
+            "matched_year": 2023,
+            "matched_doi": "10.1109/lra.2023.3322644",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Conformal Predictive Safety Filter for RL Controllers in Dynamic Environments",
+            "title_ratio": 100,
+            "matched_year": 2023,
+            "matched_doi": "10.1109/lra.2023.3322644",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "strawn2023conformal",
+      "bib_year": 2023
+    },
+    {
+      "paperId": "verified:2010.14603",
+      "title": "Learning to be Safe: Deep RL with a Safety Critic",
+      "abstract": "Safety is an essential component for deploying reinforcement learning (RL) algorithms in real-world scenarios, and is critical during the learning process itself. A natural first approach toward safe RL is to manually specify constraints on the policy's behavior. However, just as learning has enabled progress in large-scale development of AI systems, learning safety specifications may also be necessary to ensure safety in messy open-world environments where manual safety specifications cannot scale. Akin to how humans learn incrementally starting in child-safe environments, we propose to learn how to be safe in one set of tasks and environments, and then use that learned intuition to constrain future behaviors when learning new, modified tasks. We empirically study this form of safety-constrained transfer learning in three challenging domains: simulated navigation, quadruped locomotion, and dexterous in-hand manipulation. In comparison to standard deep RL techniques and prior approaches to safe RL, we find that our method enables the learning of new tasks and in new environments with both substantially fewer safety incidents, such as falling or dropping an object, and faster, more stable learning. This suggests a path forward not only for safer RL systems, but also for more effective RL systems.",
+      "year": 2020,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Krishnan Srinivasan"
+        },
+        {
+          "name": "Benjamin Eysenbach"
+        },
+        {
+          "name": "Sehoon Ha"
+        },
+        {
+          "name": "Jie Tan"
+        },
+        {
+          "name": "Chelsea Finn"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2010.14603"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2010.14603",
+      "arxiv_published": "2020-10-27",
+      "discovered_for": [
+        "rw[safe-rl-critic]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Safe reinforcement learning for wastewater treatment with an input convex safety critic",
+            "title_ratio": 56,
+            "matched_year": 2025,
+            "matched_doi": "10.1016/j.dwt.2025.101451",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Learning to be Safe: Deep RL with a Safety Critic",
+            "title_ratio": 100,
+            "matched_year": 2020,
+            "matched_doi": "10.48550/arxiv.2010.14603",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "srinivasan2020learning",
+      "bib_year": 2020
+    },
+    {
+      "paperId": "verified:2604.12986",
+      "title": "Parallax: Why AI Agents That Think Must Never Act",
+      "abstract": "Autonomous AI agents are rapidly transitioning from experimental tools to operational infrastructure, with projections that 80% of enterprise applications will embed AI copilots by the end of 2026. As agents gain the ability to execute real-world actions (reading files, running commands, making network requests, modifying databases), a fundamental security gap has emerged. The dominant approach to agent safety relies on prompt-level guardrails: natural language instructions that operate at the same abstraction level as the threats they attempt to mitigate. This paper argues that prompt-based safety is architecturally insufficient for agents with execution capability and introduces Parallax, a paradigm for safe autonomous AI execution grounded in four principles: Cognitive-Executive Separation, which structurally prevents the reasoning system from executing actions; Adversarial Validation with Graduated Determinism, which interposes an independent, multi-tiered validator between reasoning and execution; Information Flow Control, which propagates data sensitivity labels through agent workflows to detect context-dependent threats; and Reversible Execution, which captures pre-destructive state to enable rollback when validation fails. We present OpenParallax, an open-source reference implementation in Go, and evaluate it using Assume-Compromise Evaluation, a methodology that bypasses the reasoning system entirely to test the architectural boundary under full agent compromise. Across 280 adversarial test cases in nine attack categories, Parallax blocks 98.9% of attacks with zero false positives under its default configuration, and 100% of attacks under its maximum-security configuration. When the reasoning system is compromised, prompt-level guardrails provide zero protection because they exist only within the compromised system; Parallax's architectural boundary holds regardless.",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Joel Fokou"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2604.12986"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2604.12986",
+      "arxiv_published": "2026-04-14",
+      "discovered_for": [
+        "rw[gui-safety]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Parliament must act to ensure Australia never has ‘secret ministers’ again",
+            "title_ratio": 50,
+            "matched_year": 2022,
+            "matched_doi": "10.64628/aa.fctpfrxrs",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Parallax: Why AI Agents That Think Must Never Act",
+            "title_ratio": 100,
+            "matched_year": 2026,
+            "matched_doi": "10.48550/arxiv.2604.12986",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "fokou2026parallax",
+      "bib_year": 2026
+    },
+    {
+      "paperId": "verified:2603.10572",
+      "title": "Safety-critical Control Under Partial Observability: Reach-Avoid POMDP meets Belief Space Control",
+      "abstract": "Partially Observable Markov Decision Processes (POMDPs) provide a principled framework for robot decision-making under uncertainty. Solving reach-avoid POMDPs, however, requires coordinating three distinct behaviors: goal reaching, safety, and active information gathering to reduce uncertainty. Existing online POMDP solvers attempt to address all three within a single belief tree search, but this unified approach struggles with the conflicting time scales inherent to these objectives. We propose a layered, certificate-based control architecture that operates directly in belief space, decoupling goal reaching, information gathering, and safety into modular components. We introduce Belief Control Lyapunov Functions (BCLFs) that formalize information gathering as a Lyapunov convergence problem in belief space, and show how they can be learned via reinforcement learning. For safety, we develop Belief Control Barrier Functions (BCBFs) that leverage conformal prediction to provide probabilistic safety guarantees over finite horizons. The resulting control synthesis reduces to lightweight quadratic programs solvable in real time, even for non-Gaussian belief representations with dimension $>10^4$. Experiments in simulation and on a space-robotics platform demonstrate real-time performance and improved safety and task success compared to state-of-the-art constrained POMDP solvers.",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": [
+        {
+          "name": "Matti Vahs"
+        },
+        {
+          "name": "Joris Verhagen"
+        },
+        {
+          "name": "Jana Tumova"
+        }
+      ],
+      "externalIds": {
+        "ArXiv": "2603.10572"
+      },
+      "source": "arxiv",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://arxiv.org/abs/2603.10572",
+      "arxiv_published": "2026-03-11",
+      "discovered_for": [
+        "rw[probing]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Safety-Critical Control Under Timed Reach–Avoid Specifications: A Backup Control Barrier Function Approach",
+            "title_ratio": 62,
+            "matched_year": 2026,
+            "matched_doi": "10.1109/lcsys.2026.3665795",
+            "doi_state": "preprint",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Safety-critical Control Under Partial Observability: Reach-Avoid POMDP meets Belief Space Control",
+            "title_ratio": 100,
+            "matched_year": 2026,
+            "matched_doi": "10.48550/arxiv.2603.10572",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "vahs2026safetycritical",
+      "bib_year": 2026
+    },
+    {
+      "paperId": "verified:doi:10.4230/LIPIcs.CONCUR.2020.3",
+      "title": "Safe Reinforcement Learning Using Probabilistic Shields",
+      "abstract": "This paper concerns the efficient construction of a safety shield for reinforcement learning. We specifically target scenarios that incorporate uncertainty and use Markov decision processes (MDPs) as the underlying model to capture such problems. Reinforcement learning (RL) is a machine learning technique that can determine near-optimal policies in MDPs that may be unknown before exploring the model. However, during exploration, RL is prone to induce behavior that is undesirable or not allowed in safety- or mission-critical contexts. We introduce the concept of a probabilistic shield that enables RL decision-making to adhere to safety constraints with high probability. We employ formal verification to efficiently compute the probabilities of critical decisions within a safety-relevant fragment of the MDP. These results help to realize a shield that, when applied to an RL algorithm, restricts the agent from taking unsafe actions, while optimizing the performance objective. We discuss tradeoffs between sufficient progress in the exploration of the environment and ensuring safety. In our experiments, we demonstrate on the arcade game PAC-MAN and on a case study involving service robots that the learning efficiency increases as the learning needs orders of magnitude fewer episodes.",
+      "year": 2020,
+      "venue": "International Conference on Concurrency Theory (CONCUR)",
+      "authors": [
+        {
+          "name": "Nils Jansen"
+        },
+        {
+          "name": "Bettina Könighofer"
+        },
+        {
+          "name": "Sebastian Junges"
+        },
+        {
+          "name": "Alex Serban"
+        },
+        {
+          "name": "Roderick Bloem"
+        }
+      ],
+      "externalIds": {
+        "DOI": "10.4230/LIPIcs.CONCUR.2020.3"
+      },
+      "source": "openalex",
+      "retrieved_at": "2026-12-18T02:37:57.366169+00:00",
+      "source_url": "https://doi.org/10.4230/LIPIcs.CONCUR.2020.3",
+      "discovered_for": [
+        "rw[shields]"
+      ],
+      "cross_verification": {
+        "confidence": "high",
+        "retracted": false,
+        "indices_found": [
+          "openalex"
+        ],
+        "doi_conflict": false,
+        "year_conflict": false,
+        "per_index": {
+          "crossref": {
+            "available": true,
+            "found": false,
+            "via": "title",
+            "matched_title": "Safe Reinforcement Learning via Probabilistic Logic Shields",
+            "title_ratio": 89,
+            "matched_year": 2023,
+            "matched_doi": "10.24963/ijcai.2023/637",
+            "doi_state": "conflict",
+            "is_retracted": false,
+            "retraction_notices": []
+          },
+          "openalex": {
+            "available": true,
+            "found": true,
+            "via": "doi",
+            "matched_title": "Safe Reinforcement Learning Using Probabilistic Shields (Invited Paper)",
+            "title_ratio": 89,
+            "matched_year": 2020,
+            "matched_doi": "10.4230/lipics.concur.2020.3",
+            "doi_state": "agree",
+            "is_retracted": false,
+            "retraction_notices": []
+          }
+        },
+        "notes": []
+      },
+      "bibtex_key": "jansen2020safe",
+      "bib_year": 2020
     }
   ],
-  "min_cite_paper_count": 61,
-  "cutoff_date": "2026-12-01",
+  "min_cite_paper_count": 76,
+  "cutoff_date": "2026-12-17",
   "note": "Intro + Related Work pool. Method/statistics references in refs.bib are cited in Sections 3-5 and are not part of the 90% coverage pool: agarwal2021precipice, bai2025qwen25vl, blender2026, cho2014gru, efron1993bootstrap, guo2017calibration, henderson2018matters, holm1979simple, huang2022masking, loshchilov2019adamw, mnih2015dqn, naeini2015obtaining, paszke2019pytorch, youden1950index, zaheer2017deepsets"
 }

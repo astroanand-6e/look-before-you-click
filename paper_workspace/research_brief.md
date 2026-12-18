@@ -259,6 +259,76 @@ each counted under both of their clusters. Coverage is 55 of 55 pool papers
   blender2026 was confirmed from the installed application bundle (5.2.3 LTS,
   2026-10-22).
 
+### §2 addendum (2026-12-17): targeted gap-closing review
+_Written by: literature-review-agent, supplementary pass. Cutoff 2026-12-17._
+
+**Method.** Generic web queries (no project or personal detail), then each
+candidate checked against the arXiv API (title, authors, date, abstract). The
+Semantic Scholar public endpoint returned HTTP 429, so it was not used and no key
+was requested. Venue and year came from OpenAlex; then `cross_verify.py`
+(Crossref plus OpenAlex) ran on the 17 additions: 17 high, 0 medium, 0 low,
+0 conflict, 0 retracted. The pool is now 85 papers (min cite 76); the draft cites
+all 85. Jansen et al. (CONCUR 2020) is not on arXiv: authors, abstract and venue
+come from OpenAlex.
+
+**New strongest prior work (must address):**
+- thananjeyan2021recovery, bharadhwaj2021conservative, srinivasan2020learning:
+  learned safety critics and a recovery policy. A reviewer will ask why we do not
+  run one. A Recovery-RL-style critic trained online from the agent's own
+  violations is the natural baseline; it is not run yet.
+- kwon2025adaptive: shield with hidden-parameter inference from transition
+  history plus conformal bounds. The closest treatment of hidden state in
+  shielding. Our 4-step history did not help (0 of 45 Holm-corrected
+  comparisons improved), so never claim history resolves hidden state.
+- jansen2020safe, yang2023safe: probabilistic and logic shields. Context.
+- angelopoulos2024conformal, angelopoulos2025learn, strawn2023conformal,
+  vahs2026safetycritical, ren2023robots: conformal and risk-control calibration.
+  Conformal shielding is established. Never present conformal thresholds as new.
+  Our thresholds (Youden J with a success-block cap on validation) carry no
+  guarantee.
+- yang2026taskstate (TaskVM, 14 Oct 2026): per-action reversible, compensatable,
+  irreversible taxonomy for GUI agents. The closest reversibility framing; it has
+  no learned predictor and no RL. Never claim a first reversibility taxonomy.
+- fokou2026parallax: rollback through checkpointed pre-destructive state in an
+  agent security architecture (single author, preprint).
+- chen2025shieldagent, lee2025verisafe: rule and formal-specification guardrails
+  for web and mobile agents. Context for what "shield" means in the agent
+  literature.
+- xu2026how: mobile world models help more as prior perception or training
+  supervision than as post-hoc verifiers. A counterpoint to our framing; state
+  that we evaluate a pre-execution filter inside RL training and do not test
+  post-hoc self-reflection.
+- udupa2026informationdriven: budgeted active perception for predictive safety
+  monitoring (HMM and DFA setting).
+
+**Scoop check (late 2026).** No work found that trains an action-conditioned world
+model on exact application-state labels and uses it as a one-step shield inside
+RL on a real desktop application. The search is limited to generic web queries
+and arXiv; absence of evidence is not proof. Re-run before submission.
+
+**What the paper may not claim:** first conformal shield; first reversibility
+taxonomy for GUI agents; first hidden-state shielding; any comparison with
+Recovery RL, CSC, Adaptive Shielding or TaskVM (none was run).
+
+**What the literature implies for the experiments:**
+- A learned online safety critic (Recovery-RL style) baseline separates "exact
+  offline labels" from "learned from own violations".
+- A soft-penalty baseline and a threshold sweep (Lagrangian alone is a thin
+  baseline).
+- If calibration is claimed at all: Learn then Test for two simultaneous risks
+  (missed hazard and success-block rate), with the exchangeability caveat across
+  held-out scenes.
+- Probing the hidden undo bit by acting is not evaluated; the oracle arm only
+  bounds its value.
+
+| Cluster (addendum) | Papers added | Keys |
+|---|---|---|
+| Learned safety critics, recovery | 3 | srinivasan2020learning, bharadhwaj2021conservative, thananjeyan2021recovery |
+| Probabilistic and learned shields | 3 | jansen2020safe, yang2023safe, kwon2025adaptive |
+| Conformal and risk control | 5 | angelopoulos2024conformal, angelopoulos2025learn, strawn2023conformal, vahs2026safetycritical, ren2023robots |
+| GUI-agent reversibility and guardrails | 5 | yang2026taskstate, fokou2026parallax, chen2025shieldagent, lee2025verisafe, xu2026how |
+| Information gathering | 1 | udupa2026informationdriven |
+
 ## §3 · Figure Insights
 _Written by: plotting-agent, Step 2 (2026-12-07)_
 

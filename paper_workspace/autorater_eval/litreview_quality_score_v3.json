@@ -1,0 +1,63 @@
+{
+  "rater": "paper-autoraters Literature Review Quality rubric (arXiv:2604.05018 App. F.3, verbatim), applied by Claude to drafts/intro_relwork.tex at commit a546af5 on 2026-12-17; scores are rubric judgements, not experimental results",
+  "avg_citation_count_anchor": "59.18 (ICLR 2025, paper Table 8; no ICML figure is given there)",
+  "paper_title": "Look Before You Click: Action-Conditioned GUI World Models as Safety Shields for Reinforcement Learning",
+  "citation_statistics": {
+    "estimated_unique_citations": 68,
+    "citation_density_assessment": "appropriate",
+    "breadth_across_subareas": "broad",
+    "comparison_to_baseline": "68 unique cited works against the 59.18 reference average (114.9%), inside the 80-120% band that the rubric calls solid breadth if well integrated.",
+    "notes": "44 of the 68 keys are from 2024-2026, 12 of them 2026 concurrent preprints; foundational CMDP, shielding and reversibility work is present. The closest RL analogue of a learned one-step shield (learned safety critics and recovery policies, probabilistic shields, safe model-based exploration) is absent from refs.bib."
+  },
+  "axis_scores": {
+    "coverage_and_completeness": {
+      "score": 74,
+      "justification": "Three threads are covered with a citation volume near the reference average: GUI agents and benchmarks, GUI world models and guardrails, and safe RL with shielding and reversibility. Foundational and recent work are both present. The learned safety-filter line for safe exploration (safety critics, recovery policies, probabilistic shields) is not discussed, although it is the nearest RL prior to the proposed method."
+    },
+    "relevance_and_focus": {
+      "score": 78,
+      "justification": "Nearly every citation serves the stated problem of pre-execution refusal and irreversibility prediction for RL in real GUIs. The Blender-specific citations (scripting-layer agents, ScreenSpot-Pro, MCPWorld) justify the testbed choice. A few enumerations, such as the list of OS-level benchmarks, add breadth without being used in the argument."
+    },
+    "critical_analysis_and_synthesis": {
+      "score": 68,
+      "justification": "The review synthesises rather than summarises in its key places: it names two structural limitations of prior GUI world models (screen- or judge-derived targets, per-step VLM latency) and contrasts formal and learned shields. The positioning table compares works along five explicit dimensions. The benchmark and agent paragraphs remain largely enumerative, and trade-offs among the safe-RL baselines are stated in one sentence each."
+    },
+    "positioning_and_novelty": {
+      "score": 70,
+      "justification": "The gap is explicit and literature-grounded: no prior work supervises per-action refusal and reversibility from exact application state and uses it as a hard one-step shield during RL. The table differentiates the paper from each close thread. However, the paper's own row claims an enforcement latency for the shield, and the introduction claims testbeds (a hidden-unlock MiniWoB++ variant and a Web QA testbed) that the literature review then relies on for positioning; the rubric scores text, but these claims must be supported elsewhere for the positioning to hold."
+    },
+    "organization_and_writing": {
+      "score": 80,
+      "justification": "The introduction moves cleanly from failure modes to hidden state to the limits of prior work to the contribution, and Related Work has three well-scoped subsections plus a positioning table. Terms (CUA, AX, CMDP, A0-A4) are defined before use. Several sentences exceed 50 words and pack multiple claims, which slows reading."
+    },
+    "citation_practices_and_rigor": {
+      "score": 76,
+      "justification": "Factual claims about prior systems are cited at the point of use, all 68 cited keys resolve in refs.bib, and the citation pool records cross-verification. The balance tilts toward 2026 concurrent preprints, whose findings may change. No citation dumping was observed."
+    }
+  },
+  "penalties": [
+    {
+      "reason": "Missing closely related work: learned safety critics / recovery policies and probabilistic shields for safe exploration are the nearest RL analogue of a learned one-step shield and are not discussed or contrasted.",
+      "points_deducted": 5
+    }
+  ],
+  "summary": {
+    "strengths": [
+      "Clear, literature-grounded gap with an explicit five-dimension positioning table.",
+      "Broad, current coverage of GUI agents, desktop safety benchmarks and GUI world models, at about the venue-average citation volume.",
+      "Honest scoping: formal POMDP shields are credited with guarantees the learned shield does not have."
+    ],
+    "weaknesses": [
+      "The learned safety-filter / safety-critic line of safe-RL work is missing.",
+      "The introduction claims results for testbeds (hidden-unlock MiniWoB++, Web QA, 260 RL runs) that do not appear in experimental_log.md or in any experiment in the repository.",
+      "The table claims a sub-5 ms enforcement latency for the shield; the log measures world-model inference per action, not the shield's per-step cost."
+    ],
+    "top_improvements": [
+      "Remove every claim not backed by experimental_log.md (Web QA, hidden-unlock MiniWoB++, the DOM-leak memory result, 260 runs) or run those experiments first.",
+      "Add and contrast learned safety critics, recovery policies and probabilistic shields in Related Work.",
+      "Report latency as measured (per-action world-model inference vs. per-step shield cost) and report the held-out-scene null result next to the test and held-out-gate gains."
+    ]
+  },
+  "overall_score": 68,
+  "score_arithmetic": "0.20*74 + 0.15*78 + 0.25*68 + 0.25*70 + 0.10*80 + 0.05*76 = 72.8; minus 5 penalty = 67.8, reported as 68 (rubric band 56-70, 'Solid'). The earlier v2 score of 85.3 exceeds the rubric's '>85 requires strong evidence across ALL axes' bar, which this draft does not meet."
+}

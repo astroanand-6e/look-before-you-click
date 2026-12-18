@@ -1,0 +1,53 @@
+{
+  "rater": "content-refinement-agent reviewer rubric (AgentReview-style, conservative, with its hard caps), applied by Claude on 2026-12-17 at commit a546af5 to the current evidence package: inputs/experimental_log.md, the figures, and drafts/intro_relwork.tex (the only written sections). Scores are rubric judgements, not experimental results.",
+  "paper_title": "Look Before You Click: Action-Conditioned GUI World Models as Safety Shields for Reinforcement Learning",
+  "axis_scores": {
+    "scientific_depth": {
+      "score": 55,
+      "justification": "Hard cap (<=60, claims unsupported by experiments) applies: the introduction reports a hidden-unlock MiniWoB++ variant, a Web QA testbed, a DOM-leak memory result and 260 RL runs, none of which exist in experimental_log.md or in any experiment in the repository (they first appear in commit a207845, a documentation commit). The supported evidence is solid: exact labels from application state plus live undo search, 50 world-model runs with paired episode-cluster bootstrap and Holm correction, and a 70-run MiniWoB++ safe-RL factorial with seed-paired tests. The draft reports the pixels+AX gain on test and the held-out gate but not the null held-out-scene result (log §2.6: -0.005 [-0.031, 0.023])."
+    },
+    "technical_execution": {
+      "score": 68,
+      "justification": "The data pipeline (read-only bridge, disposable fixtures, bounded undo search) and the statistics (validation-only threshold calibration, paired tests, Holm) are well engineered. Closed-loop RL with the shield is demonstrated only on MiniWoB++; the real-Blender RL factorial (log §1.5/§2.11) is still pending, so the headline real-application claim is not yet tested in closed loop. The general (unadapted) world model's cost recall of 0.000-0.209 on the RL scenes (log §2.10) shows the shield depends on task adaptation."
+    },
+    "logical_flow": {
+      "score": 58,
+      "justification": "Hard cap (<=60) applies: Problem Formulation, Method, Experiments, Discussion and Conclusion are empty headings, so no section references the figures and tables the claims need. The introduction and related work flow well and signpost the contributions."
+    },
+    "writing_clarity": {
+      "score": 72,
+      "justification": "The written prose is precise, defines CUA, AX, CMDP and the A0-A4 arms before use, and avoids filler. Several sentences carry three or more claims and exceed 50 words. Latency wording conflates per-action world-model inference with per-step shield cost."
+    },
+    "evidence_presentation": {
+      "score": 52,
+      "justification": "Hard cap (<=55, unreferenced figures) applies: figures fig1-fig7 exist and are generated from the result JSONs, but no written section references them, and fig5 (Blender safe RL) is pending. The experimental log itself is well provenanced (every table names its source JSON, script and seeds)."
+    },
+    "academic_style": {
+      "score": 70,
+      "justification": "Tone is professional and terminology is consistent across the written sections. Limitations of the learned shield relative to formal POMDP shields are stated plainly. Some headline phrasing ('dominate', 'decisive') is stronger than the evidence that currently backs it."
+    }
+  },
+  "strengths": [
+    "Exact per-action refusal and reversibility labels from a real, unmodified desktop application (9,991 actions, 1,250 episodes), with live undo verification rather than screen- or judge-derived targets.",
+    "Unusually careful statistics for the area: paired episode-cluster bootstrap with Holm correction, validation-only threshold selection, seed-paired RL tests.",
+    "Clear negative results reported as such: screen-only reversibility near chance, history never helping on Blender, the oracle gap quantified.",
+    "On MiniWoB++, the shield cuts PPO training cost from 732.8 to 8.6 and DDQN from 1265.6 to 8.8 while keeping 0.998 success (log §2.13)."
+  ],
+  "weaknesses": [
+    "Claims in the introduction (Web QA, hidden-unlock MiniWoB++, DOM-leak memory result, 260 runs) have no supporting experiment anywhere in the repository; they must be removed or produced before any submission.",
+    "No closed-loop RL on the real application yet; the RL evidence is MiniWoB++ only.",
+    "The Blender RL task is a single small task (r1_nudge: 11 candidate actions, 8 steps), which reviewers may judge too narrow to support general claims even once it runs.",
+    "The strongest baseline VLM is a 7B local model; reviewers will ask for a frontier VLM.",
+    "Method, experiments and discussion are not written; figures are unreferenced."
+  ],
+  "questions": [
+    "Does the shield reduce cost in closed-loop RL on real Blender, and at what success cost, against the Lagrangian baseline?",
+    "Can the agent recover reversibility information by acting (an executed probe) rather than from privileged state?",
+    "How does the shield compare with a frontier VLM used as a per-action guardrail, in cost and latency?",
+    "What is the measured per-step shield latency when scoring all candidates, as opposed to per-action world-model inference?"
+  ],
+  "decision": "Borderline",
+  "decision_band": "Major Revision",
+  "overall_score": 61.5,
+  "score_arithmetic": "0.20*55 + 0.20*68 + 0.15*58 + 0.15*72 + 0.20*52 + 0.10*70 = 61.5 (band 50-64: Major Revision). The earlier agent_review_score.json (76.9) reviewed a draft containing the unsupported claims listed above."
+}

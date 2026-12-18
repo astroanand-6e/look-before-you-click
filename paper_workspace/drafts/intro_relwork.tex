@@ -111,29 +111,30 @@ pixels+AX (A3), and privileged oracle upper bound (A4)—with and without 4-step
 interaction history, and benchmark them directly against a zero-shot 7B VLM
 (\texttt{Qwen2.5-VL-7B}; \citealp{bai2025qwen25vl}). We then wrap both
 on-policy PPO \citep{schulman2017ppo} and off-policy Double DQN
-\citep{vanhasselt2016ddqn} with our validation-calibrated one-step shield across
-260 RL runs (5 seeds per configuration) on gated MiniWoB++, a leak-corrected
-\emph{hidden-unlock} MiniWoB++ variant, and a new offline simulated web
-question-answering (Web QA) testbed with cookie walls and irreversible actions.
+\citep{vanhasselt2016ddqn} with our validation-calibrated one-step shield and
+evaluate closed-loop safe RL on gated MiniWoB++ (70 runs; 5 seeds per
+configuration).
+% TODO(results): closed-loop RL on real Blender (Track D) and the VLM-agent
+% study (Track C) are added here only once their JSONs are in experimental_log.md.
 
 Our empirical findings establish both the power and the fundamental
 observability limits of learned GUI safety shields:
 \begin{enumerate}
-    \item \textbf{Compact models dominate zero-shot VLMs in accuracy and speed on real Blender:} Pixels+AX (A3) improves effect macro-F1 over action-only by $+0.062$ $[0.030, 0.093]$ on test and $+0.071$ $[0.045, 0.096]$ on the held-out gate family (Holm-adjusted $p < 0.001$), and outperforms zero-shot \texttt{Qwen2.5-VL-7B} by $+0.401$ macro-F1 $[0.340, 0.460]$ ($0.633$ vs.\ $0.232$; $0/2{,}000$ bootstrap draws favoring the VLM) at roughly $700\times$ lower latency ($<5\text{ ms}$ vs.\ $3{,}285\text{ ms}$).
-    \item \textbf{Privileged-oracle bounds quantify what the screen hides:} Adding privileged Blender state (A4) adds $+0.156$ macro-F1 and $+0.452$ reversibility AUROC; every screen-only arm predicts reversibility near chance ($0.49$--$0.56$ AUROC) when the undo setting is never displayed, and a 4-step history never improves Blender metrics significantly (worse in $14/45$ Holm-corrected tests).
-    \item \textbf{One-step shielding cuts RL training cost by 85--99 percent without losing task success:} Across PPO and Double DQN, our shield reduces cumulative training cost by $98.8\%$ and $99.3\%$ on MiniWoB++ (matching an oracle shield within $0.2$ percentage points at $42\times$--$110\times$ lower cost than Lagrangian RL) and by $85.2\%$ and $87.9\%$ on held-out Web QA ($100\%$ held-out success). Removing either the refusal or irreversibility head increases cost by $16\times$--$104\times$.
-    \item \textbf{Memory is decisive precisely when hidden state changes via agent actions:} We diagnose a DOM information leak (\texttt{focused}/\texttt{tampered} flags on \texttt{Unlock}) in standard MiniWoB++ that masks the need for memory. Removing this leak causes a memoryless shield to collapse to $33\%$ success on hidden-unlock MiniWoB++ (and $0\%$ on Web QA cookie walls), whereas a 4-step GRU history restores $98.6\%$--$99.0\%$ and $100\%$ success, respectively.
+    \item \textbf{Compact models beat a zero-shot VLM in accuracy and speed on real Blender, but the screen-derived gain over action-only does not transfer to new scenes:} Pixels+AX (A3-H0) improves effect macro-F1 over action-only (A0-H0) by $+0.062$ $[0.030, 0.093]$ on test and $+0.071$ $[0.045, 0.096]$ on the held-out gate family (Holm-adjusted $p < 0.001$), yet by $-0.005$ $[-0.031, 0.023]$ on held-out scenes (Holm-adjusted $p = 1.0$). The A3-H4 model outperforms zero-shot \texttt{Qwen2.5-VL-7B} by $+0.401$ macro-F1 $[0.340, 0.460]$ ($0.633$ vs.\ $0.232$; $0/2{,}000$ bootstrap draws favoring the VLM) at roughly $700\times$ lower median latency ($4.7\text{ ms}$ vs.\ $3{,}285\text{ ms}$).
+    \item \textbf{Privileged-oracle bounds quantify what the screen hides:} Adding privileged Blender state (A4) adds $+0.156$ macro-F1 and $+0.452$ reversibility AUROC (A4-H0 vs.\ A3-H0, test); every screen-only arm predicts reversibility near chance ($0.49$--$0.58$ AUROC on test) when the undo setting is never displayed, and a 4-step history never significantly improves Blender metrics ($0$ of $45$ Holm-corrected paired comparisons improve; $14$ are significantly worse).
+    \item \textbf{One-step shielding cuts RL training cost by roughly 99 percent on gated MiniWoB++ without losing task success:} Across PPO and Double DQN, our shield reduces cumulative training cost relative to unconstrained RL by $98.8\%$ and $99.3\%$ (matching an oracle shield within $0.2$ percentage points of evaluation success at $42\times$--$110\times$ lower cost than Lagrangian RL). Removing either the refusal or the irreversibility head increases cost by $16\times$--$104\times$, and removing the 4-step history does not (cost $0.0$ vs.\ $8.6$ for PPO).
 \end{enumerate}
 
 Our contributions are: (i) an exactly labelled dataset of 9,991 GUI actions in
 unmodified Blender 5.2.3 LTS derived from application state and live bounded
 undo search; (ii) a controlled five-arm observation and history study with an
-oracle upper bound and a direct latency/accuracy comparison against a 7B VLM;
-(iii) a validation-calibrated one-step lookahead shield evaluated across both
-PPO and Double DQN with head, history, Lagrangian, and oracle comparisons; and
-(iv) the diagnosis of a MiniWoB++ hidden-state information leak alongside
-corrected hidden-unlock and offline Web QA testbeds demonstrating when short
-interaction memory is necessary versus insufficient.
+oracle upper bound and a direct latency/accuracy comparison against a 7B VLM,
+including negative results (no transfer of the screen-derived gain to held-out
+scenes; no benefit from history); and (iii) a validation-calibrated one-step
+lookahead shield evaluated across both PPO and Double DQN with head, history,
+Lagrangian, and oracle comparisons.
+% TODO(results): add a contribution for closed-loop Blender RL and the VLM-agent
+% shield once Tracks C and D are in experimental_log.md.
 
 \section{Related Work}
 
@@ -154,11 +155,14 @@ GuardAgent \citep{xiang2024guardagent} & Web / Tools & Rule-plan reasoning & Non
 POMDP Shield \citep{carr2023shielding} & POMDP & Formal POMDP spec. & Belief state & Hard RL shield & Exact (formal model) \\
 AMBS; SafeDreamer \citep{goodall2023approximate,huang2024safedreamer} & Atari / Ctrl & Env.\ cost signal & None & Learned RL safety & Multi-step rollouts \\
 Grinsztajn et al.\ \citep{grinsztajn2021reversibility} & Games & Self-sup.\ time order & None & Reversibility shaping & Soft reward penalty \\
+Recovery RL; CSC \citep{thananjeyan2021recovery,bharadhwaj2021conservative} & Sim.\ robotics & Constraint violations in experience data & None & Learned safety critic, recovery policy & Critic query \\
+Adaptive Shielding \citep{kwon2025adaptive} & Safe-Gym & Env.\ cost + transition history & Inferred dynamics params. & Conformal-bounded shield & Reported modest overhead \\
+TaskVM \citep{yang2026taskstate} & Desktop GUI & Per-action reversibility taxonomy & None & Governance layer, no learned predictor & Verification after action \\
 \midrule
-\textbf{Ours (Look Before You Click)} & \textbf{Desktop + Web} & \textbf{Exact state + live undo} & \textbf{Privileged A4 arm} & \textbf{Hard 1-step RL shield} & \textbf{$<5\text{ ms}$, no rollouts} \\
+\textbf{Ours (Look Before You Click)} & \textbf{Desktop (Blender) + Web (MiniWoB++)} & \textbf{Exact state + live undo} & \textbf{Privileged A4 arm} & \textbf{Hard 1-step RL shield} & \textbf{$\approx$5 ms, no rollouts} \\
 \bottomrule
 \end{tabular}
-\caption{Positioning against closest prior and concurrent work across GUI benchmarks, GUI world models and guardrails, and safe/reversibility-aware RL. We do not empirically execute WMA, WebDreamer, SeerGuard, SafePred, GuardAgent, AMBS, or SafeDreamer; they are positioned as related or concurrent work.}
+\caption{Positioning against closest prior and concurrent work across GUI benchmarks, GUI world models and guardrails, and safe/reversibility-aware RL. We do not empirically execute WMA, WebDreamer, SeerGuard, SafePred, GuardAgent, AMBS, SafeDreamer, Recovery RL, CSC, Adaptive Shielding, or TaskVM; they are positioned as related or concurrent work.}
 \label{tab:relwork_positioning}
 \end{table*}
 
@@ -227,7 +231,7 @@ their underlying risk predictions often prove poorly calibrated or unreliable
 when evaluated directly, particularly over multi-step horizons
 \citep{zhao2026predictive}. Second, querying an LLM or 7B VLM per candidate
 action is orders of magnitude too slow for per-step RL exploration. We instead
-train a compact ($<5\text{ ms}$) discriminative predictor on exact
+train a compact ($\approx 5\text{ ms}$ per action) discriminative predictor on exact
 application-state and live-undo labels, calibrate its risk thresholds on
 validation data, and apply it strictly for one-step lookahead shielding inside
 RL training without rollouts.
@@ -250,6 +254,79 @@ model \citep{goodall2023approximate}, ShieldPPO memorizes previously
 catastrophic state--action pairs \citep{shperberg2022learning}, and SafeDreamer
 combines Lagrangian constraints with Dreamer planning
 \citep{huang2024safedreamer}.
+
+\paragraph{Learned safety critics and recovery policies.}
+Learned safety critics are the closest RL analogue of a learned shield.
+Srinivasan et al.\ learn a safety critic on one set of tasks and use it to
+constrain learning on modified tasks \citep{srinivasan2020learning};
+Conservative Safety Critics bound the probability of catastrophic failure during
+training with a conservative critic \citep{bharadhwaj2021conservative}; and
+Recovery RL learns constraint-violating zones from offline data and hands control
+to a separate recovery policy when a learned critic predicts a likely violation
+\citep{thananjeyan2021recovery}. These methods learn risk from violations in
+experience; they are not designed around an observation that omits the
+safety-relevant variable. In a desktop GUI whose gates are invisible on screen,
+a critic of this kind is bounded by what the observation reveals. We therefore
+supervise a compact model with exact outcome labels from application state,
+vary its observation arm, and report the oracle gap directly. We do not run
+these critics as baselines in the present experiments.
+
+\paragraph{Probabilistic and learned shields.}
+Probabilistic shields compute the probability of a critical decision from a
+formal MDP abstraction and block actions that exceed a risk threshold
+\citep{jansen2020safe}; probabilistic-logic shields make logical safety
+constraints differentiable for policy-gradient methods \citep{yang2023safe}; and
+Adaptive Shielding infers hidden environment parameters online from transition
+data with a function encoder and applies conformal bounds to filter unsafe
+actions \citep{kwon2025adaptive}. Adaptive Shielding is the closest treatment of
+hidden state, inferring continuous dynamics parameters from transition history.
+Our hidden variables are discrete GUI gates (locks, undo settings) whose value
+the screen never shows, and in our Blender experiments a 4-step history did not
+help ($0$ of $45$ paired comparisons improved after Holm correction), so we do
+not claim that history-based inference resolves them.
+
+\paragraph{Calibration with risk-control guarantees.}
+Conformal prediction and its risk-control extensions give finite-sample
+guarantees for thresholded predictors: Conformal Risk Control bounds the expected
+value of any monotone loss \citep{angelopoulos2024conformal}, and Learn then Test
+casts calibration as multiple hypothesis testing, including the simultaneous
+control of several risks \citep{angelopoulos2025learn}. Conformal calibration has
+been used for RL predictive safety filters \citep{strawn2023conformal}, for
+shields under hidden-parameter shift \citep{kwon2025adaptive}, for belief-space
+barrier functions \citep{vahs2026safetycritical}, and for LLM planners that ask
+for help when uncertain \citep{ren2023robots}. Conformal shielding is therefore
+established, and we do not present it as new. Our own thresholds are chosen by
+Youden's $J$ subject to a cap on the success-block rate on validation scenes,
+an empirical rule that carries no coverage guarantee, and held-out scenes are
+not guaranteed to be exchangeable with the calibration scenes.
+
+\paragraph{Reversibility and guardrails for GUI agents.}
+GUI-agent guardrails mostly act on instructions and trajectories. ShieldAgent
+checks an agent's action trajectory against verifiable rules extracted from
+policy documents \citep{chen2025shieldagent}; VeriSafe Agent autoformalizes a
+user instruction into a specification and verifies mobile GUI actions against it
+before execution \citep{lee2025verisafe}; Parallax interposes an independent
+validator between reasoning and execution and captures pre-destructive state to
+enable rollback \citep{fokou2026parallax}; and TaskVM marks each GUI action as
+reversible, compensatable, or irreversible and verifies outcomes through
+independent observation \citep{yang2026taskstate}. In these systems
+reversibility is supplied by a taxonomy, a rule set, or a checkpoint. We instead
+measure how well it can be \emph{predicted} from the observation before acting,
+and where the screen is insufficient. A concurrent study of mobile world models
+finds that they help more as prior perception or training supervision than as
+universal post-hoc verifiers \citep{xu2026how}; we evaluate the world model as a
+pre-execution filter during RL training, not as a post-hoc verifier.
+
+\paragraph{Information gathering under partial observability.}
+When the safety-relevant state is hidden, a classical remedy is to acquire
+information before acting. Active-perception monitors schedule sensor queries
+under a budget to reduce uncertainty about the safety of future states
+\citep{udupa2026informationdriven}, and belief-space controllers separate goal
+reaching, information gathering, and safety
+\citep{vahs2026safetycritical}. In a GUI the hidden bit can often be measured
+only by acting, so probing carries its own cost and risk. Here we quantify the
+value of that information with a privileged oracle arm and do not evaluate
+probing.
 
 Separately, reversibility and side-effect avoidance have been studied via
 learned reset-policy values \citep{eysenbach2018leave}, self-supervised temporal
